@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211913"><title>سوق تشطيب | خامات ومساحات</title>
+<meta name="description" content="استكشف خامات المحلات والمطاعم والكافيهات والمكاتب والمنازل ونسّق الحجر والخشب والمعادن في استوديو ثلاثي الأبعاد.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://xhhh55.github.io/souq-tashteeb/atelier/"><meta property="og:title" content="سوق تشطيب | خامات ومساحات"><meta property="og:image" content="https://xhhh55.github.io/souq-tashteeb/atelier/assets/banner.webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/arabic.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/banner.webp">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="market.css">
+</head>
+<body>
+<header id="header">
+<div class="mainbar wrap">
+<a class="brand" href="#home" aria-label="سوق تشطيب"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><span>سوق تشطيب<small>SOUQ TASHTEEB</small></span></a>
+<form id="searchform" role="search"><input id="q" autocomplete="off" type="search" maxlength="180" placeholder="اوصف اللي تبحث عنه، مثلاً خشب غامق" aria-label="بحث بالوصف أو الاسم"><button aria-label="بحث" data-icon="search"></button><div id="suggest" hidden></div></form>
+<div class="tools"><a href="#projects" class="proj" data-icon="folder" aria-label="مشاريعي"></a><a href="#likes" id="likes" aria-label="المفضلة" data-icon="heart"></a><span class="split"></span><a href="#cart" id="cartOpen" aria-label="حقيبة التسوق"><span data-icon="bag"></span><span id="cartCount">0</span></a></div></div>
+<div class="navline"><nav class="wrap" id="nav">
+<a href="#home">الرئيسية</a><a href="#shops">المحلات</a><a href="#collection">الخامات</a><a href="#rooms">المساحات</a><a href="#studio">استوديو <bdi>3D</bdi></a><a href="#capture" class="shoot"><span data-icon="camera"></span>صوّر مساحتك</a>
+</nav></div>
+</header>
+<main>
+<div id="landing" class="wrap" hidden>
+<section id="promos" aria-label="الإعلانات">
+<div id="slide"></div><div id="dots"></div>
+<div class="adNav" dir="ltr"><button id="adPrev" data-icon="prev" aria-label="الإعلان السابق"></button><button id="adNext" data-icon="next" aria-label="الإعلان التالي"></button></div>
+</section>
+<section class="block stores"><div class="heading"><h2>المحلات</h2><a class="morelink" href="#shops">كل المحلات <span data-icon="prev"></span></a></div><div id="featured" class="shopGrid"></div></section>
+<section class="block"><div class="heading"><h2>تسوّق حسب المساحة</h2><a class="morelink" href="#rooms">كل المساحات <span data-icon="prev"></span></a></div><div id="spaceTeasers"></div></section>
+</div>
+<section id="page" class="wrap" hidden><div class="crumb" id="crumb"></div><div id="body"></div></section>
+<div id="visit" hidden>
+<section id="gallery" aria-label="استكشف المساحات">
+<div class="photo" id="photo"><div class="picture shown"><img fetchpriority="high" src="assets/banner.webp" alt="كافيه بتفاصيل الزليج والجوز والحجر"></div></div>
+<div id="shade"></div><div id="pins"></div>
+<div class="intro">
+<div class="kicker">استكشف الخامات</div>
+<h1><span id="spaceTitle"></span></h1>
+<div class="actions"><button id="roomName" class="pill"><span data-icon="layers"></span><span id="cta"></span></button><a href="#studio" class="try"><span data-icon="cube"></span>جرّب الاستوديو</a></div>
+</div>
+<div class="spaces">
+<div class="shelfHead"><h2>اختر مساحتك</h2><button data-panel="rooms" class="allSpaces"><span data-icon="grid"></span>كل المساحات</button><div class="pager" dir="ltr"><button data-icon="prev" aria-label="المساحة السابقة" id="prev"></button><button data-icon="next" aria-label="المساحة التالية" id="next"></button></div></div>
+<div class="thumbs" id="thumbs" aria-label="تغيير المساحة"></div>
+</div>
+</section>
+<section class="selection" id="selection">
+<div class="selectionText"><div class="kicker">لوحة الخامات</div><h2 id="boardTitle"></h2><p id="boardText"></p><button class="outline" id="saveLook"><span data-icon="plus"></span>احفظ في مشاريعي</button></div><div id="board"></div></section>
+</div><section id="collection" hidden>
+<div class="heading"><h2>الخامات والإنارة</h2><button data-panel="search" class="catalogSearch"><span data-icon="search"></span> بحث بالوصف</button></div>
+<div id="filters" class="filters"></div>
+<div class="products" id="products"></div>
+<div class="endcat"><button id="more"></button></div>
+</section>
+<section id="studio" hidden>
+<div class="studioText"><div class="kicker">استوديو الخامات <bdi>3D</bdi></div>
+<h2>جرّبها معاً</h2><p>غيّر سطح الحجر، ودوّر الطبقات لتشوفها مع النحاس وخشب الجوز من كل زاوية.</p>
+<div class="materialChoice"><div><span id="topLabel"></span><div class="swatches" id="tops"></div></div><div><span id="woodLabel"></span><div class="swatches" id="woods"></div></div></div>
+<button class="pill" id="setAdd"></button>
+</div>
+<div class="scene"><canvas id="model" aria-label="مجسّم الخامات التفاعلي"></canvas>
+<div class="scene-controls"><button id="explode" aria-pressed="true"><span data-icon="layers"></span> <span>ضمّ الطبقات</span></button><button id="rotate" aria-pressed="true"><span data-icon="pause"></span><span>إيقاف الدوران</span></button></div>
+</div></section>
+</main>
+<section id="drawer" hidden class="wrap" aria-labelledby="drawerTitle"><div class="drawer-head"><button id="back" data-icon="next" aria-label="رجوع"></button><h2 id="drawerTitle"></h2></div><div id="content"></div></section>
+<footer><div id="footerBrand"></div><span>نسخة تجريبية · الأسعار والمقاسات لأغراض العرض</span><button data-panel="help">دليل الاستخدام</button></footer>
+<div id="toast" role="status"></div>
+<script src="camera.js"></script><script src="app.js"></script>
+</body></html>
