@@ -33,7 +33,13 @@ function build(){const sh=[...Object.values(S.shops).sort((a,b)=>b.created-a.cre
 export const items=()=>(cache??=build()).items;export const item=id=>(cache??=build()).by[id];export const shop=id=>shops().find(s=>s.id===id);
 const DS={living:['decor','wood','paint','textile','light'],kitchen:['kitchen'],bath:['plumb'],garden:['out'],roof:['out'],facade:['marble','alum'],structure:['plaster','insul','tools'],cafe:['cafe'],rest:['cafe'],store:['shopfit'],office:['office'],salon:['salon']};
 export const inSpace=(x,k)=>x.im?SPACES[k].im.includes(x.im):(DS[k]||[]).includes(x.d);
-export const src=x=>x.ph||`img/p/${x.im||'cement'}.webp`;
+export const src=x=>x.ph||`img/g/${x.im||'cement'}.webp`;
+/* القطعة مقصوصة من خلفيتها: للسلة المرسومة */
+export const cut=x=>x.ph||`img/p/${x.im||'cement'}.webp`;
+/* نقاط فوق صورة مقصوصة بـcover: مكانها يتبع الصورة مو الإطار */
+export function pins(box,img,on){const f=()=>{const W=box.clientWidth,H=box.clientHeight,w=img.naturalWidth||16,h=img.naturalHeight||9,k=Math.max(W/w,H/h),[ox,oy]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);box.querySelectorAll('[data-xy]').forEach(b=>{const[x,y]=b.dataset.xy.split(',').map(Number),X=(W-w*k)*ox+x*w*k,Y=(H-h*k)*oy+y*h*k;b.style.left=X+'px';b.style.top=Y+'px';b.hidden=X<26||X>W-26||Y<26||Y>H-26||!!on?.(X,Y,W,H)})};img.complete&&f();img.addEventListener('load',f);const o=new ResizeObserver(f);o.observe(box);return()=>o.disconnect()}
+/* بطاقة القطعة اللي تطلع من النقطة */
+export function pop(box,b,x,k){box.querySelectorAll('.pop').forEach(p=>p.remove());const p=document.createElement('div'),L=parseFloat(b.style.left),T=parseFloat(b.style.top),H=box.clientHeight;p.className='pop';p.style.cssText=`left:clamp(8px,${L-130}px,calc(100% - 268px));${T>H/2?`bottom:${H-T+26}px`:`top:${T+26}px`}`;p.innerHTML=`<a href="#item-${esc(x.id)}"><img src="${esc(src(x))}" alt=""></a><div><a href="#item-${esc(x.id)}">${esc(x.n)}</a>${money(x.p)}</div><button class="add" data-add="${esc(x.id)}" ${k?`data-k="${k}"`:''} aria-label="أضف للسلة">${ic('plus')}</button>`;box.append(p)}
 /* نفس المادة عند محلات ثانية: نفس الصورة ونفس الوحدة ونفس القياس بالاسم */
 const nums=n=>(n.match(/\d+([./×]\d+)*/g)||[]).join();
 export const same=x=>x.im?items().filter(y=>y.im===x.im&&y.u===x.u&&nums(y.n)===nums(x.n)).sort((a,b)=>a.p-b.p):[x];
@@ -90,8 +96,8 @@ export const saveSeen=()=>{store.set('tsh_seen',Object.fromEntries(S.my.map(i=>S
 export async function setStatus(o,s){const n={...o,status:s,hist:[...o.hist,{s,t:Date.now()}]};if(S.live&&!o.local){S.orders[o.id]=cleanOrder(await(S.owner||S.shopId===o.shopId?S.live.status(o.id,s):S.live.cancel(o.id)));return}if(o.local||!S.db){S.orders[o.id]=n;saveLocal();return}const p={...n};delete p.cust;delete p.local;await S.db.doc('orders/'+o.id).update({status:n.status,hist:n.hist})}
 
 /* ---------- الإعلانات ---------- */
-const VID=['adtile','adpaint','adsofa','build'];
-const cleanAd=a=>({id:String(a.id),v:VID.includes(a.v)?a.v:null,i:typeof a.i==='string'&&(/^img\/[a-z]\/[a-z0-9_]+\.webp$/.test(a.i)||JPG.test(a.i))?a.i:null,up:typeof a.up==='string'&&/^[\w-]{6,80}$/.test(a.up)?a.up:null,kind:a.kind==='video'?'video':'image',t:String(a.t||'').slice(0,40),s:String(a.s||''),go:/^(item|shop|space|dept)-[\w-]+$|^studio$/.test(a.go||'')?a.go:'shops',c:okColor(a.c),on:a.on!==false,o:+a.o||0});
+const VID={adtile:'tile',adpaint:'paint',adsofa:'w-sofa'};
+const cleanAd=a=>({id:String(a.id),i:VID[a.v]?`img/h/${VID[a.v]}.webp`:typeof a.i==='string'&&(/^img\/[a-z]\/[a-z0-9_-]+\.webp$/.test(a.i)||JPG.test(a.i))?a.i:null,up:typeof a.up==='string'&&/^[\w-]{6,80}$/.test(a.up)?a.up:null,kind:a.kind==='video'?'video':'image',t:String(a.t||'').slice(0,40),s:String(a.s||''),go:/^(item|shop|space|dept)-[\w-]+$|^studio$/.test(a.go||'')?a.go:'shops',c:okColor(a.c),on:a.on!==false,o:+a.o||0});
 export const ads=()=>(S.ads??store.get('tsh_ads',null)??ADS).map(cleanAd).map(a=>({...a,url:a.blob||(a.up?(S.media?S.media+'ads/':'/_blob/')+encodeURIComponent(a.up):null)})).sort((a,b)=>a.o-b.o);
 export const tmpMedia={}; // ملفات مرفوعة بوضع المعاينة، تبقى لحد إغلاق الصفحة
 export async function saveAds(l){l=l.map((a,i)=>{const c={...cleanAd(a),o:i};for(const k in c)if(c[k]===null)delete c[k];return c});if(S.live){await S.live.setSite('ads',{list:l});S.ads=l}else if(S.db){await S.db.doc('site/ads').set({list:l});S.ads=l}else store.set('tsh_ads',l)}

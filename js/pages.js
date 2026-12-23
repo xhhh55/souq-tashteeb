@@ -1,6 +1,6 @@
 // صفحات السوق: الأقسام، الأماكن، المنتج، شارع المحلات، واجهة المحل، البحث، الطلبات
-import {SPACES,DEPTS,DIM_,SPOTS,ROOMS,SIGNS,TOPS,LAYS} from './data.js';
-import {S,$,$$,esc,fmt,money,ic,items,item,shop,shops,same,src,tint,card,inSpace,reduce,STAGES,SL,cnt,add,guess,sheet,toast,styleOf,saveStyle,uid} from './core.js';
+import {SPACES,DEPTS,DIM_,SPOTS,SIGNS,TOPS,LAYS} from './data.js';
+import {S,$,$$,esc,fmt,money,ic,items,item,shop,shops,same,src,tint,card,pins,pop,inSpace,reduce,STAGES,SL,cnt,add,guess,sheet,toast,styleOf,saveStyle,uid} from './core.js';
 import {find,TRY} from './find.js';
 const K=Object.keys(SPACES);
 export const HOMEK=K.filter(k=>!SPACES[k].biz),BIZ=K.filter(k=>SPACES[k].biz);
@@ -12,7 +12,10 @@ export const spaceRail=(on='')=>`<nav class="spaces" aria-label="الأماكن"
 /* ---------- واجهة محل مرسومة: لافتة، سقيفة، فاترينة، باب ---------- */
 const SG=k=>k==='plain'||k==='metal'?'none':`url(../img/x/${k}.webp)`;
 const goods=s=>s.items.filter(x=>x.im||x.ph);
-export const front=(s,t=styleOf(s))=>`<a class="shw" href="#shop-${esc(s.id)}" data-top="${t.top}" data-sign="${t.sign}" style="--c:${t.c};--sg:${SG(t.sign)}"><span class="sg"><b>${esc(s.name)}</b></span><span class="tp" aria-hidden="true"><i></i><i></i><i></i></span><span class="vt"><span class="gl">${goods(s).slice(0,3).map(x=>`<img src="${esc(src(x))}" alt="" loading="lazy" width="200" height="200">`).join('')}</span><span class="dr" aria-hidden="true"></span></span><small>${esc(s.area)}</small></a>`;
+/* صورة الواجهة ولوين تجي اللافتة بيها */
+const FY={s1:15.6,s2:11.7,s3:11.3,s4:11.4,s5:13.4,s6:12.4,s7:10.4,s8:13.6,s9:12.4,s10:12.4,s11:11.8,s12:11.8,s13:11.2,s14:11.2,s15:10.6,s16:10.6};
+const plain=t=>t.sign==='plain'&&t.top==='flat';
+export const front=(s,t=styleOf(s))=>FY[s.id]&&s.sample&&plain(t)?`<a class="shw" href="#shop-${esc(s.id)}" style="--y:${FY[s.id]}%"><img src="img/f/${s.id}.webp" alt="" loading="lazy" width="762" height="506"><b>${esc(s.name)}</b><small>${esc(s.area)}</small></a>`:`<a class="shw own" href="#shop-${esc(s.id)}" data-sign="${t.sign}" style="--c:${t.c};--sg:${SG(t.sign)}"><img src="${esc(s.items.find(x=>x.ph)?.ph||`img/s/${t.cov}.webp`)}" alt="" loading="lazy" width="762" height="506"><span class="sg"><b>${esc(s.name)}</b></span><small>${esc(s.area)}</small></a>`;
 export const street=l=>`<div class="street">${l.map(s=>front(s)).join('')}</div>`;
 
 /* ---------- شارع المحلات ---------- */
@@ -29,7 +32,7 @@ const rowI=x=>`<article class="rw" style="--t:${tint(x)}"><a href="#item-${esc(x
 const goodsOf=(s,t,d='')=>{const l=s.items.filter(x=>!d||x.d===d).map(x=>item(x.id)||{...x,shop:s});return t.lay==='rows'?`<div class="rws">${l.map(rowI).join('')}</div>`:`<div class="grid ${t.lay==='feature'&&l.length>4?'ft':''}">${l.map(x=>card(x)).join('')}</div>`};
 let draft=null;
 export function vShop(id){const s=shop(id);if(!s)return miss('هذا المحل مو موجود');const t=draft?.id===id?{...styleOf(s),...draft.t}:styleOf(s),ds=[...new Set(s.items.map(x=>x.d))];
- return `<div class="shp" id="shp" data-top="${t.top}" data-sign="${t.sign}" style="--c:${t.c};--sg:${SG(t.sign)}">${crumb(['#shops','المحلات'],[0,esc(s.name)])}
+ return `<div class="shp${plain(t)?' cl':''}" id="shp" data-top="${t.top}" data-sign="${t.sign}" style="--c:${t.c};--sg:${SG(t.sign)}">${crumb(['#shops','المحلات'],[0,esc(s.name)])}
  <section class="shf"><div class="sg"><h1>${esc(s.name)}</h1></div><span class="tp" aria-hidden="true"><i></i><i></i><i></i></span><img class="cov" src="img/s/${t.cov}.webp" alt="" width="1600" height="900" fetchpriority="high"></section>
  <section class="shi">${t.say?`<p class="say2">${esc(t.say)}</p>`:''}<dl><div><dt>المنطقة</dt><dd>${esc(s.area)||'بغداد'}</dd></div>${s.hours?`<div><dt>الدوام</dt><dd>${esc(s.hours)}</dd></div>`:''}<div><dt>التوصيل</dt><dd>${s.fee?fmt(s.fee)+' د.ع':'مجاني'}</dd></div>${s.min?`<div><dt>أقل طلب</dt><dd>${fmt(s.min)} د.ع</dd></div>`:''}${s.phone?`<div><dt>الهاتف</dt><dd dir="ltr">${s.sample?esc(s.phone):`<a href="tel:${esc(s.phone.replace(/[^\d+]/g,''))}">${esc(s.phone)}</a>`}</dd></div>`:''}</dl>${S.owner?`<button class="btn sm cz" data-cz>${ic('edit')}خصّص الواجهة</button>`:''}</section>
  <section class="wrap shg">${ds.length>1?`<div class="chips fil"><button data-fd="" aria-pressed="true">الكل</button>${ds.map(d=>`<button data-fd="${d}" aria-pressed="false">${DEPTS[d]}</button>`).join('')}</div>`:''}<div id="sg">${goodsOf(s,t)}</div></section></div>`}
@@ -52,27 +55,24 @@ const sortBox='<select id="fsort" aria-label="الترتيب"><option value="im"
 const best=l=>uniq(l).map(x=>same(x)[0]);
 const spaceL=k=>sorted(best(items().filter(x=>inSpace(x,k)&&(!F.d||x.d===F.d))),SPACES[k].im);
 export function vSpace(k){if(!SPACES[k])return miss();if(F.k!==k)F={k,d:'',sort:'im'};const ds=[...new Set(items().filter(x=>inSpace(x,k)).map(x=>x.d))],z=SPACES[k];
- return `${crumb([z.biz?'#depts':'#house',z.biz?'الأقسام':'غرف البيت'],[0,z.n])}<section class="sp" style="--c:${z.c}"><div class="shot"><img src="img/s/${k}.webp" alt="${z.n}" width="1600" height="900" fetchpriority="high">${Object.entries(SPOTS[k]||{}).filter(([p,q])=>item(p)&&q[0]>.03&&q[0]<.97&&q[1]>.05&&q[1]<.95).map(([p,q],i)=>`<button class="spot" data-spot="${p}" style="left:${q[0]*100}%;top:${q[1]*100}%;--d:${i*120}ms" aria-label="${esc(item(p).n)}"></button>`).join('')}<h1>${z.n}</h1></div></section>
+ return `${crumb([z.biz?'#depts':'#house',z.biz?'الأقسام':'غرف البيت'],[0,z.n])}<section class="sp" style="--c:${z.c}"><div class="shot"><img src="img/s/${k}.webp" alt="${z.n}" width="1600" height="900" fetchpriority="high">${Object.entries(SPOTS[k]||{}).filter(([p])=>item(p)).map(([p,q],i)=>`<button class="spot" data-spot="${p}" data-xy="${q}" style="--d:${i*120}ms" aria-label="${esc(item(p).n)}"></button>`).join('')}<h1>${z.n}</h1></div></section>
  ${spaceRail(k)}<section class="wrap"><div class="filt"><div class="chips"><button data-fd="" aria-pressed="${!F.d}">الكل</button>${ds.map(d=>`<button data-fd="${d}" aria-pressed="${F.d===d}">${DEPTS[d]}</button>`).join('')}</div>${sortBox}</div><div class="grid" id="sg">${spaceL(k).map(x=>card(x,{k})).join('')}</div></section>`}
 export function afterSpace(k){if(!SPACES[k])return;const re=()=>{$('#sg').innerHTML=spaceL(k).map(x=>card(x,{k})).join('')};$('#fsort').value=F.sort;$('#fsort').onchange=e=>{F.sort=e.target.value;re()};$('.filt .chips').onclick=e=>{const b=e.target.closest('[data-fd]');if(!b)return;F.d=b.dataset.fd;$$('[data-fd]').forEach(x=>x.setAttribute('aria-pressed',x===b));re()};
- $('.shot').onclick=e=>{const b=e.target.closest('[data-spot]');if(e.target.closest('.pop'))return;$$('.pop').forEach(p=>p.remove());if(!b)return;const x=item(b.dataset.spot),p=document.createElement('div');p.className='pop';const L=parseFloat(b.style.left),T_=parseFloat(b.style.top);p.style.cssText=`left:clamp(8px,calc(${L}% - 130px),calc(100% - 268px));${T_>50?`bottom:${100-T_+4}%`:`top:${T_+4}%`};--t:${tint(x)}`;p.innerHTML=`<a href="#item-${x.id}"><img src="${esc(src(x))}" alt=""></a><div><a href="#item-${x.id}">${esc(x.n)}</a>${money(x.p)}</div><button class="add" data-add="${x.id}" data-k="${k}" aria-label="أضف للسلة">${ic('plus')}</button>`;$('.shot').append(p)}}
+ const h=$('.shot');pins(h,$('img',h),(x,y,W,H)=>y>H-110&&x>W-230);h.onclick=e=>{const b=e.target.closest('[data-spot]');if(e.target.closest('.pop'))return;$$('.pop').forEach(p=>p.remove());if(b)pop(h,b,item(b.dataset.spot),k)}}
 /* قسم: بضاعته من كل المحلات */
 const deptL=d=>sorted(best(items().filter(x=>x.d===d&&(!F.d||x.shop.id===F.d))));
 export function vDept(d){if(!DEPTS[d])return miss();if(F.k!=='d'+d)F={k:'d'+d,d:'',sort:'im'};const all=items().filter(x=>x.d===d),sh=[...new Map(all.map(x=>[x.shop.id,x.shop])).values()];
- return `${crumb(['#depts','الأقسام'],[0,DEPTS[d]])}<section class="dph"><h1>${DEPTS[d]}</h1><img src="img/p/${DIM_[d]}.webp" alt="" width="480" height="480"></section><nav class="dpn" aria-label="الأقسام">${Object.entries(DEPTS).map(([k,n])=>`<a href="#dept-${k}" ${k===d?'aria-current="page"':''}>${n}</a>`).join('')}</nav>
+ return `${crumb(['#depts','الأقسام'],[0,DEPTS[d]])}<section class="dph"><h1>${DEPTS[d]}</h1><img src="img/g/${DIM_[d]}.webp" alt="" width="560" height="560"></section><nav class="dpn" aria-label="الأقسام">${Object.entries(DEPTS).map(([k,n])=>`<a href="#dept-${k}" ${k===d?'aria-current="page"':''}>${n}</a>`).join('')}</nav>
  <section class="wrap"><div class="filt"><div class="chips">${sh.length>1?`<button data-fd="" aria-pressed="true">كل المحلات</button>${sh.map(s=>`<button data-fd="${esc(s.id)}" aria-pressed="false">${esc(s.name)}</button>`).join('')}`:`<span class="mut">${esc(sh[0]?.name||'')}</span>`}</div>${sortBox}</div><div class="grid" id="sg">${deptL(d).map(x=>card(x)).join('')}</div></section>`}
 export function afterDept(d){if(!DEPTS[d])return;const re=()=>{$('#sg').innerHTML=(F.d?sorted(items().filter(x=>x.d===d&&x.shop.id===F.d)):deptL(d)).map(x=>card(x)).join('')};$('#fsort').value=F.sort;$('#fsort').onchange=e=>{F.sort=e.target.value;re()};F.d='';$('.filt .chips').onclick=e=>{const b=e.target.closest('[data-fd]');if(!b)return;F.d=b.dataset.fd;$$('[data-fd]').forEach(x=>x.setAttribute('aria-pressed',x===b));re()};const n=$('.dpn'),w=$('[aria-current]',n);if(w){const a=n.getBoundingClientRect(),q=w.getBoundingClientRect();n.scrollLeft+=q.left+q.width/2-a.left-a.width/2}}
-/* كل الأقسام: قطع واقفة على رفوف */
-export const shelves=()=>`<div class="shv">${Object.entries(DEPTS).map(([k,n])=>`<a href="#dept-${k}"><img src="img/p/${DIM_[k]}.webp" alt="" loading="lazy" width="240" height="240"><b>${n}</b></a>`).join('')}</div>`;
+/* كل الأقسام: صورة لكل قسم */
+export const shelves=()=>`<div class="shv">${Object.entries(DEPTS).map(([k,n])=>`<a href="#dept-${k}"><img src="img/g/${DIM_[k]}.webp" alt="" loading="lazy" width="560" height="560"><b>${n}</b></a>`).join('')}</div>`;
 export const places=()=>`<nav class="plc" aria-label="شنو تجهّز">${['house',...BIZ].map(k=>`<a href="#${k==='house'?'house':'space-'+k}"><img src="img/s/${k==='house'?'living':k}.webp" alt="" loading="lazy" width="1600" height="900"><b>${k==='house'?'بيت':SPACES[k].n}</b></a>`).join('')}</nav>`;
 export const vDepts=()=>`${crumb(['#home','السوق'],[0,'الأقسام'])}<section class="wrap top"><h1>الأقسام</h1>${shelves()}<h2 class="mt">حسب المكان</h2></section>${places()}`;
-/* غرف البيت: البيت المقطوع */
-const poly=p=>p.map(q=>`${(q[0]*1000).toFixed(0)},${(q[1]*672).toFixed(0)}`).join(' ');
-export const vHouse=()=>`${crumb(['#depts','الأقسام'],[0,'غرف البيت'])}<section class="idx" id="index"><div class="house" id="house"><img src="img/s/house.webp" alt="بيت بغدادي مقطوع تبين غرفه كلها" width="1600" height="1075"><video id="hv" muted playsinline preload="none" aria-hidden="true"></video>
- <svg viewBox="0 0 1000 672" preserveAspectRatio="none"><mask id="hm"><rect width="1000" height="672" fill="#fff"/><polygon id="hp" fill="#000"/></mask><rect class="dim" width="1000" height="672" mask="url(#hm)"/>${HOMEK.filter(k=>ROOMS[k]).sort((a,b)=>(b==='garden')-(a==='garden')).map(k=>`<a href="#space-${k}" data-r="${k}" tabindex="-1" aria-label="${SPACES[k].n}"><polygon points="${poly(ROOMS[k])}"/></a>`).join('')}</svg></div>
- <nav class="ixl" aria-label="غرف البيت"><h1>غرف البيت</h1>${HOMEK.map(k=>`<a href="#space-${k}" data-r="${k}"><b>${SPACES[k].n}</b><span>${fmt(best(items().filter(x=>inSpace(x,k))).length)} مادة</span></a>`).join('')}</nav></section>`;
-export function afterHouse(){const h=$('#house'),v=$('#hv'),hot=k=>{h.toggleAttribute('data-hot',!!(k&&ROOMS[k]));if(ROOMS[k])$('#hp').setAttribute('points',poly(ROOMS[k]));$$('.ixl a').forEach(a=>a.toggleAttribute('data-on',a.dataset.r===k))};for(const e of['pointerover','focusin'])$('#index').addEventListener(e,q=>hot(q.target.closest('[data-r]')?.dataset.r));$('#index').addEventListener('pointerleave',()=>hot());
- if(reduce||navigator.connection?.saveData){v.remove();return}v.src='vid/build.mp4';h.classList.add('play');const end=()=>{h.classList.remove('play');setTimeout(()=>v.remove(),600)};v.onended=v.onerror=end;v.play().catch(end);h.addEventListener('pointerdown',end,{once:true})}
+/* غرف البيت: القائمة تبدّل الصورة */
+export const vHouse=()=>`${crumb(['#depts','الأقسام'],[0,'غرف البيت'])}<section class="idx" id="index"><div class="rms" aria-hidden="true">${HOMEK.map((k,i)=>`<img src="img/s/${k}.webp" alt="" data-i="${k}" ${i?'loading="lazy"':'data-on'} width="1536" height="864">`).join('')}</div>
+ <nav class="ixl" aria-label="غرف البيت"><h1>غرف البيت</h1>${HOMEK.map(k=>`<a href="#space-${k}" data-r="${k}"><img src="img/t/${k}.webp" alt="" loading="lazy" width="480" height="270"><b>${SPACES[k].n}</b><span>${fmt(best(items().filter(x=>inSpace(x,k))).length)} مادة</span></a>`).join('')}</nav></section>`;
+export function afterHouse(){const hot=k=>{if(k)$$('.rms img').forEach(i=>i.toggleAttribute('data-on',i.dataset.i===k));$$('.ixl a').forEach(a=>a.toggleAttribute('data-on',a.dataset.r===k))};for(const e of['pointerover','focusin'])$('#index').addEventListener(e,q=>hot(q.target.closest('[data-r]')?.dataset.r));$('#index').addEventListener('pointerleave',()=>hot())}
 
 /* ---------- منتج ---------- */
 const UN={'م²':[1,5,20,50],'متر':[1,10,25,50],'م³':[1,3,5,10]};
