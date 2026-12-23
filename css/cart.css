@@ -29,3 +29,4 @@
 .top h1+.oc{margin-top:26px}.dn .row .btn{flex:0 0 auto}
 @media(max-width:700px){.dn .row .btn{flex:1}}
 body[data-p=done] #app{background:var(--glaze)}
+.df{color:light-dark(#a3261a,#ff9d8f)!important;display:block}

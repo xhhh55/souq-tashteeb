@@ -1,4 +1,5 @@
 // النواة: أدوات، حالة التطبيق، قاعدة البيانات، التشفير، السلة
+import CFG from './config.js';
 import {SHOPS,DEPTS,SPACES,ADS,STYLES,SIGNS,TOPS,LAYS} from './data.js';
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,7 +28,7 @@ export const cleanShop=s=>({id:String(s.id),name:String(s.name||'محل').slice(
  items:(Array.isArray(s.items)?s.items:[]).filter(x=>x&&DEPTS[x.d]).slice(0,200).map((x,i)=>({id:String(x.id||s.id+'p'+i),n:String(x.n||'').slice(0,70),d:x.d,p:Math.max(0,+x.p||0),u:String(x.u||'قطعة').slice(0,14),im:IMS.has(x.im)?x.im:null,ph:typeof x.ph==='string'&&JPG.test(x.ph)&&x.ph.length<90000?x.ph:null}))});
 let cache=null;export const dirty=()=>{cache=null};
 export function shops(){return (cache??=build()).shops}
-function build(){const sh=[...Object.values(S.shops).sort((a,b)=>b.created-a.created),...SAMPLE],items=[],by={};for(const s of sh)for(const x of s.items){const o={...x,shop:s};items.push(o);by[o.id]=o}return{shops:sh,items,by}}
+function build(){const sh=[...Object.values(S.shops).sort((a,b)=>b.created-a.created),...(S.hide?[]:SAMPLE)],items=[],by={};for(const s of sh)for(const x of s.items){const o={...x,shop:s};items.push(o);by[o.id]=o}return{shops:sh,items,by}}
 export const items=()=>(cache??=build()).items;export const item=id=>(cache??=build()).by[id];export const shop=id=>shops().find(s=>s.id===id);
 const DS={living:['decor','wood','paint','textile','light'],kitchen:['kitchen'],bath:['plumb'],garden:['out'],roof:['out'],facade:['marble','alum'],structure:['plaster','insul','tools'],cafe:['cafe'],rest:['cafe'],store:['shopfit'],office:['office'],salon:['salon']};
 export const inSpace=(x,k)=>x.im?SPACES[k].im.includes(x.im):(DS[k]||[]).includes(x.d);
@@ -64,7 +65,7 @@ const okJwk=k=>k&&k.kty==='EC'&&k.crv==='P-256'&&typeof k.x==='string'&&typeof k
 const okSec=x=>x&&okJwk(x.epk)&&typeof x.iv==='string'&&typeof x.ct==='string'?{epk:okJwk(x.epk),iv:x.iv.slice(0,40),ct:x.ct.slice(0,6000)}:null;
 /* بيانات الزبون والموعد والملاحظة: تنشفّر كلها للمحل */
 export const cleanCust=v=>({name:String(v.name||'').slice(0,60),phone:String(v.phone||'').slice(0,24),addr:String(v.addr||'').slice(0,190),floor:String(v.floor||'').slice(0,20),day:Math.max(0,+v.day||0),slot:['am','pm','ev'].includes(v.slot)?v.slot:'',note:String(v.note||'').slice(0,200)});
-export const cleanOrder=o=>({id:String(o.id).slice(0,16),shopId:String(o.shopId||''),shopName:String(o.shopName||'').slice(0,50),items:(Array.isArray(o.items)?o.items:[]).slice(0,100).map(i=>({n:String(i.n||'').slice(0,70),u:String(i.u||'').slice(0,14),p:+i.p||0,q:+i.q||0,d:DEPTS[i.d]?i.d:'decor',i:String(i.i||'').slice(0,40),r:String(i.r||'').slice(0,24)})),fee:+o.fee||0,total:+o.total||0,status:SL[o.status]?o.status:'new',created:+o.created||0,hist:(Array.isArray(o.hist)?o.hist:[]).slice(-20).map(h=>({s:SL[h.s]?h.s:'new',t:+h.t||0})),sec:okSec(o.sec),cust:o.cust&&typeof o.cust==='object'?cleanCust(o.cust):null,pay:'cash',demo:!!o.demo});
+export const cleanOrder=o=>({id:String(o.id).slice(0,16),shopId:String(o.shopId||''),shopName:String(o.shopName||'').slice(0,50),items:(Array.isArray(o.items)?o.items:[]).slice(0,100).map(i=>({n:String(i.n||'').slice(0,70),u:String(i.u||'').slice(0,14),p:+i.p||0,q:+i.q||0,d:DEPTS[i.d]?i.d:'decor',i:String(i.i||'').slice(0,40),r:String(i.r||'').slice(0,24)})),fee:+o.fee||0,total:+o.total||0,status:SL[o.status]?o.status:'new',created:+o.created||0,hist:(Array.isArray(o.hist)?o.hist:[]).slice(-20).map(h=>({s:SL[h.s]?h.s:'new',t:+h.t||0})),sec:okSec(o.sec),cust:o.cust&&typeof o.cust==='object'?cleanCust(o.cust):null,pay:'cash',demo:!!o.demo,buyer:String(o.buyer||'').slice(0,40)});
 for(const o of store.get('tsh_orders',[]))if(o&&o.id)S.orders[o.id]={...cleanOrder(o),local:true};
 export const saveLocal=()=>store.set('tsh_orders',Object.values(S.orders).filter(o=>o.local&&!o.demo));
 const SUB=globalThis.crypto?.subtle,EC={name:'ECDH',namedCurve:'P-256'},b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),un=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
@@ -76,8 +77,8 @@ export async function open(o){if(o.cust||!o.sec)return o.cust;if(!priv)return nu
 /* يجمع البيت حسب المحل: كل محل يستلم طلبه بس */
 export function byShop(sp=home.spaces.filter(s=>!s.off)){const m=new Map;for(const s of sp)for(const {x,q} of rows(s)){const g=m.get(x.shop.id)||{s:x.shop,r:[],sub:0};g.r.push({x,q,r:s.n,sid:s.id});g.sub+=x.p*q;m.set(x.shop.id,g)}return[...m.values()]}
 export async function checkout({skip=new Set,notes={},...ex}={}){const made=[],bad=[],inf=store.get('tsh_info',{});for(const g of byShop()){if(skip.has(g.s.id))continue;const cust=cleanCust({...S.cust,...ex,note:notes[g.s.id]}),now=Date.now(),o=cleanOrder({id:newCode(),shopId:g.s.id,shopName:g.s.name,items:g.r.map(r=>({n:r.x.n,u:r.x.u,p:r.x.p,q:r.q,d:r.x.d,r:r.r,i:r.x.id})),fee:g.s.fee,total:g.sub+g.s.fee,status:'new',created:now,hist:[{s:'new',t:now}]});
-  try{if(S.db&&!g.s.sample){if(!g.s.pub)throw 0;o.sec=await seal(g.s.pub,cust);const p={...o};delete p.cust;await S.db.doc('orders/'+o.id).set(p);S.db.doc(`data/users/${S.me}/${o.id}`).set({id:o.id,created:now}).catch(()=>{})}else{o.cust=cust;o.local=true}
-   S.orders[o.id]=o;made.push(o.id);inf[o.id]={cust};for(const r of g.r){const s=home.spaces.find(s=>s.id===r.sid);if(s)delete s.items[r.x.id]}}catch{bad.push(g.s.name)}}
+  try{if(S.fire&&!g.s.sample){o.buyer=S.me=await S.user.guest();o.cust=cust;const p={...o};delete p.sec;delete p.demo;await S.db.doc('orders/'+o.id).set(p);S.watch(o.id)}else if(S.db&&!g.s.sample){if(!g.s.pub)throw 0;o.sec=await seal(g.s.pub,cust);const p={...o};delete p.cust;await S.db.doc('orders/'+o.id).set(p);S.db.doc(`data/users/${S.me}/${o.id}`).set({id:o.id,created:now}).catch(()=>{})}else{o.cust=cust;o.local=true}
+   S.orders[o.id]=o;made.push(o.id);inf[o.id]={cust};for(const r of g.r){const s=home.spaces.find(s=>s.id===r.sid);if(s)delete s.items[r.x.id]}}catch(e){console.warn(e);bad.push(g.s.name)}}
  for(const s of[...home.spaces])if(!Object.keys(s.items).length&&!s.b)home.spaces.splice(home.spaces.indexOf(s),1);
  S.my=[...made,...S.my];store.set('tsh_info',Object.fromEntries(S.my.filter(i=>inf[i]).slice(0,60).map(i=>[i,inf[i]])));store.set('tsh_myorders',S.my);store.set('tsh_cust',S.cust);saveLocal();saveHome();saveSeen();return{made,bad}}
 /* نقطة على «طلباتي» من تتغيّر حالة طلب وانت مو شايفها */
@@ -97,6 +98,7 @@ export async function saveAds(l){l=l.map((a,i)=>{const c={...cleanAd(a),o:i};for
 const LORD=new URLSearchParams(location.search).has('owner');
 export async function boot(change){
  const U=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ if(!window.claude&&(CFG.apiKey||globalThis.__fire))return fire(change).catch(e=>{console.warn(e);S.mode='off';change();toast('ما اتصل بالسوق. تأكد من الإنترنت وحدّث الصفحة')});
  U('downloads').then(d=>S.dl=d);U('assets').then(a=>S.assets=a);
  const t=setTimeout(()=>{if(S.mode==='wait'){S.mode='local';S.owner=LORD;local();change()}},9000);
  const local=()=>{const o=store.get('tsh_local2',null),l=store.get('tsh_shops',null)??(o?.id?[{...o,id:'local'}]:[]);for(const m of l)if(m?.id&&m.name)S.shops[m.id]=cleanShop(m);dirty()};
@@ -110,11 +112,22 @@ export async function boot(change){
  q.onSnapshot(r=>{r.docs.forEach(d=>{const v=d.data();if(v?.id)S.orders[v.id]=cleanOrder(v)});change('orders')},()=>{});
  S.my.forEach(watch);if(!S.owner)keys().catch(()=>{});function watch(id){if(S.orders[id]?.local)return;S.db.doc('orders/'+id).onSnapshot(d=>{if(d.exists){S.orders[id]=cleanOrder(d.data());change('orders')}},()=>{})}
 }
+/* الموقع الحي: Firebase. الصلاحيات بالقواعد مو بالواجهة */
+async function fire(change){const f=await(await import('./fire.js')).connect(globalThis.__fire||CFG);S.fire=true;S.hide=store.get('tsh_hide',false)===true;dirty();S.db=f.db;S.user=f.user;S.me=f.user.id()||'guest';S.owner=f.user.owner();S.shopId=f.user.shop();S.mail=f.user.mail();
+ const got=(r,news)=>{for(const d of r.docs){const v=d.data();if(v?.id)S.orders[v.id]=cleanOrder(v)}change('orders',news)};
+ S.db.collection('shops').onSnapshot(q=>{S.mode='on';S.shops={};q.docs.forEach(d=>{const v=d.data();if(v?.name)S.shops[d.id]=cleanShop({...v,id:d.id})});dirty();change('shops')},e=>{console.warn(e);S.mode='on';change()});
+ S.db.doc('site/ads').onSnapshot(d=>{if(d.exists&&Array.isArray(d.data().list)){S.ads=d.data().list;change('ads')}},()=>{});
+ S.db.doc('site/styles').onSnapshot(d=>{if(d.exists&&d.data().map){S.styles=d.data().map;change('shops')}},()=>{});
+ S.db.doc('site/settings').onSnapshot(d=>{const h=!!(d.exists&&d.data().hide);if(h!==!!S.hide){S.hide=h;store.set('tsh_hide',h);dirty();change('hide')}},()=>{});
+ const seen=new Set;S.watch=id=>{if(seen.has(id)||S.orders[id]?.local)return;seen.add(id);S.db.doc('orders/'+id).onSnapshot(d=>{if(d.exists)got({docs:[d]})},()=>{})};
+ if(S.me!=='guest')S.db.collection('orders').where('buyer','==',S.me).onSnapshot(r=>{const ids=r.docs.map(d=>d.id).filter(i=>!S.my.includes(i));if(ids.length){S.my=[...S.my,...ids];store.set('tsh_myorders',S.my)}got(r)},e=>console.warn(e));
+ if(S.owner||S.shopId){let first=true;const q=S.db.collection('orders');(S.owner?q:q.where('shopId','==',S.shopId)).onSnapshot(r=>{const n=first?0:r.added.filter(i=>r.docs.find(d=>d.id===i)?.data().buyer!==S.me).length;first=false;got(r,n)},e=>console.warn(e))}}
+export async function hideSamples(h){await S.db.doc('site/settings').set({hide:h});S.hide=h;store.set('tsh_hide',h);dirty()}
 /* صاحب السوق يضيف ويعدّل أي محل، وصاحب المحل يعدّل محله بس */
 const localShops=()=>store.set('tsh_shops',Object.values(S.shops));
-export async function saveShop(s){const id=S.owner?s.id||uid('m'):S.me,c=cleanShop({...s,id,created:s.created||Date.now()});if(S.db){c.pub=id===S.me||!s.pub?await keys(true):s.pub;const p={...c};if(!p.pub)delete p.pub;await S.db.doc('shops/'+id).set(p)}S.shops[id]=c;if(!S.db)localShops();dirty();return c}
+export async function saveShop(s){const id=S.owner?s.id||uid('m'):S.shopId||S.me,c=cleanShop({...s,id,created:s.created||Date.now()});if(S.fire){delete c.pub;await S.db.doc('shops/'+id).set(c)}else if(S.db){c.pub=id===S.me||!s.pub?await keys(true):s.pub;const p={...c};if(!p.pub)delete p.pub;await S.db.doc('shops/'+id).set(p)}S.shops[id]=c;if(!S.db)localShops();dirty();return c}
 export async function dropShop(id){if(S.db)await S.db.doc('shops/'+id).delete();delete S.shops[id];if(!S.db)localShops();dirty()}
-export const myShop=()=>S.shops[S.me];
+export const myShop=()=>S.shops[S.shopId||S.me];
 /* تخصيص واجهة المحل: لون، لافتة، سقيفة، ترتيب، غلاف، جملة */
 export const styleOf=s=>{const t={sign:'plain',top:'awning',lay:'grid',cov:'store',say:'',...STYLES[s.id],...S.styles?.[s.id]};return{c:okColor(t.c,s.color),sign:SIGNS[t.sign]?t.sign:'plain',top:TOPS[t.top]?t.top:'flat',lay:LAYS[t.lay]?t.lay:'grid',cov:SPACES[t.cov]?t.cov:'store',say:String(t.say||'').slice(0,60)}};
 export async function saveStyle(id,t){const m={...S.styles,[id]:t};if(!t)delete m[id];if(S.db)await S.db.doc('site/styles').set({map:m});else store.set('tsh_styles',m);S.styles=m}
