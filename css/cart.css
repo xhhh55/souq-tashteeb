@@ -30,3 +30,4 @@
 @media(max-width:700px){.dn .row .btn{flex:1}}
 body[data-p=done] #app{background:var(--glaze)}
 .df{color:light-dark(#a3261a,#ff9d8f)!important;display:block}
+.lg form{max-width:420px;margin-block:20px}.lg .row{margin-top:20px}.lg h2{margin-top:44px}.pwb{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0}.pwb dd{margin:0;text-align:right}.pwb code{font-size:20px;letter-spacing:.04em;user-select:all}

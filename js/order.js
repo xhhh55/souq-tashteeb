@@ -45,7 +45,7 @@ export function afterOrder(re){const f=$('#co');if(!f)return;const upd=()=>{$('#
   const area=F.area.trim(),mark=F.mark.trim(),a={n:F.n.trim()||area,area,mark,floor:F.floor};store.set('tsh_addrs',[a,...addrs().filter(x=>!(x.area===area&&x.mark===mark))].slice(0,6));
   S.cust={name:F.name.trim(),phone:phone(F.phone),addr:`${area}، ${mark}`};
   let r;try{r=await checkout({skip:F.skip,notes:F.notes,floor:F.floor,day:F.day?+F.day:0,slot:F.slot})}catch(x){console.warn(x);r={made:[],bad:['المحلات']}}
-  if(r.made.length){store.set('tsh_last',{made:r.made,bad:r.bad});F.notes={};F.skip=new Set;F.day=F.slot='';location.replace('#done')}else{b.disabled=false;b.textContent='أرسل الطلب';E.hidden=false;E.textContent='ما انرسل. تأكد من الاتصال وجرّب مرة ثانية، سلتك محفوظة.'}}}
+  if(r.made.length){store.set('tsh_last',{made:r.made,bad:r.bad});F.notes={};F.skip=new Set;F.day=F.slot='';location.replace('#done')}else{b.disabled=false;b.textContent='أرسل الطلب';E.hidden=false;E.textContent=({price:'المحل غيّر سعر مادة هسه. راجع سلتك وأرسل مرة ثانية.',many:'وصلت طلبات كثيرة من عندك. جرّب بعد ساعة.'})[r.why]||'ما انرسل. تأكد من الاتصال وجرّب مرة ثانية، سلتك محفوظة.'}}}
 
 /* ---------- وصل الطلب ---------- */
 export function vDone(){const L=store.get('tsh_last',null),l=(L?.made||[]).map(i=>S.orders[i]).filter(Boolean);if(!l.length)return `<section class="wrap empty"><h1>ما عندك طلب جديد</h1><a class="btn" href="#orders">طلباتي</a></section>`;const real=l.filter(o=>!isDemo(o)),I=info(l[0].id),c=I.cust||{};

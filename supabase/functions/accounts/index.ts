@@ -1,0 +1,60 @@
+// حسابات السوق: صاحب السوق يفتح حسابه برمز لمرة وحدة، ويسوي حسابات المحلات
+import { createClient } from 'npm:@supabase/supabase-js@2';
+const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
+const db = createClient(Deno.env.get('SUPABASE_URL')!, keys.default ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false, autoRefreshToken: false } });
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST' };
+class E extends Error {}
+const must = <T>(r: { data: T; error: unknown }) => { if (r.error) throw r.error; return r.data; };
+const mail = (v: unknown) => { const m = String(v ?? '').trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) || m.length > 80) throw new E('email'); return m; };
+const newPass = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789', b = crypto.getRandomValues(new Uint8Array(12)); return [...b].map((x, i) => (i && i % 4 === 0 ? '-' : '') + a[x % a.length]).join(''); };
+
+async function claim(b: Record<string, unknown>) {
+  const code = String(b.code ?? ''), password = String(b.password ?? ''), email = mail(b.email);
+  if (password.length < 8 || password.length > 72) throw new E('password');
+  if (!must(await db.rpc('srv_setup_ok', { code }))) throw new E('code');
+  const r = await db.auth.admin.createUser({ email, password, email_confirm: true });
+  if (r.error) throw new E(r.error.code === 'email_exists' ? 'exists' : 'password');
+  const id = r.data.user!.id, u = await db.rpc('srv_setup_use', { code, uid: id, mail: email });
+  if (u.error || !u.data) { await db.auth.admin.deleteUser(id); throw new E('code'); }
+  return { ok: true };
+}
+async function caller(req: Request) {
+  const t = (req.headers.get('authorization') ?? '').replace(/^Bearer /i, ''), { data } = await db.auth.getUser(t);
+  if (!data?.user) throw new E('denied');
+  const m = must(await db.from('members').select('role').eq('user_id', data.user.id).maybeSingle());
+  if ((m as { role?: string } | null)?.role !== 'owner') throw new E('denied');
+}
+// يربط إيميل بمحل ويرجّع كلمة السر مرة وحدة. إيميل فارغ يفصل المحل
+async function link(b: Record<string, unknown>) {
+  const shop = String(b.shop ?? ''), m = b.email ? mail(b.email) : '';
+  if (!must(await db.from('shops').select('id').eq('id', shop).maybeSingle())) throw new E('shop');
+  const old = must(await db.from('members').select('user_id,email').eq('shop_id', shop).maybeSingle()) as { user_id: string; email: string } | null;
+  if (old && old.email === m) {
+    if (!b.reset) return { ok: true };
+    const password = newPass(); must(await db.auth.admin.updateUserById(old.user_id, { password }));
+    return { ok: true, password };
+  }
+  let id = m ? must(await db.rpc('srv_user', { mail: m })) as string | null : null;
+  if (id && must(await db.from('members').select('user_id').eq('user_id', id).maybeSingle())) throw new E('used');
+  if (old) must(await db.auth.admin.deleteUser(old.user_id));
+  if (!m) return { ok: true };
+  const password = newPass();
+  if (id) must(await db.auth.admin.updateUserById(id, { password, email_confirm: true }));
+  else id = must(await db.auth.admin.createUser({ email: m, password, email_confirm: true })).user!.id;
+  must(await db.from('members').insert({ user_id: id, role: 'vendor', shop_id: shop, email: m }));
+  return { ok: true, password };
+}
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  const out = (v: unknown) => Response.json(v, { headers: cors });
+  try {
+    const b = await req.json();
+    if (b.do === 'claim') return out(await claim(b));
+    await caller(req);
+    if (b.do === 'link') return out(await link(b));
+    throw new E('bad');
+  } catch (e) {
+    if (!(e instanceof E)) console.error(e);
+    return out({ error: e instanceof E ? e.message : 'server' });
+  }
+});

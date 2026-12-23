@@ -1,3 +1,2 @@
-// إعدادات مشروع Firebase. هذي القيم عامة بطبيعتها، والحماية بقواعد firestore.rules
-// إذا apiKey فارغ، الموقع يشتغل كنسخة عرض والطلبات تبقى على جهاز الزائر
-export default{apiKey:'',authDomain:'',projectId:'',appId:''};
+// إعدادات القاعدة. هذا المفتاح عام بطبيعته، والحماية بقواعد القاعدة (supabase/migrations). فارغ = نسخة عرض
+export default{url:'https://svjczslsjgokhawqkjhj.supabase.co',key:'sb_publishable_Boc0Ed-9W26ZbnDQuU8PRg_UoNfZjV_'};
