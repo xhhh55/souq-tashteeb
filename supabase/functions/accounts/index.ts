@@ -1,8 +1,13 @@
 // حسابات السوق: صاحب السوق يفتح حسابه برمز لمرة وحدة، ويسوي حسابات المحلات
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { createClient } from 'npm:@supabase/supabase-js@2.121.0';
 const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
 const db = createClient(Deno.env.get('SUPABASE_URL')!, keys.default ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false, autoRefreshToken: false } });
-const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST' };
+// المواقع المسموح لها تنادي الدالة. موقع جديد: أضفه بمتغير SITE_ORIGINS مفصول بفاصلة
+const sites = ['https://xhhh55.github.io', 'http://localhost:8794', ...(Deno.env.get('SITE_ORIGINS') ?? '').split(',').map((s) => s.trim()).filter(Boolean)];
+const cors = (req: Request) => { const o = req.headers.get('origin') ?? ''; return { 'Access-Control-Allow-Origin': sites.includes(o) ? o : sites[0], 'Vary': 'Origin', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST' }; };
+const ipOf = (req: Request) => req.headers.get('cf-connecting-ip') ?? (req.headers.get('x-forwarded-for') ?? '').split(',')[0].trim();
+const rate = async (what: string, who: string, lim: number, mins: number) => { if (!must(await db.rpc('srv_rate', { what, who, lim, mins }))) throw new E('many'); };
+const body = async (req: Request) => { const t = await req.text(); if (t.length > 4000) throw new E('bad'); try { const b = JSON.parse(t); if (b && typeof b === 'object' && !Array.isArray(b)) return b as Record<string, unknown>; } catch { /* تحت */ } throw new E('bad'); };
 class E extends Error {}
 const must = <T>(r: { data: T; error: unknown }) => { if (r.error) throw r.error; return r.data; };
 const mail = (v: unknown) => { const m = String(v ?? '').trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) || m.length > 80) throw new E('email'); return m; };
@@ -45,11 +50,16 @@ async function link(b: Record<string, unknown>) {
   return { ok: true, password };
 }
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
-  const out = (v: unknown) => Response.json(v, { headers: cors });
+  const h = cors(req), origin = req.headers.get('origin');
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: h });
+  const out = (v: unknown, status = 200) => Response.json(v, { headers: h, status });
+  if (req.method !== 'POST') return out({ error: 'bad' }, 405);
+  if (origin && !sites.includes(origin)) return out({ error: 'denied' }, 403);
   try {
-    const b = await req.json();
+    const b = await body(req);
+    if (b.do === 'claim') await rate('claim', ipOf(req), 8, 60);
     if (b.do === 'claim') return out(await claim(b));
+    await rate('acc', ipOf(req), 60, 60);
     await caller(req);
     if (b.do === 'link') return out(await link(b));
     throw new E('bad');

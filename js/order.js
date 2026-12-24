@@ -1,5 +1,5 @@
 // الطلب: التوفير، صفحة إتمام الطلب، التأكيد، ومتابعة الطلبات
-import {S,$,$$,esc,fmt,money,cnt,ic,home,saveHome,rows,byShop,checkout,item,items,shop,same,src,sheet,toast,store,STAGES,SL,setStatus,addSpace,styleOf,saveSeen,acct,saveAcct} from './core.js';
+import {S,$,$$,esc,fmt,money,cnt,ic,home,saveHome,rows,byShop,checkout,item,items,shop,same,src,sheet,toast,store,STAGES,SL,setStatus,addSpace,styleOf,saveSeen,acct,saveAcct,cleanAddr,addrLine} from './core.js';
 const D=(t,o)=>new Date(t).toLocaleDateString('ar-IQ-u-nu-latn',o),H=t=>D(t,{weekday:'long',day:'numeric',month:'long'}),W=t=>new Date(t).toLocaleString('ar-IQ-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const nShop=n=>cnt(n,'محل واحد','محلين','محلات','محل'),nItem=n=>cnt(n,'مادة وحدة','مادتين','مواد','مادة');
 
@@ -20,7 +20,7 @@ export function saveSheet(keep,rd){const r=saver();if(!r)return;const d=sheet(`<
 export const AREAS='الكرادة،المنصور،زيونة،الجادرية،اليرموك،الأعظمية،الكاظمية،الدورة،السيدية،البنوك،الشعب،حي الجامعة،العامرية،الغزالية،بغداد الجديدة،الزعفرانية،البياع،الحارثية،القادسية،شارع فلسطين،مدينة الصدر،الحرية،الشعلة،أبو غريب،التاجي'.split('،');
 const SLOT=[['am','الصبح','9 – 12'],['pm','الظهر','12 – 4'],['ev','العصر','4 – 8']];
 export const FLOORS=['أرضي','الأول','الثاني','الثالث','الرابع وفوق'];
-export const addrs=()=>{const l=store.get('tsh_addrs',[]);return(Array.isArray(l)?l:[]).filter(a=>a&&a.area).slice(0,6).map(a=>({n:String(a.n||a.area).slice(0,20),area:String(a.area).slice(0,40),mark:String(a.mark||'').slice(0,120),floor:FLOORS.includes(a.floor)?a.floor:FLOORS[0]}))};
+export const addrs=()=>{const l=store.get('tsh_addrs',[]);return(Array.isArray(l)?l:[]).filter(a=>a&&a.area).slice(0,6).map(a=>({...cleanAddr(a),n:String(a.n||a.area).slice(0,20),area:String(a.area).slice(0,40),mark:String(a.mark||'').slice(0,120),floor:FLOORS.includes(a.floor)?a.floor:FLOORS[0]}))};
 let F=null; // المسودّة تبقى إذا رحت ورجعت
 const init=()=>{const a=addrs()[0];F={name:S.cust.name||'',phone:S.cust.phone||'',area:a?.area||'',mark:a?.mark||S.cust.addr||'',floor:a?.floor||FLOORS[0],n:a?.n||'',day:'',slot:'',skip:new Set,notes:{}}};
 /* الأرقام العربية و+964 تنكتب مثل 07 */
@@ -42,8 +42,8 @@ export function afterOrder(re){const f=$('#co');if(!f)return;const upd=()=>{$('#
  f.addEventListener('focusout',e=>{const t=e.target;if(chk[t.name]&&t.value)chk[t.name]()});
  f.onclick=e=>{const b=e.target.closest('[data-adr]');if(!b)return;const a=addrs()[b.dataset.adr];Object.assign(F,a||{n:'',area:'',mark:'',floor:FLOORS[0]});const y=scrollY;re();scrollTo(0,y);if(!a)$('[name=area]').focus()};
  f.onsubmit=async e=>{e.preventDefault();const bad=Object.keys(chk).filter(k=>!chk[k]());if(bad.length){f.elements[bad[0]].focus();return}const b=$('#cob'),E=$('#coe');E.hidden=true;b.disabled=true;b.textContent='يرسل…';
-  const area=F.area.trim(),mark=F.mark.trim(),a={n:F.n.trim()||area,area,mark,floor:F.floor};store.set('tsh_addrs',[a,...addrs().filter(x=>!(x.area===area&&x.mark===mark))].slice(0,6));
-  S.cust={name:F.name.trim(),phone:phone(F.phone),addr:`${area}، ${mark}`};if(S.acct){const c=acct();saveAcct({...c,name:c.name||S.cust.name,addrs:addrs()}).catch(x=>console.warn(x))}
+  const area=F.area.trim(),mark=F.mark.trim(),was=addrs().find(x=>x.area===area&&x.mark===mark),a={...(was||{}),n:F.n.trim()||area,area,mark,floor:F.floor};store.set('tsh_addrs',[a,...addrs().filter(x=>!(x.area===area&&x.mark===mark))].slice(0,6));
+  S.cust={name:F.name.trim(),phone:phone(F.phone),addr:addrLine(a)};if(S.acct){const c=acct();saveAcct({...c,name:c.name||S.cust.name,addrs:addrs()}).catch(x=>console.warn(x))}
   let r;try{r=await checkout({skip:F.skip,notes:F.notes,floor:F.floor,day:F.day?+F.day:0,slot:F.slot})}catch(x){console.warn(x);r={made:[],bad:['المحلات']}}
   if(r.made.length){store.set('tsh_last',{made:r.made,bad:r.bad});F.notes={};F.skip=new Set;F.day=F.slot='';location.replace('#done')}else{b.disabled=false;b.textContent='أرسل الطلب';E.hidden=false;E.textContent=({price:'المحل غيّر سعر مادة هسه. راجع سلتك وأرسل مرة ثانية.',many:'وصلت طلبات كثيرة من عندك. جرّب بعد ساعة.'})[r.why]||'ما انرسل. تأكد من الاتصال وجرّب مرة ثانية، سلتك محفوظة.'}}}
 
@@ -52,7 +52,8 @@ export function vDone(){const L=store.get('tsh_last',null),l=(L?.made||[]).map(i
  return `<section class="dn"><div class="dnt">${ic('ok')}<h1>${real.length?`وصل طلبك ${real.length>2?'لـ':'ل'}${nShop(real.length)}`:'هذا طلب تجربة'}</h1><p>${real.length?`المحل يتصل على <bdi dir="ltr">${esc(c.phone||S.cust.phone)}</bdi> حتى يأكد الموعد.`:'المحلات اللي طلبت منها نماذج للعرض، فما وصل الطلب لأحد. المتابعة تشتغل حتى تشوف شكلها.'}</p>${L.bad?.length?`<p class="wrn">ما انرسل لـ${esc(L.bad.join('، '))}. موادهم بقت بالسلة.</p>`:''}</div>
  <div class="rcs">${l.map(o=>`<article class="rc"><header><b>${esc(o.shopName)}</b>${isDemo(o)?'<em>تجربة</em>':''}</header><p class="no" dir="ltr">${esc(o.id)}</p><ul>${o.items.slice(0,5).map(i=>`<li><span>${esc(i.n)}</span><b>${fmt(i.q)} ${esc(i.u)}</b></li>`).join('')}${o.items.length>5?`<li><span>و${nItem(o.items.length-5)} بعد</span></li>`:''}</ul><div class="rcf"><span>${slotT(info(o.id).cust)}</span>${money(o.total)}</div></article>`).join('')}</div>
  <div class="row"><a class="btn lt big" href="#orders">تابع الطلب</a><button class="btn gh big" data-cp>${ic('dup')}انسخ الملخص</button></div></section>`}
-const isDemo=o=>o.local&&S.mode!=='wait'&&(shop(o.shopId)?.sample||!S.db);
+/* local = ما طلع من الجهاز أبداً */
+const isDemo=o=>!!o.local;
 const info=id=>store.get('tsh_info',{})[id]||{};
 export const slotT=c=>c?.day?`${H(c.day)}${c.slot?'، '+(SLOT.find(s=>s[0]===c.slot)?.[1]||''):''}`:'بأقرب وقت';
 const text=l=>l.map(o=>`${o.shopName}، طلب ${o.id}\n${o.items.map(i=>`- ${i.n}: ${fmt(i.q)} ${i.u}`).join('\n')}\nالمجموع مع التوصيل: ${fmt(o.total)} د.ع`).join('\n\n');

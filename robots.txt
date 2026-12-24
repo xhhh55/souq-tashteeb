@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /souq-tashteeb/admin.html

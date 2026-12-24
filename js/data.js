@@ -46,7 +46,11 @@ export const SHOPS=[
   ["فانوس نحاس مخرّم", "light", 65000, "قطعة", "lantern"],
   ["إنارة سقف كرة زجاج", "light", 68000, "قطعة", "globe"],
   ["ثريا كلاسيك 6 شمعات", "light", 185000, "قطعة", "chand"],
-  ["فانوس جداري خارجي", "light", 95000, "قطعة", "slamp"]]},
+  ["فانوس جداري خارجي", "light", 95000, "قطعة", "slamp"],
+  ["مروحة سقف 4 ريش", "light", 78000, "قطعة", "fan"],
+  ["فانوس سقف نحاسي", "light", 135000, "قطعة", "lantern2"],
+  ["ثريا شمع سودة وذهبي", "light", 240000, "قطعة", "chand2"],
+  ["أباجورة ميز صناعية", "light", 42000, "قطعة", "plamp"]]},
  {id:'s4',name:'مؤسسة الإعمار للمواد',area:'الشيخ عمر',phone:'0770 555 0104',color:'#3f3b37',hours:'7 ص – 6 م',fee:25000,min:200000,items:[
   ["أسمنت بورتلاندي 50 كغم","plaster",6500,"كيس","cement"],
   ["رمل لبخ","plaster",25000,"م³","sand"],
@@ -64,7 +68,8 @@ export const SHOPS=[
   ["لوح جبسم بورد عادي","gyps",6250,"لوح","sheet"],
   ["خلاط مغسلة كروم","plumb",39000,"قطعة","faucet"],
   ["سلّم ألمنيوم 6 درجات", "tools", 48000, "قطعة", "ladder"],
-  ["صندوق عدة مع دريل", "tools", 115000, "طقم", "toolbox"]]},
+  ["صندوق عدة مع دريل", "tools", 115000, "طقم", "toolbox"],
+  ["صندوق عدة معدن بجرارات", "tools", 95000, "قطعة", "toolch"]]},
  {id:'s5',name:'صحيات الأمل',area:'الأعظمية',phone:'0770 555 0105',color:'#334d5f',hours:'10 ص – 10 م',fee:7500,min:50000,items:[
   ["بوري بي بي آر 1/2 إنج","plumb",1750,"متر","ppr"],
   ["بوري صرف 4 إنج","plumb",3500,"متر","drain"],
@@ -161,7 +166,27 @@ export const SHOPS=[
   ["مزهرية سيراميك مرسومة", "art", 42000, "قطعة", "vase2"],
   ["مزهرية نحاس منقوشة", "art", 55000, "قطعة", "vase3"],
   ["ميز مكتب معدن بجرارات", "office", 340000, "قطعة", "desk2"],
-  ["رفوف حديد وخشب 5 طبقات", "office", 195000, "قطعة", "shelf2"]]},
+  ["رفوف حديد وخشب 5 طبقات", "office", 195000, "قطعة", "shelf2"],
+  ["قنفة جلد وقماش بمخاد", "decor", 1250000, "قطعة", "sofa4"],
+  ["قنفة خشب رمادية", "decor", 520000, "قطعة", "sofa5"],
+  ["كرسي كلاسيك مخمل أخضر", "decor", 210000, "قطعة", "arm3"],
+  ["كرسي هزاز خشب", "decor", 145000, "قطعة", "rocking"],
+  ["كونسول مدخل محفور", "decor", 230000, "قطعة", "console"],
+  ["كونسول خشب طويل", "decor", 260000, "قطعة", "cconsole"],
+  ["جرارات خشب محفورة", "decor", 310000, "قطعة", "commode"],
+  ["خزانة عرض خشب", "decor", 380000, "قطعة", "cabinet2"],
+  ["ميز وسط خشب مربع", "decor", 135000, "قطعة", "ctable"],
+  ["ميز جانبي 3 طوابق", "decor", 48000, "قطعة", "side2"],
+  ["برفان خشب ورسم طاووس", "art", 175000, "قطعة", "screen"],
+  ["طقم شمعدان نحاس", "art", 68000, "طقم", "candle"],
+  ["مزهرية سيراميك بيضة", "art", 28000, "قطعة", "vase4"],
+  ["تمثال نصفي مرمر", "art", 95000, "قطعة", "bust"],
+  ["تمثال حصان أبيض", "art", 45000, "قطعة", "horse"],
+  ["ساعة أرضية خشب", "art", 420000, "قطعة", "gclock"],
+  ["ساعة ميز خشب", "art", 60000, "قطعة", "mclock"],
+  ["سلة خوص", "art", 18000, "قطعة", "basket"],
+  ["رفوف حديد وخشب بجرار", "office", 360000, "قطعة", "shelf3"],
+  ["رفوف عرض مربعات", "office", 185000, "قطعة", "display"]]},
  {id:'s10',name:'حدائق دجلة',area:'الجادرية',phone:'0770 555 0110',color:'#354d31',hours:'8 ص – 9 م',fee:15000,min:50000,items:[
   ["برگولة خشب 3×2.6","out",890000,"قطعة","pergola"],
   ["جلسة خارجية كرسيين وميز","out",345000,"طقم","outset"],
@@ -177,7 +202,10 @@ export const SHOPS=[
   ["مزهرية فخار يدوية", "art", 32000, "قطعة", "vase"],
   ["نبتة طويلة بسندانة فخار", "plants", 48000, "قطعة", "plant2"],
   ["صبّار بسندانة بيضة", "plants", 15000, "قطعة", "plant3"],
-  ["طقم حديقة قابل للطي", "out", 190000, "طقم", "gset"]]},
+  ["طقم حديقة قابل للطي", "out", 190000, "طقم", "gset"],
+  ["ميز رحلات خشب بمصطبتين", "out", 220000, "قطعة", "picnic"],
+  ["حوض زرع خشب مرفوع", "plants", 58000, "قطعة", "planter2"],
+  ["كرسي حديقة بلاستك", "out", 12000, "قطعة", "pchair"]]},
  {id:'s11',name:'نسمة للتبريد',area:'الدورة',phone:'0770 555 0111',color:'#24384a',hours:'9 ص – 11 م',fee:10000,min:0,items:[
   ["سبالت 1.5 طن إنفرتر","cool",690000,"قطعة","ac"],
   ["سخان كهرباء 50 لتر","cool",133000,"قطعة","heater"],
@@ -195,7 +223,9 @@ export const SHOPS=[
   ["ثلاجة عرض حلويات", "cafe", 1650000, "قطعة", "showcase"],
   ["ثريا معلقة حديثة", "light", 119000, "قطعة", "pendant"],
   ["ميز طعام 6 كراسي", "cafe", 890000, "طقم", "dining"],
-  ["كرسي بار معدن عتيق", "cafe", 85000, "قطعة", "stool2"]]},
+  ["كرسي بار معدن عتيق", "cafe", 85000, "قطعة", "stool2"],
+  ["لوح قائمة واقف", "cafe", 55000, "قطعة", "menub"],
+  ["كرسي خشب بلا ظهر", "cafe", 32000, "قطعة", "stool3"]]},
  {id:'s13',name:'واجهات بغداد',area:'شارع فلسطين',phone:'0770 555 0113',color:'#24303c',hours:'9 ص – 9 م',fee:20000,min:100000,items:[
   ["ستاند رفوف مضيء للمحلات", "shopfit", 340000, "قطعة", "gondola"],
   ["ستاند ملابس نحاسي", "shopfit", 185000, "قطعة", "rack"],
@@ -264,21 +294,21 @@ export const STYLES={s1:{sign:'plain',top:'flat',lay:'grid',cov:'bath'},s2:{sign
 export const SIGNS={plain:'لون سادة',walnut:'خشب جوز',oak:'خشب بلوط',metal:'معدن',glaze:'قاشاني',marble_mosul:'مرمر',stone:'حجر',brick:'طابوق'},TOPS={awning:'مظلة مخططة',arch:'قوس',lamps:'إنارة معلّقة',flat:'بسيطة'},LAYS={grid:'شبكة',feature:'قطعة بارزة',rows:'قائمة'};
 // مساحات البيت: كل مساحة تعرض صور منتجاتها. t = لون الأرضية بالكرت
 export const SPACES={
- living:{n:'الصالة',c:'#78573b',im:['sofa','arm','coffee','rug','lamp','tv','pendant','pendant2','curtain','shelf','plant','dining','ac','parq_oak','parq_walnut','skirting','porc_beige','porc_grey','marble_beige','paint_white','paint_color','paint_l','roller','wp_modern','wp_classic','ceiling','spot','switch','door','window','balcony','art','vase','clock','cushion','dallah','lantern','parq_herring','slats','microcement','sofa2','sofa3','arm2','lounge','pouf','coffee2','coffee3','buffet','unit','chand','globe','mirror2','frame','vase2','vase3','plant2','plant3','parq_smoked','cotto']},
+ living:{n:'الصالة',c:'#78573b',im:['sofa','arm','coffee','rug','lamp','tv','pendant','pendant2','curtain','shelf','plant','dining','ac','parq_oak','parq_walnut','skirting','porc_beige','porc_grey','marble_beige','paint_white','paint_color','paint_l','roller','wp_modern','wp_classic','ceiling','spot','switch','door','window','balcony','art','vase','clock','cushion','dallah','lantern','parq_herring','slats','microcement','sofa2','sofa3','arm2','lounge','pouf','coffee2','coffee3','buffet','unit','chand','globe','mirror2','frame','vase2','vase3','plant2','plant3','parq_smoked','cotto','sofa4','sofa5','arm3','rocking','console','commode','cabinet2','ctable','cconsole','side2','screen','candle','vase4','bust','horse','gclock','mclock','basket','fan','lantern2','chand2','plamp']},
  kitchen:{n:'المطبخ',c:'#234342',im:['kitchen','kitchen_alu','top_quartz','top_granite','cer_white','glaze','porc_beige','porc_grey','granite','marble_beige','faucet','faucet_brass','pendant','spot','dining','window','switch','glue','grout','ppr','drain','stool','fridge','cooker','hood','dishwasher','cooler','zellige','marble_carrara','parq_herring','dtable','dchair','globe','cotto']},
  bath:{n:'الحمام',c:'#334d5f',im:['bathset','vanity','wc','mirror','shower','shower2','faucet','faucet_brass','heater','glaze','cer_white','terrazzo','porc_grey','marble_mosul','wallight','sheet_green','elastic','glue','grout','ppr','drain','washer','zellige','microcement','marble_carrara','marble_green','mirror2']},
- bed:{n:'غرفة النوم',c:'#59404d',im:['bed','wardrobe','rug','lamp','curtain','arm','shelf','mirror','ac','parq_walnut','parq_oak','woodtile','skirting','wp_modern','wp_classic','paint_white','paint_color','ceiling','pendant2','spot','switch','door','window','parq_herring','slats','cushion','art','vase','clock','pouf','mirror2','frame','lounge','parq_smoked']},
+ bed:{n:'غرفة النوم',c:'#59404d',im:['bed','wardrobe','rug','lamp','curtain','arm','shelf','mirror','ac','parq_walnut','parq_oak','woodtile','skirting','wp_modern','wp_classic','paint_white','paint_color','ceiling','pendant2','spot','switch','door','window','parq_herring','slats','cushion','art','vase','clock','pouf','mirror2','frame','lounge','parq_smoked','commode','side2','rocking','arm3','screen','plamp','fan']},
  kids:{n:'غرفة الأطفال',c:'#6d5a35',im:['bunk','cot','kdesk','ktoys','krug','kshelf','curtain','lamp','plant','paint_color','wp_modern','parq_oak','parq_herring','ac','cushion','window']},
- hall:{n:'المدخل والدرج',c:'#673a30',im:['stairs','door2','door','mirror','glaze','terrazzo','marble_mosul','marble_beige','granite','rug','wallight','pendant','pendant2','plant','skirting','paint_white','spot','switch','marble_carrara','marble_green','lantern','art','vase','clock','slats','mirror2','frame','chand','buffet','plant2','cotto']},
- roof:{n:'السطح',c:'#7d663b',im:['pergola','outset','grill','planter','tank','interlock','grass','bitumen','foam','elastic','swing','wallight','plant','solar','solarheat','battery']},
- garden:{n:'الحديقة',c:'#354d31',im:['swing','palm','planter','outset','gardenlight','grass','interlock','grill','plant','stone','pergola','awning','fountain','lantern','vase','genset','gset','slamp','plant2']},
+ hall:{n:'المدخل والدرج',c:'#673a30',im:['stairs','door2','door','mirror','glaze','terrazzo','marble_mosul','marble_beige','granite','rug','wallight','pendant','pendant2','plant','skirting','paint_white','spot','switch','marble_carrara','marble_green','lantern','art','vase','clock','slats','mirror2','frame','chand','buffet','plant2','cotto','console','cconsole','gclock','bust','lantern2','vase4']},
+ roof:{n:'السطح',c:'#7d663b',im:['pergola','outset','grill','planter','tank','interlock','grass','bitumen','foam','elastic','swing','wallight','plant','solar','solarheat','battery','picnic','planter2','pchair']},
+ garden:{n:'الحديقة',c:'#354d31',im:['swing','palm','planter','outset','gardenlight','grass','interlock','grill','plant','stone','pergola','awning','fountain','lantern','vase','genset','gset','slamp','plant2','picnic','planter2','pchair']},
  facade:{n:'الواجهة',c:'#5d564a',im:['brick','stone','window','balcony','door2','wallight','dblglass','netting','marble_mosul','mesh','cement','sand','smartlock','cctv','awning','slamp','plant2']},
  structure:{n:'التأسيس',c:'#3f3b37',im:['cement','sand','mesh','ppr','drain','wire','conduit','board','switch','bitumen','foam','elastic','sheet','sheet_green','putty','primer','glue','grout','tank','ladder','toolbox','roller','inverter','battery','solar','solarcable','genset']},
- cafe:{n:'كافيه',c:'#5a2a22',biz:1,im:['coffeebar','espresso','cafeset','stool','booth','showcase','pendant','track','sign','awning','terrazzo','glaze','brick','parq_walnut','paint_color','shelf','plant','wallight','ac','cctv','marble_green','slats','zellige','art','dishwasher','cooler','microcement','sofa3','stool2','globe','coffee2','dtable','dchair','gset','vase2']},
- rest:{n:'مطعم',c:'#3b3024',biz:1,im:['dining','booth','cafeset','pendant','wallight','pendant2','showcase','stool','coffeebar','cashier','parq_walnut','brick','stone','porc_grey','sign','awning','ac','plant','outset','cctv','fridge','cooker','hood','dishwasher','lantern','slats','dtable','dchair','chand','sofa2','buffet','stool2','globe']},
- store:{n:'محل',c:'#24303c',biz:1,im:['gondola','rack','cashier','sign','awning','track','showcase','partition','porc_beige','porc_grey','spot','ceiling','paint_white','paint_color','smartlock','cctv','ac','balcony','dblglass','mirror','coffee','slats','microcement','clock','shelf2','globe','pouf']},
- office:{n:'مكتب',c:'#33475a',biz:1,im:['desk','ochair','meeting','partition','shelf','track','spot','ceiling','parq_oak','paint_white','ac','plant','arm','smartlock','switch','curtain','lamp','cctv','cooler','clock','art','slats','lounge','desk2','shelf2','buffet','sofa3','plant3','unit','arm2']},
- salon:{n:'صالون',c:'#59404d',biz:1,im:['barber','station','cashier','arm','mirror','track','porc_grey','terrazzo','marble_mosul','paint_color','plant','heater','ac','vanity','sign','awning','marble_green','zellige','microcement','clock','washer','barber2','mirror2','pouf','sofa2','chand']},
+ cafe:{n:'كافيه',c:'#5a2a22',biz:1,im:['coffeebar','espresso','cafeset','stool','booth','showcase','pendant','track','sign','awning','terrazzo','glaze','brick','parq_walnut','paint_color','shelf','plant','wallight','ac','cctv','marble_green','slats','zellige','art','dishwasher','cooler','microcement','sofa3','stool2','globe','coffee2','dtable','dchair','gset','vase2','menub','stool3','sofa5','lantern2','fan','picnic','plamp']},
+ rest:{n:'مطعم',c:'#3b3024',biz:1,im:['dining','booth','cafeset','pendant','wallight','pendant2','showcase','stool','coffeebar','cashier','parq_walnut','brick','stone','porc_grey','sign','awning','ac','plant','outset','cctv','fridge','cooker','hood','dishwasher','lantern','slats','dtable','dchair','chand','sofa2','buffet','stool2','globe','lantern2','chand2','screen','cconsole','candle','fan','menub']},
+ store:{n:'محل',c:'#24303c',biz:1,im:['gondola','rack','cashier','sign','awning','track','showcase','partition','porc_beige','porc_grey','spot','ceiling','paint_white','paint_color','smartlock','cctv','ac','balcony','dblglass','mirror','coffee','slats','microcement','clock','shelf2','globe','pouf','shelf3','display','menub']},
+ office:{n:'مكتب',c:'#33475a',biz:1,im:['desk','ochair','meeting','partition','shelf','track','spot','ceiling','parq_oak','paint_white','ac','plant','arm','smartlock','switch','curtain','lamp','cctv','cooler','clock','art','slats','lounge','desk2','shelf2','buffet','sofa3','plant3','unit','arm2','shelf3','display','plamp','mclock','commode']},
+ salon:{n:'صالون',c:'#59404d',biz:1,im:['barber','station','cashier','arm','mirror','track','porc_grey','terrazzo','marble_mosul','paint_color','plant','heater','ac','vanity','sign','awning','marble_green','zellige','microcement','clock','washer','barber2','mirror2','pouf','sofa2','chand','arm3','console','chand2']},
  gym:{n:'نادي رياضي',c:'#2f3133',biz:1,im:['treadmill','bench','dumbbell','bike','rubber','mirror','track','brick','plant','ac','cooler','sign','cctv','paint_color']}
 };
 // نقاط الشراء على صور الغرف: رقم المنتج ثم موقعه
@@ -291,3 +321,6 @@ export const ADS=[
  {id:'a1',i:'img/h/tile.webp',t:'قاشاني يلبس حمامك',s:'s1',go:'item-s1p9',c:'#2b2824',on:true},
  {id:'a2',i:'img/h/paint.webp',t:'لوّنها بيوم واحد',s:'s2',go:'item-s2p7',c:'#5a2413',on:true},
  {id:'a4',i:'img/h/roof.webp',t:'سطحك يصير جلسة',s:'s10',go:'space-roof',c:'#2b2130',on:true}];
+
+/* القطع اللي عدها نموذج ثلاثي الأبعاد (img/m) */
+export const P3=new Set('ac arm arm2 arm3 awning barber barber2 basket bed menub booth buffet bust cabinet2 cafeset candle cashier cconsole cctv chand chand2 coffee coffee2 coffee3 coffeebar commode console ctable curtain dchair desk desk2 dining display door dtable espresso fan frame gardenlight gclock globe gondola grill gset horse kitchen lamp lantern2 lounge mclock meeting mirror mirror2 ochair outset palm partition pchair pendant pergola picnic plamp plant plant2 plant3 planter planter2 pouf rack rocking rug screen shelf shelf2 shelf3 showcase shower side2 sign slamp sofa sofa2 sofa3 sofa4 sofa5 stairs station stool stool2 stool3 swing tank toolch track tv unit vanity vase2 vase3 vase4 wallight wardrobe wc window'.split(' '));
