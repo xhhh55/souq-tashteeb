@@ -3,9 +3,9 @@ import {SPACES} from './data.js';import {saver,saveSheet} from './order.js';
 import {cnt,S,$,$$,esc,fmt,money,ic,home,saveHome,rows,total,addSpace,move,chooser,byShop,styleOf,item,items,src,cut,sheet,toast,uid,reduce,store} from './core.js';
 const OUT={roof:1,garden:1,facade:1,structure:1};
 /* حجم القطعة داخل الغرفة، والمعلّقات فوق */
-const BIG={sofa:1.35,bed:1.5,dining:1.4,kitchen:1.6,kitchen_alu:1.6,wardrobe:1.35,pergola:1.7,swing:1.35,palm:1.6,outset:1.3,bathset:1.4,tv:1.25,stairs:1.5,shower:1.3,shower2:1.3,door:1.25,door2:1.25,balcony:1.25,rug:1.15,curtain:1.35,arm:.95,tank:1.1,coffeebar:1.7,booth:1.4,showcase:1.25,rack:1.3,gondola:1.35,cashier:1.4,desk:1.3,meeting:1.5,cafeset:1.3,barber:1.15,station:1.25,awning:1.3,partition:1.3},HANG={pendant:1,pendant2:1,mirror:1,ac:1,shelf:1,wallight:1,window:1,spot:1,track:1,sign:1};
+const BIG={sofa:1.35,bed:1.5,dining:1.4,kitchen:1.6,kitchen_alu:1.6,wardrobe:1.35,pergola:1.7,swing:1.35,palm:1.6,outset:1.3,bathset:1.4,tv:1.25,stairs:1.5,shower:1.3,shower2:1.3,door:1.25,door2:1.25,balcony:1.25,rug:1.15,curtain:1.35,arm:.95,tank:1.1,coffeebar:1.7,booth:1.4,showcase:1.25,rack:1.3,gondola:1.35,cashier:1.4,desk:1.3,meeting:1.5,cafeset:1.3,barber:1.15,station:1.25,awning:1.3,partition:1.3,bunk:1.45,cot:1.15,kdesk:1.1,ktoys:1.1,kshelf:1.15,krug:1.2,treadmill:1.4,bench:1.15,dumbbell:1.2,bike:1.2,fridge:1.35,washer:1,cooker:1.05,dishwasher:1,genset:1.4,solar:1.3,solarheat:1.35,battery:1.1,fountain:1.3},HANG={awning:1,art:1,clock:1,hood:1,inverter:1,pendant:1,pendant2:1,mirror:1,ac:1,shelf:1,wallight:1,window:1,spot:1,track:1,sign:1};
 /* صورة المكان الفارغ ورا القطع */
-const BG={living:'room',bed:'room',kitchen:'room',hall:'room',structure:'room',bath:'../e/bath',roof:'roof',garden:'../e/garden',facade:'../e/facade',cafe:'cafe',rest:'cafe',store:'store',office:'store',salon:'store'};
+const BG={living:'room',kids:'room',gym:'store',bed:'room',kitchen:'room',hall:'room',structure:'room',bath:'../e/bath',roof:'roof',garden:'../e/garden',facade:'../e/facade',cafe:'cafe',rest:'cafe',store:'store',office:'store',salon:'store'};
 let sel=null,undo=null,by='place',seen=null;
 const shut=new Set,opened=new Set; // المساحات المفتوحة بالقائمة
 const keep=()=>{undo=JSON.stringify(home)};

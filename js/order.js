@@ -1,5 +1,5 @@
 // الطلب: التوفير، صفحة إتمام الطلب، التأكيد، ومتابعة الطلبات
-import {S,$,$$,esc,fmt,money,cnt,ic,home,saveHome,rows,byShop,checkout,item,items,shop,same,src,sheet,toast,store,STAGES,SL,setStatus,addSpace,styleOf,saveSeen} from './core.js';
+import {S,$,$$,esc,fmt,money,cnt,ic,home,saveHome,rows,byShop,checkout,item,items,shop,same,src,sheet,toast,store,STAGES,SL,setStatus,addSpace,styleOf,saveSeen,acct,saveAcct} from './core.js';
 const D=(t,o)=>new Date(t).toLocaleDateString('ar-IQ-u-nu-latn',o),H=t=>D(t,{weekday:'long',day:'numeric',month:'long'}),W=t=>new Date(t).toLocaleString('ar-IQ-u-nu-latn',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const nShop=n=>cnt(n,'محل واحد','محلين','محلات','محل'),nItem=n=>cnt(n,'مادة وحدة','مادتين','مواد','مادة');
 
@@ -17,10 +17,10 @@ export function saveSheet(keep,rd){const r=saver();if(!r)return;const d=sheet(`<
  $('#svk',d).onclick=()=>{const back=keep(),m=new Map(r.sw.map(s=>[s.from.id,s.to.id]));for(const s of home.spaces)if(!s.off){const n={};for(const[k,v]of Object.entries(s.items)){const t=m.get(k)||k;n[t]=(n[t]||0)+v}s.items=n}saveHome();d.close();rd();toast(`وفّرت ${fmt(r.save)} د.ع`,'رجّعها',back)}}
 
 /* ---------- صفحة إتمام الطلب ---------- */
-const AREAS='الكرادة،المنصور،زيونة،الجادرية،اليرموك،الأعظمية،الكاظمية،الدورة،السيدية،البنوك،الشعب،حي الجامعة،العامرية،الغزالية،بغداد الجديدة،الزعفرانية،البياع،الحارثية،القادسية،شارع فلسطين،مدينة الصدر،الحرية،الشعلة،أبو غريب،التاجي'.split('،');
+export const AREAS='الكرادة،المنصور،زيونة،الجادرية،اليرموك،الأعظمية،الكاظمية،الدورة،السيدية،البنوك،الشعب،حي الجامعة،العامرية،الغزالية،بغداد الجديدة،الزعفرانية،البياع،الحارثية،القادسية،شارع فلسطين،مدينة الصدر،الحرية،الشعلة،أبو غريب،التاجي'.split('،');
 const SLOT=[['am','الصبح','9 – 12'],['pm','الظهر','12 – 4'],['ev','العصر','4 – 8']];
-const FLOORS=['أرضي','الأول','الثاني','الثالث','الرابع وفوق'];
-const addrs=()=>{const l=store.get('tsh_addrs',[]);return(Array.isArray(l)?l:[]).filter(a=>a&&a.area).slice(0,6).map(a=>({n:String(a.n||a.area).slice(0,20),area:String(a.area).slice(0,40),mark:String(a.mark||'').slice(0,120),floor:FLOORS.includes(a.floor)?a.floor:FLOORS[0]}))};
+export const FLOORS=['أرضي','الأول','الثاني','الثالث','الرابع وفوق'];
+export const addrs=()=>{const l=store.get('tsh_addrs',[]);return(Array.isArray(l)?l:[]).filter(a=>a&&a.area).slice(0,6).map(a=>({n:String(a.n||a.area).slice(0,20),area:String(a.area).slice(0,40),mark:String(a.mark||'').slice(0,120),floor:FLOORS.includes(a.floor)?a.floor:FLOORS[0]}))};
 let F=null; // المسودّة تبقى إذا رحت ورجعت
 const init=()=>{const a=addrs()[0];F={name:S.cust.name||'',phone:S.cust.phone||'',area:a?.area||'',mark:a?.mark||S.cust.addr||'',floor:a?.floor||FLOORS[0],n:a?.n||'',day:'',slot:'',skip:new Set,notes:{}}};
 /* الأرقام العربية و+964 تنكتب مثل 07 */
@@ -29,7 +29,7 @@ const groups=()=>byShop(),picked=()=>groups().filter(g=>!F.skip.has(g.s.id)),sum
 const days=()=>Array.from({length:7},(_,i)=>{const d=new Date;d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return d.getTime()});
 const totals=()=>{const l=picked(),f=l.reduce((a,g)=>a+g.s.fee,0),t=sum();return `<h2>المجموع</h2><ul><li><span>${nItem(l.reduce((a,g)=>a+g.r.length,0))}</span><b>${fmt(t-f)}</b></li><li><span>توصيل ${nShop(l.length)}</span><b>${f?fmt(f):'مجاني'}</b></li></ul><p class="big">${money(t)}</p><p class="mut">تدفع نقداً، لكل محل من يوصلك طلبه.</p>`};
 export function vOrder(){const gs=groups();if(!gs.length)return `<section class="wrap empty"><h1>سلتك فارغة</h1><a class="btn" href="#depts">تسوّق</a></section>`;if(!F)init();const A=addrs(),ds=days();if(F.day&&!ds.some(d=>d===+F.day))F.day='';
- return `<nav class="crumb" aria-label="مسار الصفحة"><button data-back>${ic('next')}رجوع</button><a href="#cart">السلة</a><span aria-current="page">إتمام الطلب</span></nav><form class="wrap co" id="co" novalidate><div class="com"><h1>إتمام الطلب</h1>
+ return `<nav class="crumb" aria-label="مسار الصفحة"><button data-back>${ic('next')}رجوع</button><a href="#cart">السلة</a><span aria-current="page">إتمام الطلب</span></nav><form class="wrap co" id="co" novalidate><div class="com"><h1>إتمام الطلب</h1>${acct()?'':`<p class="hva"><a href="#account-order">${ic('me')}ادخل برقمك</a> حتى بياناتك تتعبّى وطلباتك تبقى وياك بأي جهاز.</p>`}
  <section><h2>لوين نوصّل؟</h2>${A.length?`<div class="chips adr">${A.map((a,i)=>`<button type="button" data-adr="${i}" aria-pressed="${a.area===F.area&&a.mark===F.mark}">${esc(a.n)}</button>`).join('')}<button type="button" data-adr="new" aria-pressed="${!F.area}">${ic('plus')}عنوان ثاني</button></div>`:''}
  <div class="cg"><label>الاسم<input name="name" autocomplete="name" maxlength="60" value="${esc(F.name)}"></label><label>الموبايل<input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="20" placeholder="0770 000 0000" value="${esc(F.phone)}"></label><label>المنطقة<input name="area" list="arl" maxlength="40" autocomplete="address-level2" value="${esc(F.area)}"><datalist id="arl">${AREAS.map(a=>`<option value="${a}">`).join('')}</datalist></label><label>الطابق<select name="floor">${FLOORS.map(f=>`<option ${f===F.floor?'selected':''}>${f}</option>`).join('')}</select></label><label class="w2">أقرب نقطة دالة<input name="mark" maxlength="120" autocomplete="street-address" placeholder="قرب جامع، صيدلية، مدرسة" value="${esc(F.mark)}"></label><label class="w2">سمّي العنوان<input name="n" maxlength="20" placeholder="البيت، الكافيه" value="${esc(F.n)}"></label></div></section>
  <section><h2>شوكت يناسبك؟</h2><div class="dy" role="radiogroup" aria-label="اليوم"><label><input type="radio" name="day" value="" ${F.day?'':'checked'}><span><b>بأقرب وقت</b></span></label>${ds.map((d,i)=>`<label><input type="radio" name="day" value="${d}" ${+F.day===d?'checked':''}><span><b>${i?D(d,{weekday:'long'}):'باچر'}</b><small>${D(d,{day:'numeric',month:'long'})}</small></span></label>`).join('')}</div><div class="dy sl3" role="radiogroup" aria-label="الوقت" ${F.day?'':'hidden'}>${SLOT.map(([k,n,h])=>`<label><input type="radio" name="slot" value="${k}" ${F.slot===k?'checked':''}><span><b>${n}</b><small dir="ltr">${h}</small></span></label>`).join('')}</div><p class="mut">كل محل يأكدلك الموعد باتصال.</p></section>
@@ -43,7 +43,7 @@ export function afterOrder(re){const f=$('#co');if(!f)return;const upd=()=>{$('#
  f.onclick=e=>{const b=e.target.closest('[data-adr]');if(!b)return;const a=addrs()[b.dataset.adr];Object.assign(F,a||{n:'',area:'',mark:'',floor:FLOORS[0]});const y=scrollY;re();scrollTo(0,y);if(!a)$('[name=area]').focus()};
  f.onsubmit=async e=>{e.preventDefault();const bad=Object.keys(chk).filter(k=>!chk[k]());if(bad.length){f.elements[bad[0]].focus();return}const b=$('#cob'),E=$('#coe');E.hidden=true;b.disabled=true;b.textContent='يرسل…';
   const area=F.area.trim(),mark=F.mark.trim(),a={n:F.n.trim()||area,area,mark,floor:F.floor};store.set('tsh_addrs',[a,...addrs().filter(x=>!(x.area===area&&x.mark===mark))].slice(0,6));
-  S.cust={name:F.name.trim(),phone:phone(F.phone),addr:`${area}، ${mark}`};
+  S.cust={name:F.name.trim(),phone:phone(F.phone),addr:`${area}، ${mark}`};if(S.acct){const c=acct();saveAcct({...c,name:c.name||S.cust.name,addrs:addrs()}).catch(x=>console.warn(x))}
   let r;try{r=await checkout({skip:F.skip,notes:F.notes,floor:F.floor,day:F.day?+F.day:0,slot:F.slot})}catch(x){console.warn(x);r={made:[],bad:['المحلات']}}
   if(r.made.length){store.set('tsh_last',{made:r.made,bad:r.bad});F.notes={};F.skip=new Set;F.day=F.slot='';location.replace('#done')}else{b.disabled=false;b.textContent='أرسل الطلب';E.hidden=false;E.textContent=({price:'المحل غيّر سعر مادة هسه. راجع سلتك وأرسل مرة ثانية.',many:'وصلت طلبات كثيرة من عندك. جرّب بعد ساعة.'})[r.why]||'ما انرسل. تأكد من الاتصال وجرّب مرة ثانية، سلتك محفوظة.'}}}
 

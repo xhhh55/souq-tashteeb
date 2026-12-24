@@ -13,14 +13,14 @@ export const spaceRail=(on='')=>`<nav class="spaces" aria-label="الأماكن"
 const SG=k=>k==='plain'||k==='metal'?'none':`url(../img/x/${k}.webp)`;
 const goods=s=>s.items.filter(x=>x.im||x.ph);
 /* صورة الواجهة ولوين تجي اللافتة بيها */
-const FY={s1:15.6,s2:11.7,s3:11.3,s4:11.4,s5:13.4,s6:12.4,s7:10.4,s8:13.6,s9:12.4,s10:12.4,s11:11.8,s12:11.8,s13:11.2,s14:11.2,s15:10.6,s16:10.6};
+const FY={s1:15.6,s2:11.7,s3:11.3,s4:11.4,s5:13.4,s6:12.4,s7:10.4,s8:13.6,s9:12.4,s10:12.4,s11:11.8,s12:11.8,s13:11.2,s14:11.2,s15:10.6,s16:10.6,s17:10.4,s18:10.2,s19:10.2,s20:10.2};
 const plain=t=>t.sign==='plain'&&t.top==='flat';
 export const front=(s,t=styleOf(s))=>FY[s.id]&&s.sample&&plain(t)?`<a class="shw" href="#shop-${esc(s.id)}" style="--y:${FY[s.id]}%"><img src="img/f/${s.id}.webp" alt="" loading="lazy" width="762" height="506"><b>${esc(s.name)}</b><small>${esc(s.area)}</small></a>`:`<a class="shw own" href="#shop-${esc(s.id)}" data-sign="${t.sign}" style="--c:${t.c};--sg:${SG(t.sign)}"><img src="${esc(s.items.find(x=>x.ph)?.ph||`img/s/${t.cov}.webp`)}" alt="" loading="lazy" width="762" height="506"><span class="sg"><b>${esc(s.name)}</b></span><small>${esc(s.area)}</small></a>`;
 export const street=l=>`<div class="street">${l.map(s=>front(s)).join('')}</div>`;
 
 /* ---------- شارع المحلات ---------- */
 let SF={d:'',q:''};
-const GR=[['','الكل'],['mat','مواد البناء',['tiles','marble','plaster','insul','gyps','paint']],['fix','صحيات وكهرباء',['plumb','bath','elec','cool','smart']],['fur','أثاث وديكور',['decor','textile','wood','kitchen']],['biz','تجهيز مشاريع',['cafe','shopfit','office','salon']],['out','خارجي وألمنيوم',['out','plants','alum']]];
+const GR=[['','الكل'],['mat','مواد البناء',['tiles','marble','plaster','insul','gyps','paint','clad']],['fix','صحيات وكهرباء',['plumb','bath','elec','cool','smart','power','appl']],['fur','أثاث وديكور',['decor','textile','wood','kitchen','kids','art']],['biz','تجهيز مشاريع',['cafe','shopfit','office','salon','gym']],['out','خارجي وألمنيوم',['out','plants','alum']]];
 /* المحل ينتمي للمجموعة اللي بيها أغلب بضاعته */
 const group=s=>{let b='',m=0;for(const[k,,l]of GR)if(l){const n=s.items.filter(x=>l.includes(x.d)).length;if(n>m){m=n;b=k}}return b};
 const shopList=()=>shops().filter(s=>(!SF.d||group(s)===SF.d));
