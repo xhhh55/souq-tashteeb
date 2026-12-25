@@ -1,5 +1,5 @@
 // صفحة الهبوط: فيديو الغرفة، وكل قطعة بيه يطلع سعرها من تنزل بمكانها
-import {$,$$,esc,fmt,ic,reduce,items,shops,same,boot,acct,styleOf,tile,onc,fit} from './core.js';import {fileOf} from './route.js';
+import {$,$$,esc,fmt,ic,reduce,items,boot,acct} from './core.js';import {size,ratio} from './size.js';import {fileOf} from './route.js';
 /* الروابط القديمة (#item-… على الجذر) تروح لصفحتها */
 {const f=fileOf(location.hash.slice(1));if(f)location.replace(f)}
 const low=im=>items().filter(x=>x.im===im).sort((a,b)=>a.p-b.p)[0];
@@ -16,7 +16,7 @@ const lay=()=>{const p=tall.matches,a=p?9/16:16/9,W=fv.clientWidth,H=fv.clientHe
 const btn=()=>{const m=!src?'':ended?'undo':mv.paused?'play':'pause';pb.hidden=!m;if(m){pb.innerHTML=ic(m);pb.setAttribute('aria-label',{undo:'شغّل الفيديو من البداية',play:'شغّل الفيديو',pause:'أوقف الفيديو'}[m])}};
 /* 4K إذا الشاشة تستاهل والجهاز يشغّله بلا تقطيع، وإلا 1080 */
 const can=async()=>{const n=navigator.connection;if(Math.max(screen.width,innerWidth)*devicePixelRatio<1900||n&&(n.saveData||n.downlink<8||n.effectiveType!=='4g'))return false;try{const r=await navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640033"',width:3840,height:2160,bitrate:9e6,framerate:24}});return r.supported&&r.smooth&&r.powerEfficient}catch{return false}};
-const set=(s,at=0)=>{src=s;ended=false;mv.src='video/'+s+'.mp4';if(at)mv.currentTime=at;mv.play().catch(()=>{btn()});btn()};
+const set=(s,at=0)=>{src=s;ended=false;mv.src='video/'+s+'.mp4';if(at)mv.currentTime=at;mv.play().catch(()=>{btn()});btn();show()};
 /* بلا فيديو: الغرفة كاملة بدل الهيكل */
 const still=()=>{const d=tall.matches?'-p':'';$$('source',fv).forEach(x=>x.remove());im.src=`img/v/film${d}.webp`};
 async function pick(){if(reduce||navigator.connection?.saveData){still();btn();show();return}const s=tall.matches?'room-tall':await can()?'room-4k':'room-hd';if(s!==src)set(s)}
@@ -27,10 +27,11 @@ let slow=0,ld=0;const watch=setInterval(()=>{if(ended||src!=='room-4k')return;co
 pb.onclick=()=>{if(ended)set(src);else mv.paused?mv.play():mv.pause()};
 new IntersectionObserver(([e])=>{if(!src||ended)return;e.isIntersecting?mv.play().catch(()=>{}):mv.pause()},{threshold:.15}).observe(film);
 addEventListener('resize',lay);tall.addEventListener('change',()=>{src='';tags();lay();pick()});tags();lay();pick();
-/* نفس القطعة عند أكثر من محل */
-const G=()=>{const seen=new Set,l=[];for(const x of items()){const c=same(x);if(c.length<3||seen.has(c[0].id))continue;seen.add(c[0].id);l.push(c)}return l.sort((a,b)=>b.at(-1).p-b[0].p-(a.at(-1).p-a[0].p))[0]};
-const more=()=>{const c=G();$('#lp').innerHTML=c?`<a class="lpi" href="product.html#item-${esc(c[0].id)}"><img src="${esc(fit(c[0]))}" alt="" loading="lazy"></a><div><h2>${esc(c[0].n)}، بـ${fmt(c.length)} أسعار</h2><ul>${c.slice(0,5).map((x,i)=>`<li><a href="product.html#item-${esc(x.id)}"><span>${esc(x.shop.name)}</span><i style="--w:${x.p/c.at(-1).p*100}%" ${i?'':'data-lo'}></i><b>${fmt(x.p)}</b></a></li>`).join('')}</ul></div>`:'';
- $('#lwt').innerHTML=shops().slice(0,18).map(s=>{const t=styleOf(s);return `<a href="shops.html#shop-${esc(s.id)}" style="--c:${t.c};--on:${onc(t.c)};--p:${esc(tile(s.id,t))}"><i></i><b>${esc(s.name)}</b></a>`}).join('')};more();
+/* الصف الطويل: كل قطعة بارتفاعها بالسنتيمتر على نفس المقياس، من الأرض للسقف */
+const RW=['door2','plant2','sofa3','lamp','coffee2','chand2','dtable','fridge','mirror2','vanity','shower2','arm3','globe','cafeset','coffeebar','espresso','barber2','station','rack','cement','ladder','outset','grill','palm'];
+const row=()=>{const l=RW.map(low).filter(Boolean),g=$('#pano');g.innerHTML=`<div class="pn"><div class="pg" aria-hidden="true"><ol class="rule">${[50,100,150,200,250].map(n=>`<li style="--n:${n}"></li>`).join('')}</ol></div>${l.map(x=>{const z=size(x);return `<a href="product.html#item-${esc(x.id)}" data-m="${z.m}" style="--h:${z.h};--r:${ratio(x.im)}"><i><img src="img/q/${x.im}.webp" alt="" loading="lazy"></i><b>${esc(x.n)}</b><span>${fmt(x.p)} <small>د.ع</small></span><em>${z.h} سم</em></a>`}).join('')}</div>`;
+ /* سحب بالماوس، وباللمس السحب طبيعي */
+ let x0=null,s0=0,mv=0;g.onpointerdown=e=>{if(e.pointerType==='mouse'&&!e.button){x0=e.clientX;s0=g.scrollLeft;mv=0}};g.onpointermove=e=>{if(x0===null)return;mv=Math.max(mv,Math.abs(e.clientX-x0));if(mv>4)g.scrollLeft=s0-(e.clientX-x0)};g.onpointerup=g.onpointerleave=()=>{x0=null};g.ondragstart=e=>e.preventDefault();g.onclick=e=>{if(mv>4)e.preventDefault()}};row();
 /* إذا الزبون مسجّل، الزر ياخذه لحسابه */
 const known=()=>{const n=acct()?.name;if(!n)return;$$('[data-enter]').forEach(a=>a.remove());$('.l-in').textContent=n.split(' ')[0]};
-known();boot(w=>{if(w==='acct')known();if(w==='shops'||w==='hide'){more();tags();lay()}}).catch(e=>console.warn(e));
+known();boot(w=>{if(w==='acct')known();if(w==='shops'||w==='hide'){row();tags();lay()}}).catch(e=>console.warn(e));

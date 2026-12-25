@@ -1,6 +1,6 @@
 // بيانات العرض: المحلات والمنتجات. كل منتج [الاسم، القسم، السعر، الوحدة، الصورة]، ورقمه = رقم المحل + ترتيبه (s1p0)
 export const SHOPS=[
- {id:'s1',name:'بيت الكاشي',area:'زيونة',phone:'0770 555 0101',color:'#223535',hours:'9 ص – 10 م',fee:10000,min:75000,items:[
+ {id:'s1',name:'بيت الكاشي',area:'زيونة',phone:'0770 555 0101',color:'#17191c',hours:'9 ص – 10 م',fee:10000,min:75000,items:[
   ["بورسلين 60×60 مطفي رمادي","tiles",14000,"م²","porc_grey"],
   ["سيراميك جدران 30×60 أبيض لامع","tiles",9000,"م²","cer_white"],
   ["بورسلين خشبي 20×120","tiles",18000,"م²","woodtile"],
@@ -18,7 +18,7 @@ export const SHOPS=[
   ["مرمر كرارة إيطالي", "marble", 68000, "م²", "marble_carrara"],
   ["أرضية مطاط رياضية 50×50", "gym", 17000, "م²", "rubber"],
   ["كاشي كوتّو 45×45", "tiles", 18000, "م²", "cotto"]]},
- {id:'s2',name:'أصباغ النخبة',area:'الكرادة',phone:'0770 555 0102',color:'#673a30',hours:'10 ص – 11 م',fee:5000,min:25000,items:[
+ {id:'s2',name:'أصباغ النخبة',area:'الكرادة',phone:'0770 555 0102',color:'#b8321a',hours:'10 ص – 11 م',fee:5000,min:25000,items:[
   ["صبغ بلاستك مطفي أبيض 9 لتر","paint",38000,"سطل","paint_white"],
   ["صبغ بلاستك مطفي لتر","paint",5000,"لتر","paint_l"],
   ["أساس مائي (سيلر) 9 لتر","paint",26000,"سطل","primer"],
@@ -30,7 +30,7 @@ export const SHOPS=[
   ["سلّم ألمنيوم 6 درجات", "tools", 52000, "قطعة", "ladder"],
   ["رولة صبغ 25 سم مع اليد", "tools", 3500, "قطعة", "roller"],
   ["مايكروسمنت جدران وأرضيات", "clad", 32000, "م²", "microcement"]]},
- {id:'s3',name:'الكهرباء الحديثة',area:'شارع الرشيد',phone:'0770 555 0103',color:'#7d663b',hours:'9 ص – 9 م',fee:5000,min:25000,items:[
+ {id:'s3',name:'الكهرباء الحديثة',area:'شارع الرشيد',phone:'0770 555 0103',color:'#47525b',hours:'9 ص – 9 م',fee:5000,min:25000,items:[
   ["سلك 3 ملم نحاس 100 متر","elec",75000,"لفة","wire"],
   ["خرطوم كهرباء 16 ملم","elec",6000,"لفة","conduit"],
   ["سويچ وبلك سويسري","elec",2500,"قطعة","switch"],
@@ -51,7 +51,7 @@ export const SHOPS=[
   ["فانوس سقف نحاسي", "light", 135000, "قطعة", "lantern2"],
   ["ثريا شمع سودة وذهبي", "light", 240000, "قطعة", "chand2"],
   ["أباجورة ميز صناعية", "light", 42000, "قطعة", "plamp"]]},
- {id:'s4',name:'مؤسسة الإعمار للمواد',area:'الشيخ عمر',phone:'0770 555 0104',color:'#3f3b37',hours:'7 ص – 6 م',fee:25000,min:200000,items:[
+ {id:'s4',name:'مؤسسة الإعمار للمواد',area:'الشيخ عمر',phone:'0770 555 0104',color:'#5a3d2e',hours:'7 ص – 6 م',fee:25000,min:200000,items:[
   ["أسمنت بورتلاندي 50 كغم","plaster",6500,"كيس","cement"],
   ["رمل لبخ","plaster",25000,"م³","sand"],
   ["شبك لبخ ممدد","plaster",2000,"متر","mesh"],
@@ -70,7 +70,7 @@ export const SHOPS=[
   ["سلّم ألمنيوم 6 درجات", "tools", 48000, "قطعة", "ladder"],
   ["صندوق عدة مع دريل", "tools", 115000, "طقم", "toolbox"],
   ["صندوق عدة معدن بجرارات", "tools", 95000, "قطعة", "toolch"]]},
- {id:'s5',name:'صحيات الأمل',area:'الأعظمية',phone:'0770 555 0105',color:'#334d5f',hours:'10 ص – 10 م',fee:7500,min:50000,items:[
+ {id:'s5',name:'صحيات الأمل',area:'الأعظمية',phone:'0770 555 0105',color:'#25443a',hours:'10 ص – 10 م',fee:7500,min:50000,items:[
   ["بوري بي بي آر 1/2 إنج","plumb",1750,"متر","ppr"],
   ["بوري صرف 4 إنج","plumb",3500,"متر","drain"],
   ["طقم حمام كامل","bath",230000,"طقم","bathset"],
@@ -83,7 +83,7 @@ export const SHOPS=[
   ["مرايا مدوّرة إطار نحاسي","bath",55000,"قطعة","mirror"],
   ["تانكي ماء 1000 لتر","plumb",145000,"قطعة","tank"],
   ["سخان شمسي 200 لتر", "power", 610000, "قطعة", "solarheat"]]},
- {id:'s6',name:'ورشة الأرز للأخشاب',area:'المنصور',phone:'0770 555 0106',color:'#564336',hours:'9 ص – 8 م',fee:15000,min:150000,items:[
+ {id:'s6',name:'ورشة الأرز للأخشاب',area:'المنصور',phone:'0770 555 0106',color:'#22364f',hours:'9 ص – 8 م',fee:15000,min:150000,items:[
   ["باب داخلي HDF كامل بالچرچوبة","wood",165000,"قطعة","door"],
   ["باب خشب زان مصمت","wood",320000,"قطعة","door2"],
   ["باركيه 8 ملم","wood",13000,"م²","parq_oak"],
@@ -95,7 +95,7 @@ export const SHOPS=[
   ["باركيه هيرنغبون بلوط", "wood", 29000, "م²", "parq_herring"],
   ["شرائح خشب جدارية", "clad", 36000, "م²", "slats"],
   ["باركيه خشب مدخّن", "wood", 24000, "م²", "parq_smoked"]]},
- {id:'s7',name:'ألمنيوم الشروق',area:'حي الجامعة',phone:'0770 555 0107',color:'#323e41',hours:'9 ص – 7 م',fee:10000,min:100000,items:[
+ {id:'s7',name:'ألمنيوم الشروق',area:'حي الجامعة',phone:'0770 555 0107',color:'#17191c',hours:'9 ص – 7 م',fee:10000,min:100000,items:[
   ["شباك سحاب قطاع مستورد","alum",95000,"م²","window"],
   ["باب بالكون مفصلي","alum",110000,"م²","balcony"],
   ["زجاج دبل 6 ملم","alum",32000,"م²","dblglass"],
@@ -104,7 +104,7 @@ export const SHOPS=[
   ["كابينة شاور زجاج سيكوريت","bath",235000,"قطعة","shower2"],
   ["بوري صرف 4 إنج","plumb",3600,"متر","drain"],
   ["قاطع زجاج بإطار أسود", "alum", 145000, "م²", "partition"]]},
- {id:'s8',name:'مرمر وسقوف الجبل',area:'اليرموك',phone:'0770 555 0108',color:'#5d564a',hours:'8 ص – 8 م',fee:15000,min:150000,items:[
+ {id:'s8',name:'مرمر وسقوف الجبل',area:'اليرموك',phone:'0770 555 0108',color:'#47525b',hours:'8 ص – 8 م',fee:15000,min:150000,items:[
   ["مرمر تركي بيج","marble",30000,"م²","marble_beige"],
   ["مرمر موصلي","marble",18000,"م²","marble_mosul"],
   ["لوح جبسم بورد عادي","gyps",6000,"لوح","sheet"],
@@ -121,7 +121,7 @@ export const SHOPS=[
   ["مرمر أخضر هندي", "marble", 72000, "م²", "marble_green"],
   ["مايكروسمنت جدران وأرضيات", "clad", 35000, "م²", "microcement"],
   ["زليج زمردي يدوي 10×10", "tiles", 41000, "م²", "zellige"]]},
- {id:'s9',name:'معرض البيت للأثاث',area:'شارع 14 رمضان',phone:'0770 555 0109',color:'#78573b',hours:'10 ص – 11 م',fee:25000,min:0,items:[
+ {id:'s9',name:'معرض البيت للأثاث',area:'شارع 14 رمضان',phone:'0770 555 0109',color:'#b8321a',hours:'10 ص – 11 م',fee:25000,min:0,items:[
   ["قنفة 3 مقاعد قماش","decor",650000,"قطعة","sofa"],
   ["كرسي فوتيه","decor",210000,"قطعة","arm"],
   ["ميز قهوة خشب","decor",130000,"قطعة","coffee"],
@@ -187,7 +187,7 @@ export const SHOPS=[
   ["سلة خوص", "art", 18000, "قطعة", "basket"],
   ["رفوف حديد وخشب بجرار", "office", 360000, "قطعة", "shelf3"],
   ["رفوف عرض مربعات", "office", 185000, "قطعة", "display"]]},
- {id:'s10',name:'حدائق دجلة',area:'الجادرية',phone:'0770 555 0110',color:'#354d31',hours:'8 ص – 9 م',fee:15000,min:50000,items:[
+ {id:'s10',name:'حدائق دجلة',area:'الجادرية',phone:'0770 555 0110',color:'#5a3d2e',hours:'8 ص – 9 م',fee:15000,min:50000,items:[
   ["برگولة خشب 3×2.6","out",890000,"قطعة","pergola"],
   ["جلسة خارجية كرسيين وميز","out",345000,"طقم","outset"],
   ["مرجوحة حديقة","out",420000,"قطعة","swing"],
@@ -206,7 +206,7 @@ export const SHOPS=[
   ["ميز رحلات خشب بمصطبتين", "out", 220000, "قطعة", "picnic"],
   ["حوض زرع خشب مرفوع", "plants", 58000, "قطعة", "planter2"],
   ["كرسي حديقة بلاستك", "out", 12000, "قطعة", "pchair"]]},
- {id:'s11',name:'نسمة للتبريد',area:'الدورة',phone:'0770 555 0111',color:'#24384a',hours:'9 ص – 11 م',fee:10000,min:0,items:[
+ {id:'s11',name:'نسمة للتبريد',area:'الدورة',phone:'0770 555 0111',color:'#22364f',hours:'9 ص – 11 م',fee:10000,min:0,items:[
   ["سبالت 1.5 طن إنفرتر","cool",690000,"قطعة","ac"],
   ["سخان كهرباء 50 لتر","cool",133000,"قطعة","heater"],
   ["سويچ وبلك سويسري","elec",2250,"قطعة","switch"],
@@ -214,7 +214,7 @@ export const SHOPS=[
   ["ثلاجة بابين ستيل", "appl", 980000, "قطعة", "fridge"],
   ["غسالة أوتوماتيك 9 كغم", "appl", 465000, "قطعة", "washer"],
   ["براد ماي حار وبارد", "appl", 145000, "قطعة", "cooler"]]},
- {id:'s12',name:'محمصة للتجهيزات',area:'الكرادة',phone:'0770 555 0112',color:'#5a2a22',hours:'10 ص – 11 م',fee:25000,min:100000,items:[
+ {id:'s12',name:'محمصة للتجهيزات',area:'الكرادة',phone:'0770 555 0112',color:'#25443a',hours:'10 ص – 11 م',fee:25000,min:100000,items:[
   ["كاونتر قهوة كامل بسطح مرمر", "cafe", 3900000, "قطعة", "coffeebar"],
   ["ماكنة إسبريسو مجموعتين", "cafe", 2850000, "قطعة", "espresso"],
   ["ميز مرمر مع كرسيين", "cafe", 285000, "طقم", "cafeset"],
@@ -226,7 +226,7 @@ export const SHOPS=[
   ["كرسي بار معدن عتيق", "cafe", 85000, "قطعة", "stool2"],
   ["لوح قائمة واقف", "cafe", 55000, "قطعة", "menub"],
   ["كرسي خشب بلا ظهر", "cafe", 32000, "قطعة", "stool3"]]},
- {id:'s13',name:'واجهات بغداد',area:'شارع فلسطين',phone:'0770 555 0113',color:'#24303c',hours:'9 ص – 9 م',fee:20000,min:100000,items:[
+ {id:'s13',name:'واجهات بغداد',area:'شارع فلسطين',phone:'0770 555 0113',color:'#17191c',hours:'9 ص – 9 م',fee:20000,min:100000,items:[
   ["ستاند رفوف مضيء للمحلات", "shopfit", 340000, "قطعة", "gondola"],
   ["ستاند ملابس نحاسي", "shopfit", 185000, "قطعة", "rack"],
   ["كاونتر كاشير مرمر وخشب", "shopfit", 980000, "قطعة", "cashier"],
@@ -235,7 +235,7 @@ export const SHOPS=[
   ["سكة إنارة 4 سبوتات", "light", 72000, "قطعة", "track"],
   ["ثلاجة عرض حلويات", "shopfit", 1720000, "قطعة", "showcase"],
   ["قاطع زجاج بإطار أسود", "alum", 152000, "م²", "partition"]]},
- {id:'s14',name:'مكتبي',area:'حي الجامعة',phone:'0770 555 0114',color:'#33475a',hours:'9 ص – 8 م',fee:15000,min:50000,items:[
+ {id:'s14',name:'مكتبي',area:'حي الجامعة',phone:'0770 555 0114',color:'#b8321a',hours:'9 ص – 8 م',fee:15000,min:50000,items:[
   ["ميز مكتب مع جرارات", "office", 295000, "قطعة", "desk"],
   ["كرسي مكتب طبي", "office", 149000, "قطعة", "ochair"],
   ["ميز اجتماعات 6 كراسي", "office", 1850000, "طقم", "meeting"],
@@ -243,20 +243,20 @@ export const SHOPS=[
   ["رف حائط خشب ونحاس", "office", 52000, "قطعة", "shelf"],
   ["سكة إنارة 4 سبوتات", "light", 70000, "قطعة", "track"],
   ["نبتة زينة بالسندانة", "decor", 38000, "قطعة", "plant"]]},
- {id:'s15',name:'ركن الصالون',area:'المنصور',phone:'0770 555 0115',color:'#59404d',hours:'10 ص – 10 م',fee:20000,min:50000,items:[
+ {id:'s15',name:'ركن الصالون',area:'المنصور',phone:'0770 555 0115',color:'#47525b',hours:'10 ص – 10 م',fee:20000,min:50000,items:[
   ["كرسي حلاقة هيدروليك", "salon", 620000, "قطعة", "barber"],
   ["محطة مراية مضيئة بالجرارات", "salon", 540000, "قطعة", "station"],
   ["كاونتر استقبال مرمر وخشب", "salon", 1020000, "قطعة", "cashier"],
   ["كرسي فوتيه للانتظار", "salon", 220000, "قطعة", "arm"],
   ["مرايا مدوّرة إطار نحاسي", "decor", 57000, "قطعة", "mirror"],
   ["كرسي حلاقة كلاسيك", "salon", 890000, "قطعة", "barber2"]]},
- {id:'s16',name:'عين الأمان',area:'الكرادة',phone:'0770 555 0116',color:'#3a3f4a',hours:'10 ص – 10 م',fee:5000,min:25000,items:[
+ {id:'s16',name:'عين الأمان',area:'الكرادة',phone:'0770 555 0116',color:'#5a3d2e',hours:'10 ص – 10 م',fee:5000,min:25000,items:[
   ["كاميرا مراقبة خارجية", "smart", 58000, "قطعة", "cctv"],
   ["قفل باب ذكي ببصمة ورقم", "smart", 175000, "قطعة", "smartlock"],
   ["سويچ وبلك سويسري", "elec", 2400, "قطعة", "switch"],
   ["لوحة توزيع (بورد) 12 خط", "elec", 31000, "قطعة", "board"],
   ["سلّم ألمنيوم 6 درجات", "tools", 50000, "قطعة", "ladder"]]},
- {id:'s17',name:'شمس بغداد للطاقة',area:'الكرادة',phone:'0770 555 0117',color:'#2a3a4c',hours:'9 ص – 9 م',fee:20000,min:100000,items:[
+ {id:'s17',name:'شمس بغداد للطاقة',area:'الكرادة',phone:'0770 555 0117',color:'#25443a',hours:'9 ص – 9 م',fee:20000,min:100000,items:[
   ["لوح شمسي 550 واط","power",135000,"قطعة","solar"],
   ["إنفرتر هجين 5 كيلوواط","power",850000,"قطعة","inverter"],
   ["بطارية ليثيوم 5 كيلوواط ساعة","power",1650000,"قطعة","battery"],
@@ -264,7 +264,7 @@ export const SHOPS=[
   ["سخان شمسي 200 لتر","power",585000,"قطعة","solarheat"],
   ["كيبل طاقة شمسية 6 ملم 50 متر","power",68000,"لفة","solarcable"],
   ["لوحة توزيع (بورد) 12 خط","elec",31500,"قطعة","board"]]},
- {id:'s18',name:'بيت الأجهزة',area:'المنصور',phone:'0770 555 0118',color:'#3a4650',hours:'10 ص – 11 م',fee:15000,min:50000,items:[
+ {id:'s18',name:'بيت الأجهزة',area:'المنصور',phone:'0770 555 0118',color:'#22364f',hours:'10 ص – 11 م',fee:15000,min:50000,items:[
   ["ثلاجة بابين ستيل","appl",945000,"قطعة","fridge"],
   ["غسالة أوتوماتيك 9 كغم","appl",449000,"قطعة","washer"],
   ["طباخ 5 عيون مع فرن","appl",520000,"قطعة","cooker"],
@@ -272,14 +272,14 @@ export const SHOPS=[
   ["غسالة صحون 13 طقم","appl",575000,"قطعة","dishwasher"],
   ["براد ماي حار وبارد","appl",138000,"قطعة","cooler"],
   ["سبالت 1.5 طن إنفرتر","cool",705000,"قطعة","ac"]]},
- {id:'s19',name:'غرفة الصغار',area:'زيونة',phone:'0770 555 0119',color:'#6d5a35',hours:'10 ص – 10 م',fee:20000,min:50000,items:[
+ {id:'s19',name:'غرفة الصغار',area:'زيونة',phone:'0770 555 0119',color:'#17191c',hours:'10 ص – 10 م',fee:20000,min:50000,items:[
   ["سرير طابقين مع السلّم","kids",510000,"قطعة","bunk"],
   ["سرير بيبي مع الفرشة","kids",220000,"قطعة","cot"],
   ["ميز دراسة للأطفال مع كرسي","kids",165000,"طقم","kdesk"],
   ["وحدة ألعاب بصناديق قماش","kids",140000,"قطعة","ktoys"],
   ["زولية أطفال مدوّرة 1.6 متر","kids",75000,"قطعة","krug"],
   ["مكتبة أطفال خشب","kids",115000,"قطعة","kshelf"]]},
- {id:'s20',name:'حديد للرياضة',area:'شارع فلسطين',phone:'0770 555 0120',color:'#2f3133',hours:'10 ص – 11 م',fee:25000,min:100000,items:[
+ {id:'s20',name:'حديد للرياضة',area:'شارع فلسطين',phone:'0770 555 0120',color:'#47525b',hours:'10 ص – 11 م',fee:25000,min:100000,items:[
   ["جهاز ركض كهربائي","gym",890000,"قطعة","treadmill"],
   ["مسطبة تمارين متحركة","gym",185000,"قطعة","bench"],
   ["طقم دمبلص مع الستاند","gym",640000,"طقم","dumbbell"],
@@ -293,7 +293,7 @@ export const DIM_={tiles:'glaze',marble:'marble_mosul',paint:'paint_color',wood:
 export const STYLES={s1:{sign:'star'},s2:{lay:'rows',sign:'wave'},s3:{sign:'sun'},s4:{lay:'rows',sign:'step'},s5:{sign:'moon'},s6:{lay:'feature',sign:'leaf'},s7:{sign:'step'},s8:{lay:'feature',sign:'star'},s9:{lay:'feature',sign:'petal'},s10:{sign:'leaf'},s11:{sign:'wave'},s12:{lay:'feature',sign:'sun'},s13:{lay:'feature',sign:'moon'},s14:{sign:'step'},s15:{lay:'feature',sign:'petal'},s16:{lay:'rows',sign:'moon'},s17:{lay:'feature',sign:'sun'},s18:{sign:'star'},s19:{lay:'feature',sign:'petal'},s20:{lay:'feature',sign:'wave'}};
 export const SIGNS={star:'نجمة',petal:'ورد',moon:'أهلّة',step:'مدرّج',leaf:'ورق',wave:'موج',sun:'شمس'},LAYS={grid:'شبكة',feature:'قطعة بارزة',rows:'قائمة'};
 /* الأقسام بخمس مجموعات، وكل مجموعة لون بلاطها */
-export const GR=[['mat','مواد البناء',['tiles','marble','clad','paint','plaster','insul','gyps','tools'],'#edcf8f'],['fix','صحيات وكهرباء',['plumb','bath','light','elec','cool','appl','power','smart'],'#b7d5e4'],['fur','أثاث وديكور',['decor','textile','art','kitchen','wood','kids'],'#e8b49c'],['biz','تجهيز مشاريع',['cafe','shopfit','office','salon','gym'],'#b3cfb4'],['out','خارجي وألمنيوم',['out','plants','alum'],'#cfd58f']];
+export const GR=[['mat','مواد البناء',['tiles','marble','clad','paint','plaster','insul','gyps','tools']],['fix','صحيات وكهرباء',['plumb','bath','light','elec','cool','appl','power','smart']],['fur','أثاث وديكور',['decor','textile','art','kitchen','wood','kids']],['biz','تجهيز مشاريع',['cafe','shopfit','office','salon','gym']],['out','خارجي وألمنيوم',['out','plants','alum']]];
 /* أطقم جاهزة لكل مكان: قطعة، مكانها بالعرض %، ارتفاعها سم، وارتفاعها عن الأرض سم (سالب = قدّام)، c = معلّقة من السقف */
 export const SETS={
  living:[['sofa4',49,92,0],['frame',49,78,150],['lamp',20,168,0],['lounge',81,104,-14],['coffee2',46,44,-34],['plant2',94,128,0]],
@@ -335,10 +335,12 @@ export const SPACES={
 // الأماكن الفارغة: كاميرا كل صورة وحدود الأرضية والجدران
 export const PLACES=/*PLACES*/{"room":{"cam":{"h":1.05,"t":-1.49,"f":42.6},"surf":{"floor":[[0.097,0.7254],[0.7836,0.7254],[1.26,1.16],[-0.58,1.16]],"wall":[[0.097,-0.0169],[0.7836,-0.0169],[0.7836,0.7254],[0.097,0.7254]]}},"corner":{"cam":{"h":1.45,"t":-12,"f":48},"surf":{"floor":[[0.5,0.5789],[1.251,0.9114],[0.5,-13.6979],[-0.251,0.9114]],"wall":[[-0.6913,-0.6935],[0.5,-0.0976],[0.5,0.5789],[-0.3852,0.9708]],"wall2":[[0.5,-0.0976],[1.6913,-0.6935],[1.3852,0.9708],[0.5,0.5789]]}},"bath":{"cam":{"h":1.44,"t":-8.65,"f":47.8},"surf":{"floor":[[0.2697,0.7232],[0.7634,0.7232],[1.0547,1.16],[0.015,1.16]],"wall":[[0.2697,-0.0463],[0.7634,-0.0463],[0.7634,0.7232],[0.2697,0.7232]],"wall2":[[0.7634,-0.0463],[1.0547,-0.4606],[1.0547,1.16],[0.7634,0.7232]]}},"roof":{"cam":{"h":1.4,"t":-6.25,"f":38.8},"surf":{"floor":[[0.1736,0.5736],[0.8264,0.5736],[1.6617,1.16],[-0.6617,1.16]],"wall":[[0.1736,0.3907],[0.8264,0.3907],[0.8264,0.5736],[0.1736,0.5736]]}},"garden":{"cam":{"h":1.5,"t":-4.17,"f":43.8},"surf":{"floor":[[0.1055,0.6004],[0.9282,0.6004],[2.1824,1.16],[-1.0497,1.16]],"wall":[[0.1055,0.2954],[0.9282,0.2954],[0.9282,0.6004],[0.1055,0.6004]]}},"facade":{"cam":{"h":1.6,"t":0.48,"f":34.4},"surf":{"floor":[[0.0942,0.7487],[0.8756,0.7487],[1.5325,1.16],[-0.6154,1.16]],"wall":[[0.0942,-0.0513],[0.8756,-0.0513],[0.8756,0.7487],[0.0942,0.7487]]}},"cafe":{"cam":{"h":0.95,"t":0.31,"f":41.2},"surf":{"floor":[[0.2242,0.7155],[0.8763,0.7155],[1.6795,1.16],[-0.3645,1.16]],"wall":[[0.2242,-0.0474],[0.8763,-0.0474],[0.8763,0.7155],[0.2242,0.7155]]}},"rest":{"cam":{"h":1.6,"t":-11,"f":54},"surf":{"floor":[[0.2172,0.5262],[0.7828,0.5262],[1.6116,1.1619],[-0.6116,1.1619]],"wall":[[0.1925,0.0881],[0.8075,0.0881],[0.7828,0.5262],[0.2172,0.5262]],"wall2":[[0.8075,0.0881],[2.1236,-0.8582],[1.6116,1.1619],[0.7828,0.5262]]}},"store":{"cam":{"h":1.35,"t":-2.23,"f":43.7},"surf":{"floor":[[0.2388,0.7087],[0.7805,0.7087],[1.2725,1.16],[-0.2192,1.16]],"wall":[[0.2388,0.1167],[0.7805,0.1167],[0.7805,0.7087],[0.2388,0.7087]],"wall2":[[0.7805,0.1167],[1.2725,-0.4703],[1.2725,1.16],[0.7805,0.7087]]}},"office":{"cam":{"h":1.6,"t":-11,"f":54},"surf":{"floor":[[0.218,0.5321],[0.782,0.5321],[1.5789,1.1619],[-0.5789,1.1619]],"wall":[[0.1935,0.0973],[0.8065,0.0973],[0.782,0.5321],[0.218,0.5321]],"wall2":[[0.8065,0.0973],[2.0527,-0.7644],[1.5789,1.1619],[0.782,0.5321]]}},"salon":{"cam":{"h":1.55,"t":-11,"f":54},"surf":{"floor":[[0.2375,0.538],[0.7625,0.538],[1.453,1.1395],[-0.453,1.1395]],"wall":[[0.2132,0.0755],[0.7868,0.0755],[0.7625,0.538],[0.2375,0.538]],"wall2":[[0.7868,0.0755],[1.8746,-0.811],[1.453,1.1395],[0.7625,0.538]]}}}/*END*/;
 export const ADS=[
- {id:'a5',p:['cafeset','coffeebar','stool','menub'],t:'كافيهك جاهز من الماكنة للكرسي',s:'s12',go:'space-cafe',c:'#12459c',on:true},
- {id:'a2',p:['paint_color','roller','paint_l'],t:'لوّنها بيوم واحد',s:'s2',go:'item-s2p7',c:'#a8401c',on:true},
- {id:'a4',p:['swing','gset','grill','palm'],t:'سطحك يصير جلسة',s:'s10',go:'space-roof',c:'#22593f',on:true},
- {id:'a1',p:['vanity','glaze','faucet_brass'],t:'قاشاني يلبس حمامك',s:'s1',go:'item-s1p9',c:'#6b2f3a',on:true}];
+ {id:'a5',p:['cafeset','coffeebar','stool','menub'],t:'كافيهك جاهز من الماكنة للكرسي',s:'s12',go:'space-cafe',c:'#b8321a',on:true},
+ {id:'a2',p:['paint_color','roller','paint_l'],t:'لوّنها بيوم واحد',s:'s2',go:'item-s2p7',c:'#17191c',on:true},
+ {id:'a4',p:['swing','gset','grill','palm'],t:'سطحك يصير جلسة',s:'s10',go:'space-roof',c:'#47525b',on:true},
+ {id:'a1',p:['vanity','glaze','faucet_brass'],t:'قاشاني يلبس حمامك',s:'s1',go:'item-s1p9',c:'#b8321a',on:true}];
 
 /* القطع اللي عدها نموذج ثلاثي الأبعاد (img/m) */
+/* قطع مجسّمها هو نفسه القطعة اللي بالصورة: بس هاي ينعرض عليها «دوّرها» */
+export const R3=new Set('arm2 arm3 barber2 basket buffet bust cabinet2 candle cconsole cctv chand chand2 coffee2 coffee3 commode console ctable dchair desk2 display dtable fan frame gclock globe gset horse lantern2 lounge mclock menub mirror2 pchair picnic plamp plant2 plant3 planter2 pouf rocking screen shelf2 shelf3 side2 slamp sofa2 sofa3 sofa4 sofa5 stool2 stool3 toolch unit vase2 vase3 vase4'.split(' '));
 export const P3=new Set('ac arm arm2 arm3 awning barber barber2 basket bed menub booth buffet bust cabinet2 cafeset candle cashier cconsole cctv chand chand2 coffee coffee2 coffee3 coffeebar commode console ctable curtain dchair desk desk2 dining display door dtable espresso fan frame gardenlight gclock globe gondola grill gset horse kitchen lamp lantern2 lounge mclock meeting mirror mirror2 ochair outset palm partition pchair pendant pergola picnic plamp plant plant2 plant3 planter planter2 pouf rack rocking rug screen shelf shelf2 shelf3 showcase shower side2 sign slamp sofa sofa2 sofa3 sofa4 sofa5 stairs station stool stool2 stool3 swing tank toolch track tv unit vanity vase2 vase3 vase4 wallight wardrobe wc window'.split(' '));

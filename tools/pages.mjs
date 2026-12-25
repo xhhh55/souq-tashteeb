@@ -4,7 +4,10 @@ const map='{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./li
 const sha=createHash('sha256').update(map).digest('base64'),DB='https://svjczslsjgokhawqkjhj.supabase.co';
 /* سياسة المحتوى: سكربتات من الموقع بس، واتصال بالقاعدة بس */
 export const csp=`default-src 'none'; script-src 'self' 'sha256-${sha}'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: ${DB}; media-src 'self' blob: ${DB}; connect-src 'self' blob: data: ${DB} ${DB.replace('https','wss')}; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'`;
-const logo='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 46V10h9V2h22v8h9v36H31V25a7 7 0 0 0-14 0v21z"/></svg><b>سوق التشطيب</b>';
+/* العلامة: كونية البنّاء، الزاوية القايمة اللي يوگف عليها كل شغل */
+const mark='M5 4h13v27h26v13H5zM11 9.500h7V12h-7zM13.500 15.500H18V18h-4.500zM11 21.500h7V24h-7zM24 31v6h2.500v-6zM30 31v4h2.500v-4zM36 31v6h2.500v-6z';
+const logo=`<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${mark}"/></svg><b>سوق التشطيب</b>`;
+fs.writeFileSync('icon.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#b8321a" d="M0 0h64v64H0z"/><path fill="#fff" fill-rule="evenodd" transform="translate(8 8)" d="${mark}"/></svg>\n`);
 const U='https://xhhh55.github.io/souq-tashteeb/';
 const head=(f,t,d,css,ex='')=>`<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -19,8 +22,8 @@ const head=(f,t,d,css,ex='')=>`<!DOCTYPE html>
 <link rel="canonical" href="${U}${f==='index'?'':f+'.html'}">
 <meta property="og:type" content="website"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:image" content="${U}thumb.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" href="font/alex-arabic.woff2" as="font" type="font/woff2" crossorigin>
-${['font',...css].map(c=>`<link rel="stylesheet" href="css/${c}.css">`).join('')}
+<link rel="preload" href="font/beiruti-arabic.woff2" as="font" type="font/woff2" crossorigin>
+${css.map(c=>`<link rel="stylesheet" href="css/${c}.css">`).join('')}
 <script type="importmap">${map}</script>
 ${ex}</head>`;
 /* [ملف، المسار اللي يفتح بيه، العنوان، الوصف] */
@@ -28,16 +31,16 @@ const P=[['store','home','المتجر','أثاث ومواد تشطيب وتجه
 ['departments','depts','الأقسام','كل أقسام السوق: كاشي، مرمر، إنارة، أثاث، صحيات، مطابخ، تجهيز كافيهات ومحلات.'],
 ['product','item','المنتج','سعر المنتج عند كل محل، مع عرض ثلاثي الأبعاد.'],
 ['shops','shops','المحلات','محلات بغداد: كل محل ببضاعته وأسعاره.'],
-['studio','studio','صوّر فراغك','صوّر غرفتك أو محلك وجرّب عليه الأرضيات والجدران والأثاث ثلاثي الأبعاد.'],
+['studio','studio','صوّر غرفتك','صوّر غرفتك أو محلك وجرّب عليه الأرضيات والجدران والأثاث ثلاثي الأبعاد.'],
 ['cart','cart','السلة','سلتك مرتبة حسب المكان أو المحل.'],
 ['orders','orders','طلباتي','تابع طلباتك من كل محل.'],
 ['login','account','الدخول','ادخل برقمك واحفظ عناوينك.']];
-const mega=`<div id="mega" hidden>${GR.map(([k,n,l,c])=>`<section style="--g:${c}"><h2><a href="departments.html#depts-${k}">${n}</a></h2>${l.map(d=>`<a href="departments.html#dept-${d}"><i><img src="img/q/${DIM_[d]}.webp" alt="" loading="lazy"></i>${DEPTS[d]}</a>`).join('')}</section>`).join('')}</div>`;
+const mega=`<div id="mega" hidden>${GR.map(([k,n,l])=>`<section><h2><a href="departments.html#depts-${k}">${n}</a></h2>${l.map(d=>`<a href="departments.html#dept-${d}">${DEPTS[d]}</a>`).join('')}</section>`).join('')}</div>`;
 const bar=`<header class="hdr"><div class="bar"><a class="logo" href="store.html" aria-label="سوق التشطيب، المتجر">${logo}</a>
-<form class="hsf" id="hsf" role="search"><span data-ic="find"></span><input type="search" name="q" placeholder="اوصف اللي تحتاجه: ضوه هادي لكافيه" aria-label="اوصف اللي تحتاجه" aria-controls="hsr" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120"><button class="btn">دوّر</button><div class="res" id="hsr" hidden></div></form>
-<nav class="hac" aria-label="حسابك"><a href="login.html" data-nav="account" data-me data-ic="me"><span>دخول</span></a><a class="dsk" href="orders.html" data-nav="orders" data-ic="truck"><span>طلباتي</span></a><a href="cart.html" data-nav="cart" data-cart data-ic="cart"><span>السلة</span><i data-count hidden></i></a></nav></div>
-<div class="sub"><button class="mgb" aria-expanded="false" aria-controls="mega" data-ic="menu">كل الأقسام</button><nav aria-label="السوق"><a href="store.html" data-nav="home">المتجر</a><a href="departments.html#space-living" data-nav="space">جهّز مكانك</a><a href="shops.html" data-nav="shops">المحلات</a><a href="studio.html" data-nav="studio">صوّر فراغك</a></nav>${mega}</div></header>`;
-const foot=`<footer><div class="fw"><a class="logo" href="./" aria-label="سوق التشطيب">${logo}</a><nav aria-label="روابط السوق"><a href="departments.html">الأقسام</a><a href="shops.html">المحلات</a><a href="departments.html#space-living">جهّز مكانك</a><a href="studio.html">صوّر فراغك</a><a href="orders.html">طلباتي</a><a href="login.html">حسابي</a></nav><small>بغداد<span data-smp>. المحلات والأسعار المعروضة نماذج للعرض</span></small></div></footer>`;
+<nav class="mn1" aria-label="السوق"><button class="mgb" aria-expanded="false" aria-controls="mega">الأقسام</button><a href="departments.html#space-living" data-nav="space">جهّز مكانك</a><a href="shops.html" data-nav="shops" class="hx">المحلات</a><a href="studio.html" data-nav="studio" class="hx">صوّر غرفتك</a></nav>
+<form class="hsf" id="hsf" role="search"><span data-ic="find"></span><input type="search" name="q" placeholder="شتحتاج؟ مثلاً ضوه هادي لكافيه" aria-label="شتحتاج؟" aria-controls="hsr" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120"><button class="btn">دوّر</button><div class="res" id="hsr" hidden></div></form>
+<nav class="hac" aria-label="حسابك"><a href="login.html" data-nav="account" data-me><span>دخول</span></a><a class="dsk" href="orders.html" data-nav="orders"><span>طلباتي</span></a><a class="bsk" href="cart.html" data-nav="cart" data-cart data-ic="cart"><span>السلة</span><b data-sum></b></a></nav></div>${mega}</header>`;
+const foot=`<footer><div class="fw"><a class="logo" href="./" aria-label="سوق التشطيب">${logo}</a><nav aria-label="روابط السوق"><a href="departments.html">الأقسام</a><a href="shops.html">المحلات</a><a href="departments.html#space-living">جهّز مكانك</a><a href="studio.html">صوّر غرفتك</a><a href="orders.html">طلباتي</a><a href="login.html">حسابي</a></nav><small>بغداد<span data-smp>. المحلات والأسعار المعروضة نماذج للعرض</span></small></div></footer>`;
 const pre='<link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/core.js"><link rel="modulepreload" href="js/data.js"><link rel="modulepreload" href="js/pages.js">\n';
 for(const[f,r,t,d]of P)fs.writeFileSync(f+'.html',head(f,t+'، سوق التشطيب',d,['ui','shop','flow'],pre)+`
 <body data-file="${f}" data-root="${r}" data-p="${r}">
@@ -55,13 +58,11 @@ ${foot}
 /* الهبوط: فيديو واحد، وكل القطع اللي بيه عليها سعرها */
 fs.writeFileSync('index.html',head('index','سوق التشطيب، من الهيكل للسكن','أرضية وجدران وأثاث وإنارة لأي مكان ببغداد، من محلات متعددة وبسلة وحدة.',['ui','landing'],'<link rel="preload" as="image" href="img/v/film.webp" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="img/v/film-p.webp" media="(max-aspect-ratio:1/1)">\n')+`
 <body data-p="landing">
-<header class="lh"><a class="logo" href="./" aria-label="سوق التشطيب">${logo}</a><nav aria-label="السوق"><a href="store.html">المتجر</a><a href="departments.html">الأقسام</a><a href="shops.html">المحلات</a><a href="studio.html">صوّر فراغك</a></nav><a class="btn gh2 l-in" href="login.html">دخول</a></header>
+<header class="lh"><a class="logo" href="./" aria-label="سوق التشطيب">${logo}</a><nav aria-label="السوق"><a href="store.html">المتجر</a><a href="departments.html">الأقسام</a><a href="shops.html">المحلات</a><a href="studio.html">صوّر غرفتك</a></nav><a class="btn gh2 sm l-in" href="login.html">دخول</a></header>
 <main>
 <section class="film" id="film"><div class="fv" id="fv"><picture><source media="(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1)" srcset="img/v/film-p.webp"><source media="(prefers-reduced-motion:reduce)" srcset="img/v/film.webp"><source media="(max-aspect-ratio:1/1)" srcset="img/v/bare-p.webp"><img src="img/v/bare.webp" alt="غرفة هيكل تتشطب قدامك: صبغ، باركيه، جدار خشب، أثاث وإنارة" width="1920" height="1080" fetchpriority="high"></picture><video id="mv" muted playsinline preload="auto" disableremoteplayback aria-hidden="true" tabindex="-1"></video><div class="tags" id="tags"></div><button class="fpl" id="fpl" aria-label="أوقف الفيديو"></button></div>
-<div class="ft"><h1>من الهيكل للسكن</h1><p>أرضية وجدران وأثاث وإنارة، من محلات بغداد وبسلة وحدة.</p><div class="row"><a class="btn big" href="store.html">ادخل المتجر</a><a class="btn gh2 big" href="login.html" data-enter>سوّي حسابك</a></div></div></section>
-<section class="lg" aria-label="الأقسام">${GR.map(([k,n,l,c],i)=>`<a href="departments.html#depts-${k}" style="--g:${c}"><h2>${n}</h2><span>${[['paint_color','marble_green','brick'],['faucet_brass','fridge','washer'],['arm','lamp','dallah'],['espresso','barber2','stool'],['gset','palm','grill']][i].map(q=>`<img src="img/q/${q}.webp" alt="" loading="lazy">`).join('')}</span></a>`).join('')}</section>
-<section class="lp" id="lp"></section>
-<section class="lw"><header><h2>كل محل إله بلاطته</h2><a class="btn gh2" href="shops.html">شوف المحلات</a></header><div class="lwt" id="lwt"></div></section>
+<div class="ft"><h1>من الهيكل للسكن</h1><p>أرضية وجدران وأثاث وإنارة، من محلات بغداد وبسلة وحدة.</p><div class="row"><a class="btn big" href="store.html">ادخل المتجر</a><a class="btn gh2 big" href="login.html" data-enter>سوّي حساب</a></div></div></section>
+<section class="ln"><header><h2>كلها بحجمها الحقيقي، جنب بعض</h2><p>كل خط نص متر. اسحب وشوف، والسعر جوّه كل قطعة.</p></header><div class="pano" id="pano" tabindex="0" role="group" aria-label="قطع السوق بحجمها الحقيقي"></div></section>
 </main>
 ${foot}
 <script type="module" src="js/landing.js"></script>
