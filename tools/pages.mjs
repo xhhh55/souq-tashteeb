@@ -3,7 +3,7 @@ import fs from 'node:fs';import {createHash} from 'node:crypto';import {GR,DEPTS
 const map='{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/jsm/"}}';
 const sha=createHash('sha256').update(map).digest('base64'),DB='https://svjczslsjgokhawqkjhj.supabase.co';
 /* سياسة المحتوى: سكربتات من الموقع بس، واتصال بالقاعدة بس */
-export const csp=`default-src 'none'; script-src 'self' 'sha256-${sha}'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: ${DB}; media-src 'self' blob: ${DB}; connect-src 'self' blob: data: ${DB} ${DB.replace('https','wss')}; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'`;
+export const csp=`default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-${sha}'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: ${DB}; media-src 'self' blob: ${DB}; connect-src 'self' blob: data: ${DB} ${DB.replace('https','wss')}; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'`;
 /* العلامة: كونية البنّاء، الزاوية القايمة اللي يوگف عليها كل شغل */
 const mark='M5 4h13v27h26v13H5zM11 9.500h7V12h-7zM13.500 15.500H18V18h-4.500zM11 21.500h7V24h-7zM24 31v6h2.500v-6zM30 31v4h2.500v-4zM36 31v6h2.500v-6z';
 const logo=`<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${mark}"/></svg><b>سوق التشطيب</b>`;
