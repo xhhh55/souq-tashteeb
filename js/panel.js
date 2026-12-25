@@ -15,4 +15,4 @@ function go(){P.closeCustom();const h=parse().join('-'),same=h===cur;cur=h;$$('d
 addEventListener('hashchange',go);
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&!e.target.dataset.f){e.target.dataset.f=1;e.target.style.visibility='hidden'}},true);
 paint();
-boot((w,n)=>{if(w==='orders'&&n){toast('وصل طلب جديد');try{navigator.vibrate?.(80)}catch{}}const f=document.activeElement?.matches('#app input,#app select,#app textarea,dialog input')||$('dialog[open]')||$('.czp')||$('#sf');if(f){nav(parse()[0]);return}const y=scrollY;paint();scrollTo(0,y)}).catch(e=>console.warn(e));
+boot((w,n)=>{if(w==='orders'&&n){toast('وصل طلب جديد');try{navigator.vibrate?.(80)}catch{}}/* تحديث البيانات ما يمسح استمارة مفتوحة */if($('#lf,#uf')&&['login','setup'].includes(parse()[0]))return;const f=document.activeElement?.matches('#app input,#app select,#app textarea,dialog input')||$('dialog[open]')||$('.czp')||$('#sf,#pf');if(f){nav(parse()[0]);return}const y=scrollY;paint();scrollTo(0,y)}).catch(e=>console.warn(e));
