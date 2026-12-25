@@ -61,7 +61,7 @@ fs.writeFileSync('index.html',head('index','سوق التشطيب، من اله�
 <body data-p="landing">
 <header class="lh g"><a class="logo" href="./" aria-label="سوق التشطيب">${logo}</a><nav class="lhn" data-lens aria-label="السوق"><a href="store.html">المتجر</a><a href="departments.html">الأقسام</a><a href="shops.html">المحلات</a><a href="studio.html">صوّر غرفتك</a></nav><a class="btn gh2 sm l-in" href="login.html">دخول</a></header>
 <main>
-<section class="lnd"><div class="jd k-beit hero" id="hero" data-n="beit" data-v="" data-p="shathri" style="--rc:#15868a;--ro:#ffffff;--rl:.55">${pic('beit','صالة بغدادية مفروشة: قنفة جلد، زولية، وشباك شناشيل')}<div class="sbg"><h1>من الهيكل<br>للسكن</h1></div><i class="shm" aria-hidden="true"></i><div class="hkl" id="hkl" aria-hidden="true">${pic('hikal','')}</div></div>
+<section class="lnd"><div class="jd k-beit hero" id="hero" data-n="beit" data-v="" data-p="shathri" style="--rc:#15868a;--ro:#ffffff;--rl:.55">${pic('beit','صالة بغدادية مفروشة: قنفة جلد، زولية، وشباك شناشيل')}<div class="sbg"><h1>من الهيكل <br>للسكن</h1></div><i class="shm" aria-hidden="true"></i><div class="hkl" id="hkl" aria-hidden="true">${pic('hikal','')}</div></div>
 <div class="ptb"><p>أرضية وجدران وأثاث وإنارة، من محلات بغداد وبسلة وحدة.</p><div id="pt"></div><div class="row"><button class="btn gh2 big" id="hk" aria-pressed="false">شوفها هيكل</button><a class="btn big" href="store.html">ادخل المتجر</a></div></div></section>
 <section class="fbl"><header class="hd"><h2>شنو راح تجهّز؟</h2><a href="departments.html">كل الأقسام</a></header><div id="wk"></div></section>
 <section class="ba" id="stu"></section>
