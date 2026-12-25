@@ -36,19 +36,19 @@ const P=[['store','home','المتجر','أثاث ومواد تشطيب وتجه
 ['orders','orders','طلباتي','تابع طلباتك من كل محل.'],
 ['login','account','الدخول','ادخل برقمك واحفظ عناوينك.']];
 const mega=`<div id="mega" hidden>${GR.map(([k,n,l])=>`<section><h2><a href="departments.html#depts-${k}">${n}</a></h2>${l.map(d=>`<a href="departments.html#dept-${d}">${DEPTS[d]}</a>`).join('')}</section>`).join('')}</div>`;
-const bar=`<header class="hdr"><div class="bar"><a class="logo" href="store.html" aria-label="سوق التشطيب، المتجر">${logo}</a>
-<nav class="mn1" aria-label="السوق"><button class="mgb" aria-expanded="false" aria-controls="mega">الأقسام</button><a href="departments.html#space-living" data-nav="space">جهّز مكانك</a><a href="shops.html" data-nav="shops" class="hx">المحلات</a><a href="studio.html" data-nav="studio" class="hx">صوّر غرفتك</a></nav>
-<form class="hsf" id="hsf" role="search"><span data-ic="find"></span><input type="search" name="q" placeholder="شتحتاج؟ مثلاً ضوه هادي لكافيه" aria-label="شتحتاج؟" aria-controls="hsr" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120"><button class="btn">دوّر</button><div class="res" id="hsr" hidden></div></form>
-<nav class="hac" aria-label="حسابك"><a href="login.html" data-nav="account" data-me><span>دخول</span></a><a class="dsk" href="orders.html" data-nav="orders"><span>طلباتي</span></a><a class="bsk" href="cart.html" data-nav="cart" data-cart data-ic="cart"><span>السلة</span><b data-sum></b></a></nav></div>${mega}</header>`;
+const bar=`<header class="hdr"><div class="bar g"><a class="logo" href="store.html" aria-label="سوق التشطيب، المتجر">${logo}</a>
+<nav class="mn1" data-lens aria-label="السوق"><button class="mgb" aria-expanded="false" aria-controls="mega">الأقسام</button><a href="departments.html#space-living" data-nav="space">جهّز مكانك</a><a href="shops.html" data-nav="shops" class="hx">المحلات</a><a href="studio.html" data-nav="studio" class="hx">صوّر غرفتك</a></nav>
+<form class="hsf g" id="hsf" role="search"><span data-ic="find"></span><input type="search" name="q" placeholder="شتحتاج؟ مثلاً ضوه هادي لكافيه" aria-label="شتحتاج؟" aria-controls="hsr" aria-expanded="false" autocomplete="off" enterkeyhint="search" maxlength="120"><button class="btn">دوّر</button><div class="res" id="hsr" hidden></div></form>
+<nav class="hac" aria-label="حسابك"><a href="login.html" data-nav="account" data-me data-ic="me"><span>دخول</span></a><a class="dsk" href="orders.html" data-nav="orders"><span>طلباتي</span></a><a class="bsk" href="cart.html" data-nav="cart" data-cart data-ic="cart"><span>السلة</span><b data-sum></b></a></nav></div>${mega}</header>`;
 const foot=`<footer><div class="fw"><a class="logo" href="./" aria-label="سوق التشطيب">${logo}</a><nav aria-label="روابط السوق"><a href="departments.html">الأقسام</a><a href="shops.html">المحلات</a><a href="departments.html#space-living">جهّز مكانك</a><a href="studio.html">صوّر غرفتك</a><a href="orders.html">طلباتي</a><a href="login.html#saved">محفوظاتي</a><a href="login.html">حسابي</a></nav><small>بغداد<span data-smp>. المحلات والأسعار المعروضة نماذج للعرض</span></small></div></footer>`;
-const pre='<link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/core.js"><link rel="modulepreload" href="js/data.js"><link rel="modulepreload" href="js/pages.js">\n';
+const pre='<link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/core.js"><link rel="modulepreload" href="js/data.js"><link rel="modulepreload" href="js/pages.js"><link rel="modulepreload" href="js/glass.js">\n';
 for(const[f,r,t,d]of P)fs.writeFileSync(f+'.html',head(f,t+'، سوق التشطيب',d,['ui','shop','flow'],pre)+`
 <body data-file="${f}" data-root="${r}" data-p="${r}">
 <a class="skip" href="#app" tabindex="0">روح للمحتوى</a>
 ${bar}
 <main id="app"><p class="load">لحظة…</p></main>
 ${foot}
-<nav class="dock" aria-label="التنقل"><a href="store.html" data-nav="home" data-ic="home">المتجر</a><a href="departments.html" data-nav="depts" data-ic="layers">الأقسام</a><a href="studio.html" data-nav="studio" data-ic="cam">صوّر</a><a href="shops.html" data-nav="shops" data-ic="shop">المحلات</a><a href="orders.html" data-nav="orders" data-ic="truck">طلباتي</a></nav>
+<nav class="dock g" data-lens data-drag aria-label="التنقل"><a href="store.html" data-nav="home" data-ic="home">المتجر</a><a href="departments.html" data-nav="depts" data-ic="layers">الأقسام</a><a href="studio.html" data-nav="studio" data-ic="cam">صوّر</a><a href="shops.html" data-nav="shops" data-ic="shop">المحلات</a><a href="orders.html" data-nav="orders" data-ic="truck">طلباتي</a></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript><p class="load">الموقع يحتاج جافاسكربت حتى يشتغل.</p></noscript>
 <script type="module" src="js/main.js"></script>
@@ -58,7 +58,7 @@ ${foot}
 /* الهبوط: فيديو واحد، وكل القطع اللي بيه عليها سعرها */
 fs.writeFileSync('index.html',head('index','سوق التشطيب، من الهيكل للسكن','أرضية وجدران وأثاث وإنارة لأي مكان ببغداد، من محلات متعددة وبسلة وحدة.',['ui','landing'],'<link rel="preload" as="image" href="img/v/film.webp" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="img/v/film-p.webp" media="(max-aspect-ratio:1/1)">\n')+`
 <body data-p="landing">
-<header class="lh"><a class="logo" href="./" aria-label="سوق التشطيب">${logo}</a><nav aria-label="السوق"><a href="store.html">المتجر</a><a href="departments.html">الأقسام</a><a href="shops.html">المحلات</a><a href="studio.html">صوّر غرفتك</a></nav><a class="btn gh2 sm l-in" href="login.html">دخول</a></header>
+<header class="lh g"><a class="logo" href="./" aria-label="سوق التشطيب">${logo}</a><nav class="lhn" data-lens aria-label="السوق"><a href="store.html">المتجر</a><a href="departments.html">الأقسام</a><a href="shops.html">المحلات</a><a href="studio.html">صوّر غرفتك</a></nav><a class="btn gh2 sm l-in" href="login.html">دخول</a></header>
 <main>
 <section class="film" id="film"><div class="fv" id="fv"><picture><source media="(prefers-reduced-motion:reduce) and (max-aspect-ratio:1/1)" srcset="img/v/film-p.webp"><source media="(prefers-reduced-motion:reduce)" srcset="img/v/film.webp"><source media="(max-aspect-ratio:1/1)" srcset="img/v/bare-p.webp"><img src="img/v/bare.webp" alt="غرفة هيكل تتشطب قدامك: صبغ، باركيه، جدار خشب، أثاث وإنارة" width="1920" height="1080" fetchpriority="high"></picture><video id="mv" muted playsinline preload="auto" disableremoteplayback aria-hidden="true" tabindex="-1"></video><div class="tags" id="tags"></div><button class="fpl" id="fpl" aria-label="أوقف الفيديو"></button></div>
 <div class="ft"><h1>من الهيكل للسكن</h1><p>أرضية وجدران وأثاث وإنارة، من محلات بغداد وبسلة وحدة.</p><div class="row"><a class="btn big" href="store.html">ادخل المتجر</a><a class="btn gh2 big" href="login.html" data-enter>سوّي حساب</a></div></div></section>

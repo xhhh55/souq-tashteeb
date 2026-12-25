@@ -1,5 +1,5 @@
 // صفحة الهبوط: فيديو الغرفة، وكل قطعة بيه يطلع سعرها من تنزل بمكانها
-import {$,$$,esc,fmt,ic,reduce,items,boot,acct} from './core.js';import {size,ratio} from './size.js';import {fileOf} from './route.js';
+import {$,$$,esc,fmt,ic,reduce,items,boot,acct} from './core.js';import {size,ratio} from './size.js';import {fileOf} from './route.js';import './glass.js';
 /* الروابط القديمة (#item-… على الجذر) تروح لصفحتها */
 {const f=fileOf(location.hash.slice(1));if(f)location.replace(f)}
 const low=im=>items().filter(x=>x.im===im).sort((a,b)=>a.p-b.p)[0];
