@@ -98,8 +98,8 @@ export const tmpMedia={}; // ملفات مرفوعة بوضع المعاينة،
 export async function saveAds(l){l=l.map((a,i)=>{const c={...cleanAd(a),o:i};for(const k in c)if(c[k]===null)delete c[k];return c});if(S.live){await S.live.setSite('ads',{list:l});S.ads=l}else if(S.db){await S.db.doc('site/ads').set({list:l});S.ads=l}else store.set('tsh_ads',l)}
 
 /* ---------- الاتصال ---------- */
-/* لوحة السوق تظهر بس من ينفتح الرابط بـ ?owner، والبيانات على جهاز الزائر */
-const PANEL=document.body?.dataset.app==='panel',LORD=PANEL&&new URLSearchParams(location.search).has('owner');
+/* وضع العرض للتطوير بس: على الموقع الحي اللوحة ما تنفتح بدون دخول */
+const PANEL=document.body?.dataset.app==='panel',LORD=PANEL&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&new URLSearchParams(location.search).has('owner');
 export async function boot(change){
  const U=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
  if(!window.claude&&(globalThis.__live||CFG.url)&&!LORD)return live(change).catch(e=>{console.warn(e);S.mode='off';change();toast('ما اتصل بالسوق. تأكد من الإنترنت وحدّث الصفحة')});
