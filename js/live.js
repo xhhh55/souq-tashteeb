@@ -1,11 +1,12 @@
 // الربط ويا القاعدة: المحلات والطلبات والدخول والصور
 import {createClient} from '../lib/supabase.min.js';
 const bare=v=>JSON.parse(JSON.stringify(v)),must=r=>{if(r.error)throw r.error;return r.data};
-export async function connect(cfg){const c=createClient(cfg.url,cfg.key,{auth:{storageKey:'tsh_auth',detectSessionInUrl:false}});
+/* اللوحة والموقع كل واحد جلسته: دخول صاحب السوق ما يغيّر شي بموقع الزبون */
+export async function connect(cfg,panel){const c=createClient(cfg.url,cfg.key,{auth:{storageKey:panel?'tsh_auth':'tsh_c',detectSessionInUrl:false}});
  const B=c.storage.from('media'),media=cfg.url+'/storage/v1/object/public/media/';
  const {data:{session}}=await c.auth.getSession();let u=session?.user||null,mem=null;
- if(u)mem=must(await c.from('members').select('role,shop_id').eq('user_id',u.id).maybeSingle());
- let cus=u&&!mem?must(await c.from('customers').select('phone,data').eq('user_id',u.id).maybeSingle()):null;
+ if(u&&panel)mem=must(await c.from('members').select('role,shop_id').eq('user_id',u.id).maybeSingle());
+ let cus=u&&!panel?must(await c.from('customers').select('phone,data').eq('user_id',u.id).maybeSingle()):null;
  /* الزبون بلا حساب: رمز سري بجهازه يفتح طلباته بس */
  let sec=null;try{sec=localStorage.getItem('tsh_key')}catch{}
  const key=()=>{if(!sec){sec=[...crypto.getRandomValues(new Uint8Array(32))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('tsh_key',sec)}catch{}}return sec};

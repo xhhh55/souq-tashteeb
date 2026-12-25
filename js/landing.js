@@ -1,29 +1,32 @@
-// صفحة الهبوط: فيلم الغرفة يمشي ويا السكرول، وقطعة ثلاثية الأبعاد تدور باليد
-import {S,$,$$,esc,fmt,reduce,items,boot,acct} from './core.js';
+// صفحة الهبوط: فيديو الغرفة، وكل قطعة بيه يطلع سعرها من تنزل بمكانها
+import {$,$$,esc,fmt,ic,reduce,items,shops,same,boot,acct,styleOf,tile,onc,fit} from './core.js';import {fileOf} from './route.js';
 /* الروابط القديمة (#item-… على الجذر) تروح لصفحتها */
-{const h=location.hash.slice(1),F={home:'store',find:'store',depts:'departments',dept:'departments',space:'departments',house:'departments',item:'product',shops:'shops',shop:'shops',studio:'studio',cart:'cart',order:'cart',orders:'orders',done:'orders',account:'login',login:'admin',setup:'admin',admin:'admin',mine:'admin'},f=Object.hasOwn(F,h.split('-')[0])&&F[h.split('-')[0]];if(f)location.replace(f+'.html'+location.search+'#'+h)}
+{const f=fileOf(location.hash.slice(1));if(f)location.replace(f)}
 const low=im=>items().filter(x=>x.im===im).sort((a,b)=>a.p-b.p)[0];
-const tag=x=>x?`<a href="product.html#item-${esc(x.id)}"><b>${esc(x.n)}</b><span>${fmt(x.p)} د.ع${x.u==='قطعة'?'':' / '+esc(x.u)}</span></a>`:'';
-const film=$('#film'),cv=$('#cv'),g=cv.getContext('2d'),caps=$$('.l-cap').map(e=>{const[a,b]=e.dataset.at.split(',').map(Number);if(e.dataset.im)e.insertAdjacentHTML('beforeend',tag(low(e.dataset.im)));return{e,a,b}});
-const wide=matchMedia('(min-aspect-ratio:1/1)');let set='',n=0,fr=[],cur=0,to=0,q=0,shown=-1;
-const pad=i=>String(i).padStart(2,'0');
-/* الإطارات تنزل خشنة أول وبعدين تنملي، فالسكرول يشتغل من أول ثانية */
-function load(){const s=wide.matches?'w':'p';if(s===set)return;set=s;n=s==='w'?80:60;fr=Array(n);shown=-1;const mine=fr,lite=navigator.connection?.saveData,ord=[],seen=new Set;for(const k of lite?[10,5]:[16,8,4,2,1])for(let i=0;i<n;i+=k)if(!seen.has(i)){seen.add(i);ord.push(i)}if(!seen.has(n-1))ord.splice(1,0,n-1);if(reduce)ord.splice(0,ord.length,n-1);
- let at=0;const next=()=>{if(mine!==fr||at>=ord.length)return;const i=ord[at++],im=new Image;im.decoding='async';im.onload=()=>{(im.decode?.()??Promise.resolve()).catch(()=>{}).then(()=>{mine[i]=im;if(mine===fr){shown=-1;tick()}next()})};im.onerror=next;im.src=`img/c/${s}/${pad(i)}.webp`};for(let i=0;i<6;i++)next()}
-function draw(p){let i=Math.round(p*(n-1)),d=0;while(d<n&&!fr[i-d]&&!fr[i+d])d++;const k=fr[i-d]?i-d:i+d,im=fr[k];if(!im||k===shown)return;shown=k;const W=cv.width,H=cv.height,z=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*z,h=im.naturalHeight*z;g.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
-function size(){const r=Math.min(devicePixelRatio||1,1.5),b=cv.getBoundingClientRect();cv.width=Math.round(b.width*r);cv.height=Math.round(b.height*r);g.imageSmoothingQuality='high';shown=-1;load();tick()}
-const read=()=>{const b=film.getBoundingClientRect(),h=b.height-innerHeight;to=reduce?1:h>0?Math.max(0,Math.min(1,-b.top/h)):0;document.body.classList.toggle('solid',b.bottom<80)};
-function tick(){if(!q)q=requestAnimationFrame(step)}
-function step(){q=0;cur+=(to-cur)*(reduce?1:.16);if(Math.abs(to-cur)<.0006)cur=to;draw(cur);film.style.setProperty('--p',cur);for(const c of caps)c.e.toggleAttribute('data-on',reduce?c.a===0||c.b>1:cur>=c.a-.001&&cur<c.b);if(cur!==to)tick()}
-addEventListener('scroll',()=>{read();tick()},{passive:true});addEventListener('resize',()=>{read();size()});wide.addEventListener('change',size);read();cur=to;size();
-/* القطعة اللي تدور */
-const PK=['lounge','barber2','chand2','vase2','sofa3','horse'].filter(low),st=$('#stg');let on=PK[0],swap=null;
-const info=()=>{const x=low(on);$('#tinf').innerHTML=x?`<h3>${esc(x.n)}</h3><p>${fmt(x.p)} <small>د.ع</small></p><a class="btn lt" href="product.html#item-${esc(x.id)}">شوفها بالمتجر</a>`:''};
-$('#tpk').innerHTML=PK.map(k=>`<button data-k="${k}" aria-pressed="${k===on}" aria-label="${esc(low(k).n)}"><img src="img/p/${k}.webp" alt="" loading="lazy" width="96" height="96"></button>`).join('');info();
-$('#tpk').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;on=b.dataset.k;$$('#tpk button').forEach(x=>x.setAttribute('aria-pressed',x===b));info();if(swap)swap(on).catch(e=>console.warn(e));else $('img',st).src=`img/g/${on}.webp`};
-const o=new IntersectionObserver(e=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();if(navigator.connection?.saveData)return;import('./studio.js').then(async m=>{const v=document.createElement('div');v.className='v3';st.append(v);const f=on;swap=await m.viewer(v,f,1.15);st.classList.add('on3');if(f!==on)swap(on)}).catch(e=>console.warn(e))},{rootMargin:'500px'});o.observe(st);
-/* دخول العناصر: مرة وحدة وبهدوء */
-if(!reduce){const r=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');r.unobserve(e.target)}}),{threshold:.18});$$('.l-doors a,.l-end,.l-side').forEach(e=>{e.classList.add('rv');r.observe(e)})}
-/* إذا الزبون مسجّل، الأزرار تاخذه للمتجر */
-const known=()=>{if(!acct()?.name)return;$$('[data-enter]').forEach(a=>{a.href='store.html';a.textContent='ادخل المتجر'});$$('.l-gh').forEach(a=>a.remove());const i=$('.l-in');i.textContent=acct().name.split(' ')[0]};
-known();boot(w=>{if(w==='acct')known()}).catch(e=>console.warn(e));
+/* [القطعة، الثانية اللي تنزل بيها، مكانها بالعريض %، مكانها بالطولي %] */
+const TG=[['parq_herring',4.6,[21,90],[30,92]],['slats',5.9,[36.5,45],[24,43]],['sofa2',7.1,[45,62],[42,58]],['coffee2',8,[54,74],[62,65]],['lounge',7.7,[83,69],null],['plant',8.4,[22,67],null],['mirror2',8.8,[87,55],null],['globe',9.9,[57.4,46.5],[62,48]]];
+const film=$('#film'),fv=$('#fv'),mv=$('#mv'),im=$('img',fv),box=$('#tags'),pb=$('#fpl'),tall=matchMedia('(max-aspect-ratio:1/1)');
+let ended=false,src='';
+const tags=()=>{const p=tall.matches;box.innerHTML=TG.map(([k,t,w,h])=>{const x=low(k),q=p?h:w;return x&&q?`<a class="pt" data-t="${t}" style="left:${q[0]}%;top:${q[1]}%" href="product.html#item-${esc(x.id)}"><b>${esc(x.n)}</b><span>${fmt(x.p)}<small> د.ع${x.u==='قطعة'?'':' / '+esc(x.u)}</small></span></a>`:''}).join('');show()};
+const show=()=>{const t=ended||!src?1e3:mv.currentTime;$$('.pt',box).forEach(a=>{const on=t>=+a.dataset.t;a.toggleAttribute('data-on',on);a.tabIndex=on?0:-1})};
+/* الأسعار ثابتة على قطعها مهما انقصّ الفيديو من الأطراف */
+const lay=()=>{const p=tall.matches,a=p?9/16:16/9,W=fv.clientWidth,H=fv.clientHeight,w=Math.max(W,H*a),h=w/a,py=p?.8:.62;Object.assign(box.style,{width:w+'px',height:h+'px',left:(W-w)/2+'px',top:(H-h)*py+'px'})};
+const btn=()=>{const m=!src?'':ended?'undo':mv.paused?'play':'pause';pb.hidden=!m;if(m){pb.innerHTML=ic(m);pb.setAttribute('aria-label',{undo:'شغّل الفيديو من البداية',play:'شغّل الفيديو',pause:'أوقف الفيديو'}[m])}};
+/* 4K إذا الشاشة تستاهل والجهاز يشغّله بلا تقطيع، وإلا 1080 */
+const can=async()=>{const n=navigator.connection;if(Math.max(screen.width,innerWidth)*devicePixelRatio<1900||n&&(n.saveData||n.downlink<8||n.effectiveType!=='4g'))return false;try{const r=await navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640033"',width:3840,height:2160,bitrate:9e6,framerate:24}});return r.supported&&r.smooth&&r.powerEfficient}catch{return false}};
+const set=(s,at=0)=>{src=s;ended=false;mv.src='video/'+s+'.mp4';if(at)mv.currentTime=at;mv.play().catch(()=>{btn()});btn()};
+async function pick(){if(reduce||navigator.connection?.saveData){im.dataset.on=1;btn();show();return}const s=tall.matches?'room-tall':await can()?'room-4k':'room-hd';if(s!==src)set(s)}
+mv.onplaying=()=>{fv.dataset.on='';btn()};mv.onpause=btn;mv.ontimeupdate=show;mv.onended=()=>{ended=true;btn();show()};
+mv.onerror=()=>{if(src==='room-4k')set('room-hd');else{src='';delete fv.dataset.on;btn();show()}};
+/* إذا الـ4K تعب الجهاز، يكمل بـ1080 من نفس الثانية */
+let slow=0,ld=0;const watch=setInterval(()=>{if(ended||src!=='room-4k')return;const q=mv.getVideoPlaybackQuality?.();if(q&&q.totalVideoFrames>40&&(q.droppedVideoFrames-ld)>6)slow++;ld=q?.droppedVideoFrames||0;if(mv.readyState<3&&!mv.paused)slow++;if(slow>1){clearInterval(watch);set('room-hd',mv.currentTime)}},1000);
+pb.onclick=()=>{if(ended)set(src);else mv.paused?mv.play():mv.pause()};
+new IntersectionObserver(([e])=>{if(!src||ended)return;e.isIntersecting?mv.play().catch(()=>{}):mv.pause()},{threshold:.15}).observe(film);
+addEventListener('resize',lay);tall.addEventListener('change',()=>{src='';tags();lay();pick()});tags();lay();pick();
+/* نفس القطعة عند أكثر من محل */
+const G=()=>{const seen=new Set,l=[];for(const x of items()){const c=same(x);if(c.length<3||seen.has(c[0].id))continue;seen.add(c[0].id);l.push(c)}return l.sort((a,b)=>b.at(-1).p-b[0].p-(a.at(-1).p-a[0].p))[0]};
+const more=()=>{const c=G();$('#lp').innerHTML=c?`<a class="lpi" href="product.html#item-${esc(c[0].id)}"><img src="${esc(fit(c[0]))}" alt="" loading="lazy"></a><div><h2>${esc(c[0].n)}، بـ${fmt(c.length)} أسعار</h2><ul>${c.slice(0,5).map((x,i)=>`<li><a href="product.html#item-${esc(x.id)}"><span>${esc(x.shop.name)}</span><i style="--w:${x.p/c.at(-1).p*100}%" ${i?'':'data-lo'}></i><b>${fmt(x.p)}</b></a></li>`).join('')}</ul></div>`:'';
+ $('#lwt').innerHTML=shops().slice(0,18).map(s=>{const t=styleOf(s);return `<a href="shops.html#shop-${esc(s.id)}" style="--c:${t.c};--on:${onc(t.c)};--p:${esc(tile(s.id,t))}"><i></i><b>${esc(s.name)}</b></a>`}).join('')};more();
+/* إذا الزبون مسجّل، الزر ياخذه لحسابه */
+const known=()=>{const n=acct()?.name;if(!n)return;$$('[data-enter]').forEach(a=>a.remove());$('.l-in').textContent=n.split(' ')[0]};
+known();boot(w=>{if(w==='acct')known();if(w==='shops'||w==='hide'){more();tags()}}).catch(e=>console.warn(e));

@@ -34,7 +34,7 @@
    ]
   },
   {
-   "source": "/(img|lib|font)/(.*)",
+   "source": "/(img|lib|font|video)/(.*)",
    "headers": [
     {
      "key": "Cache-Control",

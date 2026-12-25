@@ -6,7 +6,7 @@ const ER={phone:'الرقم لازم 11 رقم ويبدي بـ07',wait:'انتظ
 const digits=v=>String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'');
 const show=p=>`${p.slice(0,4)} ${p.slice(4,7)} ${p.slice(7)}`;
 let pg=0,st={step:'phone',phone:'',at:0},tm=0,sms=null; // sms: هل الإرسال مفعّل
-const split=b=>`<section class="acc"><figure><img src="img/c/w/last.webp" alt="" width="1200" height="675"></figure><div class="acf">${b}</div></section>`;
+const split=b=>`<section class="acc"><figure><img src="img/v/side.webp" alt="" width="1080" height="1920"></figure><div class="acf">${b}</div></section>`;
 const FOR=['living','kids','cafe','rest','store','office','salon','gym'].filter(k=>SPACES[k]);
 const GOV='بغداد،البصرة،نينوى،أربيل،النجف،كربلاء،كركوك،السليمانية،دهوك،بابل،الأنبار،ديالى،ذي قار،ميسان،المثنى،القادسية،واسط،صلاح الدين،حلبجة'.split('،');
 const pick=(n,o,v)=>`<div class="fr">${Object.entries(o).map(([k,x])=>`<label><input type="radio" name="${n}" value="${k}" ${v===k?'checked':''}><span>${x}</span></label>`).join('')}</div>`;
@@ -25,7 +25,7 @@ const me=a=>`<section class="wrap top acm"><header><h1>هلا ${esc(a.name.split
  <nav aria-label="حسابي"><a href="#orders">${ic('truck')}طلباتي</a><a href="#studio">${ic('cam')}تصاميمي</a><a href="#cart">${ic('cart')}سلتي</a><button data-dt>${ic('me')}عدّل بياناتي</button></nav></div>
  <dl class="inf">${[['رقم ثاني',a.phone2&&show(a.phone2)],['الإيميل',a.email],['انت',KIND[a.kind]],['تجهّز',a.for.map(k=>k==='living'?'بيت':SPACES[k].n).join('، ')],['المساحة',a.size&&a.size+' م²'],['تبدي',WHEN[a.when]],['التواصل',VIA[a.via]]].filter(r=>r[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
  <footer><button class="btn gh2" data-out>${a.ok?'اطلع من الحساب':'امسح بياناتي من الجهاز'}</button>${a.ok?'<button class="lnk rd" data-del>احذف حسابي</button>':''}</footer></section>`;
-export function vAccount(){if(S.owner||S.shopId)return `<section class="wrap empty"><h1>انت داخل بحساب السوق</h1><a class="btn" href="#${S.owner?'admin':'mine'}">${S.owner?'افتح اللوحة':'افتح محلي'}</a></section>`;const a=acct();if(!a&&S.mode==='wait'&&store.get('tsh_auth',null))return '<p class="load">يفتح حسابك…</p>';if(!a&&st.step==='me')st.step='phone';if(a&&!a.name)st.step='data';if(a?.name&&st.step!=='data')return me(a);return split(forms[st.step]())}
+export function vAccount(){const a=acct();if(!a&&S.mode==='wait'&&store.get('tsh_c',null))return '<p class="load">يفتح حسابك…</p>';if(!a&&st.step==='me')st.step='phone';if(a&&!a.name)st.step='data';if(a?.name&&st.step!=='data')return me(a);return split(forms[st.step]())}
 export function afterAccount(re,back){clearInterval(tm);const app=$('#app'),f=$('#af');
  const err=(n,t)=>{const i=f.elements[n],l=i.closest('label');$('em',l)?.remove();i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby');if(!t)return true;const e=document.createElement('em');e.id='e-'+n;e.setAttribute('role','alert');e.textContent=t;l.append(e);i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',e.id);i.focus();return false};
  if(sms===null&&S.live){sms=false;S.live.me.ready().then(v=>{sms=v;if(v&&location.hash.startsWith('#account')&&st.step==='phone'&&!acct()){st.phone=$('#af [name=phone]')?.value||st.phone;re()}}).catch(()=>{sms=null})}
