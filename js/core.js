@@ -2,6 +2,7 @@
 import CFG from './config.js';
 import {SHOPS,DEPTS,SPACES,ADS,STYLES,SIGNS,LAYS} from './data.js';
 import {size,shelf,ratio} from './size.js';
+import {PAINTS} from './paint.js';
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* العدد بالعربي: واحد، اثنين، 3-10، فوق */
@@ -43,8 +44,8 @@ export const im2=x=>x.ph?`src="${esc(x.ph)}"`:`src="${esc(fit(x))}" srcset="${es
 /* نفس المادة عند محلات ثانية: نفس الصورة ونفس الوحدة ونفس القياس بالاسم */
 const nums=n=>(n.match(/\d+([./×]\d+)*/g)||[]).join();
 export const same=x=>x.im?items().filter(y=>y.im===x.im&&y.u===x.u&&nums(y.n)===nums(x.n)).sort((a,b)=>a.p-b.p):[x];
-/* ألوان المحلات والإعلانات: ستة تمشي ويا النظام */
-export const TONES=['#17191c','#b8321a','#47525b','#5a3d2e','#25443a','#22364f'];
+/* ألوان المحلات والإعلانات: نفس علب الصبغ */
+export const TONES=PAINTS.map(p=>p.c);
 /* كم وحدة من القطعة بالسلة */
 export const inCart=id=>home.spaces.reduce((a,s)=>a+(s.items[id]||0),0);
 const addT=id=>{const n=inCart(id);return item(id)?.st===0?'خلصت':n?`بالسلة ${fmt(n)}`:'أضف'};
@@ -92,12 +93,12 @@ export const rows=s=>Object.entries(s.items).map(([id,q])=>({x:item(id),q})).fil
 export const total=s=>rows(s).reduce((a,r)=>a+r.x.p*r.q,0);
 export function addSpace(k,n){const same=home.spaces.filter(s=>s.k===k).length,s={id:uid('r'),k,n:n||SPACES[k].n+(same?' '+(same+1):''),c:SPACES[k].c,off:false,b:0,items:{}};home.spaces.push(s);return s}
 export const guess=x=>Object.keys(SPACES).find(k=>k!=='living'&&['structure','garden','bath','kitchen','facade'].includes(k)&&inSpace(x,k)&&x.d!=='decor'&&x.d!=='elec'&&x.d!=='wood')||Object.keys(SPACES).find(k=>inSpace(x,k))||'living';
-export function add(id,q=1,k,sid,from){const x=item(id);if(!x)return;if(x.st===0){toast(x.n+' خلصت من المحل');return}k=k&&SPACES[k]?k:guess(x);const s=home.spaces.find(s=>s.id===sid)||home.spaces.find(s=>s.k===k)||addSpace(k);s.items[id]=pos((s.items[id]||0)+q);saveHome();if(from)hop(from,id);toast(`${x.n}، صارت بـ${s.n}`,'افتح السلة',()=>location.hash='cart');return s}
+export function add(id,q=1,k,sid,from){const x=item(id);if(!x)return;if(x.st===0){toast(x.n+' خلصت من المحل');return}k=k&&SPACES[k]?k:guess(x);const s=home.spaces.find(s=>s.id===sid)||home.spaces.find(s=>s.k===k)||addSpace(k);s.items[id]=pos((s.items[id]||0)+q);saveHome();if(from)hop(from,id);toast(`${x.n}، صارت ${s.n.startsWith('ال')?'ب':'بـ'}${s.n}`,'افتح السلة',()=>location.hash='cart');return s}
 export function chooser(id,q,from){const x=item(id),d=sheet(`<h2>وين تحطه؟</h2><div class="pick">${home.spaces.map(s=>`<button data-s="${s.id}" style="--c:${s.c}" ${from&&from.id===s.id?'aria-current="true"':''}>${esc(s.n)}</button>`).join('')}</div><h3>مساحة جديدة</h3><div class="pick new">${Object.entries(SPACES).map(([k,s])=>`<button data-n="${k}">${ic('plus')}${s.n}</button>`).join('')}</div>`);
  d.addEventListener('click',e=>{const b=e.target.closest('[data-s],[data-n]');if(!b)return;const to=b.dataset.s?home.spaces.find(s=>s.id===b.dataset.s):addSpace(b.dataset.n);move(id,from,to,q);d.close();toast(x.n+' صار بـ'+to.n);dispatchEvent(new Event('home'))})}
 export function move(id,from,to,q){if(!to||from===to)return;const n=from?Math.min(q??from.items[id],from.items[id]||0):q||1;if(from){from.items[id]=pos(from.items[id]-n);if(!from.items[id])delete from.items[id];if(!Object.keys(from.items).length&&q!=null&&from.auto)home.spaces.splice(home.spaces.indexOf(from),1)}to.items[id]=pos((to.items[id]||0)+n);saveHome()}
 /* الإضافة: القطعة تنط وترجع لمكانها، والزر والمجموع يتحدثون */
-function hop(el,id){$$(`[data-add="${CSS.escape(id)}"]`).forEach(b=>{b.toggleAttribute('data-in',true);b.textContent=addT(id)});const i=el.closest('.pc,.rw,.it')?.querySelector('.pi img,a img,.itm>img');if(reduce||!i?.animate)return;i.animate([{transform:'none'},{transform:'translateY(-22px)',offset:.45,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translateY(0) scale(1.03,.96)',offset:.8},{transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.4,1)'})}
+function hop(el,id){$$(`[data-add="${CSS.escape(id)}"]`).forEach(b=>{b.toggleAttribute('data-in',true);b.textContent=addT(id)});const i=el.closest('.pc,.rw,.it')?.querySelector('.pi img,.fig img,.itm>img,a img');if(reduce||!i?.animate)return;i.animate([{transform:'none'},{transform:'translateY(-22px)',offset:.45,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'translateY(0) scale(1.03,.96)',offset:.8},{transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.4,1)'})}
 
 /* ---------- الطلبات ---------- */
 export const STAGES=[['new','جديد'],['ok','مقبول'],['prep','يتجهّز'],['ship','بالطريق'],['done','وصل']],SL={...Object.fromEntries(STAGES),cancel:'ملغي'};
@@ -194,7 +195,7 @@ const hash=t=>{let h=7;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;ret
 export const styleOf=s=>{const t={...STYLES[s.id],...S.styles?.[s.id],...s.style};return{c:okColor(t.c,okColor(s.color)),sign:SIGNS[t.sign]?t.sign:SK[hash(s.id)%SK.length],lay:LAYS[t.lay]?t.lay:'grid',say:String(t.say||'').slice(0,60)}};
 /* البلاطة: ربع نقشة ينعكس أربع مرات، مثل القاشاني */
 const MO={star:'<path d="M0 0H34L22 12 34 24 24 34 12 22 0 34z" fill="A"/><path d="M50 50V26L38 38 26 50z" fill="B"/>',petal:'<path d="M0 0C30 4 42 18 46 46 18 42 4 30 0 0z" fill="A"/><circle r="11" fill="B"/><path d="M50 0v14A14 14 0 0 1 36 0z" fill="B"/><path d="M0 50h14A14 14 0 0 0 0 36z" fill="B"/>',moon:'<path d="M50 50V10A40 40 0 0 0 10 50z" fill="A"/><path d="M50 50V26A24 24 0 0 0 26 50z" fill="D"/><circle r="15" fill="B"/>',step:'<path d="M0 0h42v10H32v10H20v12H10v10H0z" fill="A"/><path d="M50 50H34V40h8v-8h8z" fill="B"/>',leaf:'<path d="M0 50C0 22 22 0 50 0 50 28 28 50 0 50z" fill="A"/><path d="M0 0h16L0 16z" fill="B"/><path d="M50 50H34l16-16z" fill="B"/>',wave:'<path d="M0 0a50 50 0 0 1 50 50H36A36 36 0 0 0 0 14z" fill="A"/><path d="M0 28a22 22 0 0 1 22 22H10A10 10 0 0 0 0 40z" fill="B"/><path d="M50 0v20A20 20 0 0 0 30 0z" fill="A"/>',sun:'<path d="M0 0 50 12 28 28 12 50z" fill="A"/><circle r="14" fill="B"/><circle cx="50" cy="50" r="13" fill="B"/>'};
-export function tile(id,t){const g=MO[t.sign].replace(/"[AB]"/g,'"#fff"').replaceAll('"D"',`"${t.c}"`);return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="100" height="100"><rect x="-50" y="-50" width="100" height="100" fill="${t.c}"/><defs><g id="q">${g}</g></defs><use href="#q"/><use href="#q" transform="scale(-1 1)"/><use href="#q" transform="scale(1 -1)"/><use href="#q" transform="scale(-1 -1)"/></svg>`).replace(/'/g,'%27')}")`}
+export function tile(id,t){const k=onc(t.c)==='#fff'||t.c!=='#f4f4f1'?t.c:'#8d897d',g=MO[t.sign].replace(/"[AB]"/g,'"#fff"').replaceAll('"D"',`"${k}"`);return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="100" height="100"><rect x="-50" y="-50" width="100" height="100" fill="${t.c}"/><defs><g id="q">${g}</g></defs><use href="#q"/><use href="#q" transform="scale(-1 1)"/><use href="#q" transform="scale(1 -1)"/><use href="#q" transform="scale(-1 -1)"/></svg>`).replace(/'/g,'%27')}")`}
 /* نص أبيض لو أسود فوق لون المحل */
 export const onc=c=>{const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b>.3?'#17191c':'#fff'};
 export async function saveStyle(id,t){/* المحل الحقيقي واجهته وياه، والنموذج بإعدادات السوق */if(S.live&&S.shops[id]){await S.live.style(id,t);S.shops[id].style=t;dirty();S.reload?.();return}const m={...S.styles,[id]:t};if(!t)delete m[id];if(S.live)await S.live.setSite('styles',{map:m});else if(S.db)await S.db.doc('site/styles').set({map:m});else store.set('tsh_styles',m);S.styles=m}

@@ -1,6 +1,6 @@
 // موقع الزبون: التوجيه بين الصفحات. لوحة الإدارة تطبيق ثاني لوحده (js/panel.js)
 import {store,S,$,$$,boot,badge,add,fav,unread,ic,fresh,toast,SL,acct,item,shop} from './core.js';
-import {DEPTS,SPACES,P3} from './data.js';import {FILE,fileOf} from './route.js';
+import {theme} from './paint.js';import {DEPTS,SPACES,P3} from './data.js';import {FILE,fileOf} from './route.js';
 import * as P from './pages.js';import * as HM from './home.js';import * as H from './house.js';import * as O from './order.js';import * as C from './account.js';import './glass.js';
 globalThis.__pieces=Object.fromEntries([...P3].map(k=>[k,k]));
 const ME=document.body.dataset.file,ROOT=document.body.dataset.root;
@@ -13,7 +13,9 @@ const R={home:[HM.vHome,HM.afterHome],space:[P.vSpace,P.afterSpace],dept:[P.vDep
 const parse=()=>{const h=location.hash.slice(1)||ROOT,i=h.indexOf('-'),a=i<0?h:h.slice(0,i);return Object.hasOwn(R,a)?[a,i<0?'':h.slice(i+1)]:[ROOT,'']};
 const T={shops:()=>'المحلات',depts:()=>'الأقسام',find:()=>'البحث',orders:()=>'طلباتي',cart:()=>'السلة',account:()=>acct()?.name?'حسابي':'الدخول',saved:()=>'المحفوظات',order:()=>'إتمام الطلب',done:()=>'وصل الطلب',studio:()=>'صوّر غرفتك',space:k=>'جهّز '+(SPACES[k]?.n||''),dept:k=>DEPTS[k],item:k=>item(k)?.n,shop:k=>shop(k)?.name};
 const own=()=>{const me=acct();$$('[data-me] span').forEach(n=>n.textContent=me?.name?me.name.split(' ')[0]:'دخول');$$('[data-smp]').forEach(n=>n.hidden=!!S.hide);const u=unread();$$('[data-me]').forEach(n=>{n.toggleAttribute('data-new',!!u);u?n.setAttribute('aria-label',`حسابي، إشعارات جديدة ${u}`):n.removeAttribute('aria-label')})};
-function paint(){const[a,b]=parse();HM.leaveHome();app.onclick=app.oninput=app.onchange=app.onpointerdown=null;document.body.dataset.p=a;app.innerHTML=R[a][0](b);R[a][1]?.(b);const on={shop:'shops',dept:'depts',item:'depts',order:'cart',done:'orders',saved:'account'}[a]||a;$$('[data-nav]').forEach(n=>{const o=n.dataset.nav===on;n.toggleAttribute('data-on',o);o?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});own();badge();const t=T[a]?.(b);document.title=(t?t+'، ':'')+'سوق التشطيب'}
+/* عرض القطعة، حتى كاشي آخر صف يكمل بنفس المقاس */
+const cw=()=>$$('.grid').forEach(g=>{const w=g.firstElementChild?.offsetWidth;if(w)g.style.setProperty('--cw',w+'px')});addEventListener('resize',cw);document.addEventListener('tall',()=>{const[a,b]=parse();if(a==='space')P.setIn(b)});
+function paint(){const[a,b]=parse();HM.leaveHome();app.onclick=app.oninput=app.onchange=app.onpointerdown=null;document.body.dataset.p=a;theme(P.tone(a,b));app.innerHTML=R[a][0](b);R[a][1]?.(b);const on={shop:'shops',dept:'depts',item:'depts',order:'cart',done:'orders',saved:'account'}[a]||a;$$('[data-nav]').forEach(n=>{const o=n.dataset.nav===on;n.toggleAttribute('data-on',o);o?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});cw();own();badge();const t=T[a]?.(b);document.title=(t?t+'، ':'')+'سوق التشطيب'}
 /* مكان السكرول ينحفظ لكل صفحة: الجديدة تفتح من فوق، والرجوع يرجّعك لمكانك */
 history.scrollRestoration='manual';const pos=new Map(store.ses('pos',[]));let back=performance.getEntriesByType('navigation')[0]?.type==='back_forward',deep=document.referrer.startsWith(location.origin)?1:0;addEventListener('pagehide',()=>store.ses('pos',null,[...pos].slice(-40)));
 addEventListener('popstate',()=>{back=!!history.state?.v});

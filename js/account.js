@@ -1,4 +1,5 @@
 // حساب الزبون: رقم، كود، بيانات. بلا كلمة سر
+import {room} from './room.js';
 import {S,$,$$,esc,ic,store,toast,sheet,acct,saveAcct,cleanAddr,addrLine,KIND,WHEN,VIA,unread,seeNotes,flushCart} from './core.js';
 import {phone,AREAS,FLOORS,addrs} from './order.js';
 import {SPACES} from './data.js';import {forget as forgetD} from './designs.js';
@@ -6,7 +7,7 @@ const ER={phone:'الرقم لازم 11 رقم ويبدي بـ07',wait:'انتظ
 const digits=v=>String(v).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'');
 const show=p=>`${p.slice(0,4)} ${p.slice(4,7)} ${p.slice(7)}`;
 let pg=0,st={step:'phone',phone:'',at:0},tm=0,sms=null; // sms: هل الإرسال مفعّل
-const split=b=>`<section class="acc"><figure><img src="img/v/side.webp" alt="" width="1080" height="1920"></figure><div class="acf">${b}</div></section>`;
+const split=b=>`<section class="acc"><figure>${room('nawm',{v:'t',p:'shathri',sizes:'(max-width:1000px) 100vw, 52vw'})}</figure><div class="acf">${b}</div></section>`;
 const FOR=['living','kids','cafe','rest','store','office','salon','gym'].filter(k=>SPACES[k]);
 const GOV='بغداد،البصرة،نينوى،أربيل،النجف،كربلاء،كركوك،السليمانية،دهوك،بابل،الأنبار،ديالى،ذي قار،ميسان،المثنى،القادسية،واسط،صلاح الدين،حلبجة'.split('،');
 const pick=(n,o,v)=>`<div class="fr">${Object.entries(o).map(([k,x])=>`<label><input type="radio" name="${n}" value="${k}" ${v===k?'checked':''}><span>${x}</span></label>`).join('')}</div>`;
