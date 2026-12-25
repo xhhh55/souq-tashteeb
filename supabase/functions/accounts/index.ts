@@ -49,6 +49,17 @@ async function link(b: Record<string, unknown>) {
   must(await db.from('members').insert({ user_id: id, role: 'vendor', shop_id: shop, email: m }));
   return { ok: true, password };
 }
+// يحذف المحل وحسابه وصوره. إذا عنده طلبات مفتوحة ما ينحذف
+async function drop(b: Record<string, unknown>) {
+  const shop = String(b.shop ?? '');
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(shop)) throw new E('shop');
+  const r = await db.rpc('srv_drop_shop', { sid: shop });
+  if (r.error) throw r.error.message === 'open' ? new E('open') : r.error;
+  if (r.data) must(await db.auth.admin.deleteUser(r.data as string));
+  const box = db.storage.from('media'), l = must(await box.list('shops/' + shop, { limit: 1000 })) ?? [];
+  if (l.length) must(await box.remove(l.map((f) => `shops/${shop}/${f.name}`)));
+  return { ok: true };
+}
 Deno.serve(async (req) => {
   const h = cors(req), origin = req.headers.get('origin');
   if (req.method === 'OPTIONS') return new Response('ok', { headers: h });
@@ -62,6 +73,7 @@ Deno.serve(async (req) => {
     await rate('acc', ipOf(req), 60, 60);
     await caller(req);
     if (b.do === 'link') return out(await link(b));
+    if (b.do === 'drop') return out(await drop(b));
     throw new E('bad');
   } catch (e) {
     if (!(e instanceof E)) console.error(e);

@@ -53,7 +53,10 @@ async function verify(b: Record<string, unknown>) {
 async function drop(req: Request) {
   const t = (req.headers.get('authorization') ?? '').replace(/^Bearer /i, ''), { data } = await db.auth.getUser(t);
   if (!data?.user || !must(await db.from('customers').select('user_id').eq('user_id', data.user.id).maybeSingle())) throw new E('denied');
-  must(await db.auth.admin.deleteUser(data.user.id));
+  // صور غرفه أول، لأن حذف الحساب ما يمسح الملفات
+  const id = data.user.id, box = db.storage.from('rooms'), dirs = must(await box.list(id, { limit: 1000 })) ?? [];
+  if (dirs.length) must(await box.remove(dirs.flatMap((d) => [`${id}/${d.name}/photo`, `${id}/${d.name}/mask`])));
+  must(await db.auth.admin.deleteUser(id));
   return { ok: true };
 }
 Deno.serve(async (req) => {
