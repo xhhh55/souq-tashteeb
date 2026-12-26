@@ -9,6 +9,8 @@ const W='#3b2014',win=`<path fill="${W}" d="M1.500 47.500V21C1.500 10.500 10.500
 const logo=`<svg viewBox="0 0 40 48" aria-hidden="true">${win}</svg><b>سوق التشطيب</b>`;
 fs.writeFileSync('icon.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#fff" d="M0 0h64v64H0z"/><g transform="translate(9 4.500) scale(1.150)">${win}</g></svg>\n`);
 const U='https://xhhh55.github.io/souq-tashteeb/';
+/* الخط الجديد يشتغل بس إذا ملفاته موجودة (css/type.css) */
+const NEW=['ammon','forma'].every(f=>fs.existsSync(`font/${f}.woff2`)),FN=NEW?['forma','ammon']:['beiruti-arabic','rakkas-arabic'];
 const head=(f,t,d,css,ex='')=>`<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -22,8 +24,8 @@ const head=(f,t,d,css,ex='')=>`<!DOCTYPE html>
 <link rel="canonical" href="${U}${f==='index'?'':f+'.html'}">
 <meta property="og:type" content="website"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:image" content="${U}thumb.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" href="font/beiruti-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/rakkas-arabic.woff2" as="font" type="font/woff2" crossorigin>
-${css.map(c=>`<link rel="stylesheet" href="css/${c}.css">`).join('')}
+${FN.map(f=>`<link rel="preload" href="font/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
+${[...css,...(NEW?['type']:[])].map(c=>`<link rel="stylesheet" href="css/${c}.css">`).join('')}
 <script type="importmap">${map}</script>
 ${ex}</head>`;
 /* [ملف، المسار اللي يفتح بيه، العنوان، الوصف] */
