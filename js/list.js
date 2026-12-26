@@ -1,0 +1,29 @@
+// القائمة المشتركة: السلة كلها أو مكان واحد برابط واحد. القائمة مكتوبة بالرابط نفسه، فما تنحفظ عندنا ولا تحتاج حساب
+import {SPACES} from './data.js';import {SCN,EMPTY} from './room.js';import {head,still} from './pages.js';
+import {size} from './size.js';import {$,$$,esc,fmt,cnt,money,ic,fit,home,saveHome,addSpace,rows,total,sheet,toast,item} from './core.js';
+const DEF='سلتي';
+/* الترتيب: اسم القائمة، وبعده كل مكان بسطر: نوعه واسمه ومنتجاته وكمياتها */
+const pack=(n,l)=>{const t=[n===DEF?'':n,...l.map(s=>[s.k,s.n,...Object.entries(s.items).map(([i,q])=>i+'*'+q)].join('\t'))].join('\n');return btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+/* الرابط يجي من برّه، فكل شي بيه ينفحص: المكان معروف، والاسم قصير، والكمية رقم */
+export function unpack(q){try{const t=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(String(q).slice(0,24000).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))),[n,...l]=t.split('\n');
+ const sp=l.slice(0,40).map(x=>{const[k,m,...it]=x.split('\t');if(!Object.hasOwn(SPACES,k))return null;const items={};for(const e of it.slice(0,200)){const i=e.lastIndexOf('*'),v=Math.min(99999,+e.slice(i+1)||0),id=e.slice(0,i).slice(0,60);if(i>0&&v>0&&id!=='__proto__')items[id]=v}return{k,n:(m||SPACES[k].n).slice(0,24),items}}).filter(s=>s&&Object.keys(s.items).length);
+ return sp.length?{n:n.slice(0,30),sp}:null}catch{return null}}
+const link=(n,l)=>new URL('cart.html#list-'+pack(n,l),document.baseURI).href;
+const full=()=>home.spaces.filter(s=>rows(s).length),sum=l=>l.reduce((a,s)=>a+total(s),0);
+const say=(n,l)=>`${n&&n!==DEF?n:l.length===1?l[0].n:'قائمة التجهيز'}: ${cnt(l.reduce((a,s)=>a+rows(s).length,0),'مادة وحدة','مادتين','مواد','مادة')}، المجموع ${fmt(sum(l))} د.ع بدون التوصيل`;
+/* ورقة المشاركة: الكل أو مكان واحد، وبعدها واتساب أو نسخ */
+export function shareSheet(){const all=full();if(!all.length)return;let l=all;
+ const d=sheet(`<h2>دز القائمة</h2>${all.length>1?`<div class="chips shw" role="group" aria-label="شنو تدز"><button type="button" data-w="" aria-pressed="true">كلها</button>${all.map((s,i)=>`<button type="button" data-w="${i}" aria-pressed="false">${esc(s.n)}</button>`).join('')}</div>`:''}<p class="shs"></p><div class="shb"><a class="btn big" data-wa target="_blank" rel="noopener">${ic('send')}دزها واتساب</a><button type="button" class="btn gh2 big" data-cp>انسخ الرابط</button>${navigator.share?'<button type="button" class="btn gh2 big" data-nv>تطبيق ثاني</button>':''}<a class="btn gh2 big" data-pv>${ic('print')}شوفها واطبعها</a></div><p class="mut">اللي يفتح الرابط يشوف المواد وأسعارها، ويكدر يضيفها لسلته.</p>`);
+ const nm=()=>l===all?home.name:DEF,set=()=>{const u=link(nm(),l);$('.shs',d).textContent=say(nm(),l);$('[data-wa]',d).href='https://wa.me/?text='+encodeURIComponent(say(nm(),l)+'\n'+u);$('[data-pv]',d).href=u};set();
+ d.addEventListener('click',async e=>{const b=e.target.closest('button,a');if(!b)return;const D=b.dataset,u=link(nm(),l);if('w'in D){l=D.w===''?all:[all[D.w]];$$('[data-w]',d).forEach(x=>x.setAttribute('aria-pressed',x===b));set()}else if('cp'in D){try{await navigator.clipboard.writeText(u);d.close();toast('انتسخ الرابط')}catch{const i=document.createElement('input');i.value=u;i.readOnly=true;i.setAttribute('aria-label','رابط القائمة');b.replaceWith(i);i.select()}}else if('nv'in D)navigator.share({title:'سوق التشطيب',text:say(nm(),l),url:u}).then(()=>d.close()).catch(()=>{});else if('pv'in D)d.close()})}
+/* اللي وصلته القائمة */
+const li=({x,q})=>`<div class="li ro"><a class="im" href="#item-${esc(x.id)}" tabindex="-1" aria-hidden="true"><img src="${esc(fit(x))}" alt=""></a><div><a href="#item-${esc(x.id)}">${esc(x.n)}</a><small>${esc(x.shop.name)}</small></div><span>${fmt(q)} ${esc(x.u)}</span><b>${fmt(x.p*q)}</b></div>`;
+export function vList(q){const L=unpack(q);if(!L)return still('maktab','القائمة ما تنفتح','يمكن الرابط انقص وهو ينتسخ. اطلب من صاحبها يدزها مرة ثانية.');
+ const sp=L.sp.map(s=>({...s,r:rows(s)})),gone=sp.reduce((a,s)=>a+Object.keys(s.items).length-s.r.length,0),ok=sp.filter(s=>s.r.length),t=ok.length===1&&!L.n?ok[0].n:L.n||'قائمة التجهيز',im=[...new Map(ok.flatMap(s=>s.r).map(r=>[r.x.im,r.x])).values()].filter(x=>x.im&&size(x).m==='f'&&!size(x).s);
+ if(!ok.length)return still('maktab',esc(t),'مواد هاي القائمة ما بقت بالسوق.');
+ return `${head(esc(t),im,EMPTY[0],ok.length===1?SCN[ok[0].k][1]:'shathri')}<p class="prt"><b>سوق التشطيب</b><span>${esc(t)}</span><span>الأسعار بتاريخ ${new Date().toLocaleDateString('ar-IQ-u-nu-latn')}</span></p>
+ <section class="wrap cart lst"><div class="sl">${ok.map(s=>`<article class="rm"><header><h2>${esc(s.n)}</h2><b>${fmt(total(s))}</b></header>${s.r.map(li).join('')}</article>`).join('')}${gone?`<p class="mut">${cnt(gone,'مادة وحدة','مادتين','مواد','مادة')} من القائمة ما بقت بالسوق.</p>`:''}</div>
+ <aside class="sum"><h2>المجموع</h2>${ok.length>1?`<ul>${ok.map(s=>`<li><span>${esc(s.n)}</span><b>${fmt(total(s))}</b></li>`).join('')}</ul>`:''}<p class="big">${money(sum(ok))}</p><p class="mut">بدون التوصيل</p><button class="btn big" data-take>${ic('cart')}ضيفها لسلتي</button><button class="btn gh2 big" data-print>${ic('print')}اطبعها</button></aside></section>`}
+export function afterList(q){const L=unpack(q),a=$('.lst .sum');if(!L||!a)return;a.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('print'in b.dataset){print();return}
+ let n=0;for(const s of L.sp){const it=Object.fromEntries(Object.entries(s.items).filter(([i])=>item(i)));if(!Object.keys(it).length||home.spaces.length>=40)continue;const o=home.spaces.find(x=>x.k===s.k&&!Object.keys(x.items).length)||addSpace(s.k,s.n);o.n=s.n;o.items=it;n++}
+ if(!n){toast('سلتك مليانة، احذف مكان منها أول');return}saveHome();b.outerHTML=`<a class="btn big" href="#cart">افتح سلتي</a>`;$('a',a)?.focus({preventScroll:true});toast('صارت كلها بسلتك')}}

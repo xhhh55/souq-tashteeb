@@ -19,7 +19,7 @@ export function refreshShops(){const a=$('#pk');if(a){a.innerHTML=vPick();row();
 export function vHome(){const n=store.get('tsh_adn',0);cur=n;store.set('tsh_adn',(n+1)%60);
  return `<h1 class="vh">سوق التشطيب</h1><section class="ads" id="ads" aria-label="إعلانات المحلات">${vAds()}</section>
  <section class="fbl"><header class="hd"><h2>الأقسام</h2><a href="#depts">كل الأقسام بأسعارها</a></header>${wall()}</section>
- <section class="wrap" id="hset"><header class="hd"><h2>جهّز مكانك بضغطة</h2>${setTabs(at,PLC)}</header><div id="sbx">${setBox(at)}</div><div id="spt">${pots(SCN[at][1])}</div></section>
+ <section class="wrap" id="hset"><header class="hd"><h2>جهّز مكانك بضغطة</h2>${setTabs(at,PLC)}</header><div id="sbx">${setBox(at)}</div><div id="spt">${pots(SCN[at][1],1)}</div></section>
  <section class="wrap" style="padding-bottom:0"><header class="hd"><h2>بحجمها الحقيقي</h2><a href="#dept-decor">كل الأثاث</a></header><div class="grid" id="pk" data-k="ak">${vPick()}</div></section>
  <section class="wrap" style="padding-top:var(--s7);padding-bottom:0"><header class="hd"><h2>المحلات</h2><a href="#shops">كل المحلات</a></header><div id="hsp">${street(shops().slice(0,6))}</div></section>
  ${before()}`}
@@ -29,6 +29,6 @@ export function refreshAds(){const s=$('#ads');if(s){s.innerHTML=vAds();tabs()}}
 const tagAd=()=>{const j=$('#adb>.jd');if(j)dress(j,{tags:TAGS[j.dataset.n]||[]})};
 function tabs(){tagAd();const t=$('.adt>div');if(!t)return;const go=(i,f)=>{const A=live();cur=(i+A.length)%A.length;$('#adb').innerHTML=adBox(A[cur],'hero',1);tagAd();$('#adgo').outerHTML=cta(A[cur]);$$('button',t).forEach((b,j)=>{b.setAttribute('aria-selected',j===cur);b.tabIndex=j===cur?0:-1;if(f&&j===cur)b.focus()})};
  t.onclick=e=>{const b=e.target.closest('[data-adi]');if(b)go(+b.dataset.adi)};t.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){e.preventDefault();go(cur+d,true)}}}
-export function afterHome(){leaveHome();tabs();const r=$('#hset'),re=()=>{tagAd();setIn(at,$('#sbx'))};afterSet($('#sbx'));setIn(at,$('#sbx'));$('.stb',r).onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.dataset.st===at)return;at=b.dataset.st;$$('.stb button',r).forEach(x=>x.setAttribute('aria-selected',x===b));$('#sbx').innerHTML=setBox(at);$('#spt').innerHTML=pots(SCN[at][1]);setIn(at,$('#sbx'))};
+export function afterHome(){leaveHome();tabs();const r=$('#hset'),re=()=>{tagAd();setIn(at,$('#sbx'))};afterSet($('#sbx'));setIn(at,$('#sbx'));$('.stb',r).onclick=e=>{const b=e.target.closest('[data-st]');if(!b||b.dataset.st===at)return;at=b.dataset.st;$$('.stb button',r).forEach(x=>x.setAttribute('aria-selected',x===b));$('#sbx').innerHTML=setBox(at);$('#spt').innerHTML=pots(SCN[at][1],1);setIn(at,$('#sbx'))};
  document.addEventListener('tall',re);offs.push(()=>document.removeEventListener('tall',re));drag($('.walk'));
  row();addEventListener('resize',row);offs.push(()=>removeEventListener('resize',row));afterBefore()}
