@@ -76,7 +76,7 @@ function rate(o,re){const l=canRate(o),d=sheet(`<h2>شلون كانت؟</h2><for
  f.onsubmit=async e=>{e.preventDefault();b.disabled=true;w.hidden=true;let n=0,bad='';for(const s of $$('fieldset',f)){const v=+$(':checked',s)?.value;if(!v)continue;try{await S.live.rate(o.id,s.dataset.i,v,$('textarea',s).value);S.orders[o.id].rv={...S.orders[o.id].rv,[s.dataset.i]:v};s.remove();n++}catch(x){console.warn(x);bad=RE[x.message]||'ما انرسل، جرّب مرة ثانية';if(x.message==='twice'||x.message==='gone')s.remove()}}
   if(n)S.reload?.();if(bad){w.hidden=false;w.textContent=bad;b.disabled=!$('fieldset',f)}else{d.close();re();toast('وصل تقييمك')}}}
 export function vOrders(){const l=S.my.map(i=>S.orders[i]).filter(Boolean).sort((a,b)=>b.created-a.created),op=l.filter(o=>!['done','cancel'].includes(o.status)),old=l.filter(o=>!op.includes(o));
- if(!l.length)return still('madkhal','ما عندك طلبات بعد','أول ما تطلب، تتابع كل محل من هنا.');
+ if(!l.length)return still('madkhal','ما عندك طلبات','أول ما تطلب، تتابع كل محل من هنا.');
  return `<section class="wrap top ords"><h1>طلباتي</h1><div class="ocg">${op.map(ordC).join('')}</div>${old.length?`<h2 class="mt">السابقة</h2><div class="ocg">${old.map(ordC).join('')}</div>`:''}</section>`}
 export function afterOrders(re){saveSeen();$('#app').onclick=e=>{const b=e.target.closest('button'),a=b?.closest('[data-o]');if(!a)return;const o=S.orders[a.dataset.o];
  if('rate'in b.dataset)rate(S.orders[o.id],re);

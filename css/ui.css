@@ -1,21 +1,24 @@
 /* نظام السوق: «الحايط المصبوغ». كل صفحة غرفة بغدادية مصوّرة، والزبون يصبغ حايطها.
-   لون الأزرار (--act) ولون الحايط (--paint) يجون من js/paint.js. العناوين رقعة (خط ركّاز، مثل لوحات الخطاطين)، والباقي بيروتي.
+   لون الأزرار (--act) ولون الحايط (--paint) يجون من js/paint.js. العناوين بخط زين، والباقي بخط بلكس.
    الأزرار كبسولات ودواير، والتنقل زجاج سائل يطفو فوق الصفحة (js/glass.js). */
 :root{color-scheme:light;
 --wall:#fff;--ink:#17191c;--mut:#50565b;--dust:#eef1f1;--floor:#dde2e2;--hair:#cfd5d6;--act:#0d6f73;--act2:color-mix(in srgb,var(--act) 72%,#000);--paint:#15868a;--tint:color-mix(in srgb,var(--paint) 20%,#fff);--red:#a3261a;--ok:#1d6b43;
 --s1:4px;--s2:8px;--s3:12px;--s4:20px;--s5:32px;--s6:52px;--s7:clamp(52px,5.4vw,88px);
 --t1:15px;--t2:18px;--t3:22px;--t4:clamp(24px,2vw,32px);--t5:clamp(32px,3.3vw,54px);--t6:clamp(44px,6vw,104px);
---line:2px solid var(--ink);--px:max(clamp(16px,3.4vw,60px),calc((100vw - 1760px)/2));--e:cubic-bezier(.2,.8,.3,1);--fd:Beiruti,Tahoma,sans-serif;--fr:Rakkas,Beiruti,Tahoma,sans-serif;
+--line:2px solid var(--ink);--px:max(clamp(16px,3.4vw,60px),calc((100vw - 1760px)/2));--e:cubic-bezier(.2,.8,.3,1);--fd:Plex,Tahoma,sans-serif;--fr:Zain,Plex,Tahoma,sans-serif;
 /* أسماء مستعملة ببقية الصفحات */
 --bg:var(--wall);--ln:var(--hair);--soft:var(--dust);--card:var(--wall);--onact:#fff;--sun:#fff;--rug:var(--act);--pill:999px;--r1:18px;--r2:28px;--r3:clamp(28px,3vw,44px);--gap:12px;--hh:88px}
-@font-face{font-family:Rakkas;font-weight:100 900;font-display:swap;src:url(../font/rakkas-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+0020}
-@font-face{font-family:Beiruti;font-weight:200 900;font-display:swap;src:url(../font/beiruti-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:Beiruti;font-weight:200 900;font-display:swap;src:url(../font/beiruti-latin.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026}
-@font-face{font-family:Beiruti;font-weight:400 900;font-display:block;src:local('Tahoma');size-adjust:86%;unicode-range:U+F000}
+@font-face{font-family:Zain;font-weight:100 900;font-display:swap;size-adjust:91%;src:url(../font/zain-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Zain;font-weight:100 900;font-display:swap;size-adjust:91%;src:url(../font/zain-latin.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+2212}
+@font-face{font-family:Plex;font-weight:100 600;font-display:swap;src:url(../font/plex-arabic-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:601 900;font-display:swap;src:url(../font/plex-arabic-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Plex;font-weight:100 600;font-display:swap;src:url(../font/plex-latin-500.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+2212}
+@font-face{font-family:Plex;font-weight:601 900;font-display:swap;src:url(../font/plex-latin-700.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2026,U+2212}
+@font-face{font-family:Plex;font-weight:400 900;font-display:block;src:local('Tahoma');size-adjust:86%;unicode-range:U+F000}
 *{box-sizing:border-box;min-width:0}html{-webkit-tap-highlight-color:transparent;scroll-padding-top:104px;-webkit-text-size-adjust:100%;scrollbar-color:#8b9298 #fff}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--wall);color:var(--ink);font:500 var(--t2)/1.5 var(--fd);word-spacing:.15em;overflow-x:clip}main{flex:1}body:not([data-app]) #app{min-height:100dvh;padding-top:var(--hh)}body:is([data-p=home],[data-p=shop],[data-p=space],[data-p=dept],[data-p=depts],[data-p=done]:has(.dhd),[data-p=item]:has(.it),:has(#app>.jd.hero),[data-p=account]:has(.acc)):not([data-app]) #app,body[data-p=studio]:not(:has(.st)) #app{padding-top:0}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--wall);color:var(--ink);font:500 var(--t2)/1.5 var(--fd);overflow-x:clip}main{flex:1}body:not([data-app]) #app{min-height:100dvh;padding-top:var(--hh)}body:is([data-p=home],[data-p=shop],[data-p=space],[data-p=dept],[data-p=depts],[data-p=done]:has(.dhd),[data-p=item]:has(.it),:has(#app>.jd.hero),[data-p=account]:has(.acc)):not([data-app]) #app,body[data-p=studio]:not(:has(.st)) #app{padding-top:0}
 h1,h2,h3,p,ul,ol,dl,dd,fieldset,figure{margin:0;padding:0;border:0}ul,ol{list-style:none}
-h1,h2,h3{font-family:var(--fd);text-wrap:balance}h1{font:400 calc(var(--t5)*1.12)/1.2 var(--fr)}h2{font-size:var(--t4);font-weight:800;line-height:1.25}h3{font-size:var(--t2);font-weight:700;line-height:1.35}
+h1,h2,h3{font-family:var(--fd);text-wrap:balance}h1{font:400 calc(var(--t5)*1.12)/1.2 var(--fr)}h2{font-size:var(--t4);line-height:1.25}h2,h3.t,legend,.ft h3{font-family:var(--fr);font-weight:400}h3{font-size:var(--t2);font-weight:700;line-height:1.35}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit;word-spacing:inherit}button{cursor:pointer;border:0;background:none;padding:0;border-radius:var(--pill)}img,video,svg{display:block;max-width:100%}img{height:auto}small{font-size:16px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}[hidden]{display:none!important}::selection{background:var(--act);color:#fff}
 .ic{width:22px;height:22px;fill:currentColor;flex:none}
