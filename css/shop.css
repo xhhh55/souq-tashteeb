@@ -74,6 +74,8 @@
 /* بصفحة المنتج: شريط الشراء بدل شريط التنقل */
 body[data-p=item] .dock{display:none}.buyb{position:fixed;z-index:49;inset:auto 10px max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px;padding-inline-start:24px;font-size:25px}.buyb .btn{flex:0 1 220px;min-height:54px}.buy1 .btn{display:none}}
 @media(max-aspect-ratio:1/1){.hero{height:min(82svh,150vw)}.hero>.sbg>:is(h1,h2){max-width:none;inset-inline:var(--px);font-size:clamp(40px,11.6vw,82px);top:calc(var(--hh) + 10px)}.set>.lkb>.jd{height:118vw}.set .sbg>h2{font-size:14vw}}
+/* الكافيه بالجوال: العنوان يوگف قبل سلك الضوء */
+@media(max-aspect-ratio:1/1) and (max-width:699px){.hero.k-cafe>.sbg>:is(h1,h2){font-size:10vw}}
 /* شاشة عريضة وقصيرة: عنوان المدخل يبدي من بعد الساعة */
 @media(min-aspect-ratio:33/20){.hero.k-madkhal>.sbg>:is(h1,h2){inset-inline-start:23.5%;font-size:clamp(44px,5.4vw,104px);top:calc(var(--hh) + .4vw)}}
 /* الآيباد بالطول: المطبخ والواجهة قطعهم عالية فحايطهم يعلى، والمدخل عنوانه يبعد عن الساعة */
