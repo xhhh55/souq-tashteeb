@@ -10,5 +10,6 @@ let own=null;try{own=M[JSON.parse(localStorage.getItem(KEY))]?.k||null}catch{own
 export const mine=()=>own;
 /* لون الصفحة: اختيار الزبون أول، وبعده لون المكان */
 export const pick=k=>own||(M[k]||/^#/.test(k||'')?k:D);
-export function theme(k){const p=paint(pick(k)),s=document.documentElement.style;s.setProperty('--act',p.act);s.setProperty('--paint',p.c);/* الألوان الدافية خفيفها يصير كريمي، فخلفيتها رمادي بارد */if(p.on==='#ffffff')s.removeProperty('--tint');else s.setProperty('--tint','#e6ebec');return p}
+export const theme=k=>wear(paint(pick(k)));
+export function wear(p){const s=document.documentElement.style;s.setProperty('--act',p.act);s.setProperty('--paint',p.c);/* الألوان الدافية خفيفها يصير كريمي، فخلفيتها رمادي بارد */if(p.on==='#ffffff')s.removeProperty('--tint');else s.setProperty('--tint','#e6ebec');return p}
 export function choose(k){own=M[k]?k:null;try{localStorage.setItem(KEY,JSON.stringify(own))}catch{/* الخزن مقفول: اللون يبقى لهاي الصفحة */}return theme(own)}

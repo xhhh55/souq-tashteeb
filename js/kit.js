@@ -23,7 +23,7 @@ outset جلسة_ركن_خارجية out|outset2 ركن_حديقة_حديد out|l
 export const PC=Object.fromEntries(RAW.split(/[|\n]/).map(l=>{const[k,n,at,f='']=l.split(' '),o={n:n.replace(/_/g,' '),at};for(const q of f.split(',').filter(Boolean)){const[a,b]=q.split('=');if(a==='w')o.wall=+b;else if(a==='c')o.cd=+b;else o[a]=1}if(at==='rug')o.rug=1;return[k,o]}));
 export const CAT=[['','الكل'],['sofa','قنفات'],['chair','كراسي'],['table','ميوزة'],['bed','نوم'],['store','خزن'],['light','إنارة'],['rug','زوالي'],['deco','ديكور'],['wall','أبواب وشبابيك'],['bath','حمام ومطبخ'],['cafe','كافيه'],['rest','مطعم'],['shop','محل'],['office','مكتب'],['salon','صالون'],['out','خارجي']];
 /* ارتفاع السطح اللي تنحط عليه القطع الصغيرة */
-export const TOP={coffeebar:1.12,cashier:1.12,kitchen:.88,buffet:.68,desk:.76,dtable:.77,coffee2:.49,coffee3:.39,console:.95,cconsole:.66,commode:1.21,ctable:.5,side2:.55,desk2:.79,dining:.76,cafeset:.74,meeting:.76};
+export const TOP={coffeebar:1.12,cashier:1.12,kitchen:.88,buffet:.68,desk:.76,desk3:.76,dtable:.77,coffee2:.49,coffee3:.39,console:.95,cconsole:.66,commode:1.21,ctable:.5,side2:.55,desk2:.79,dining:.76,cafeset:.74,meeting:.76};
 const gl=new GLTFLoader;gl.register(p=>{p.textureLoader=new THREE.TextureLoader(p.options.manager);return{name:'plain_images'}});
 /* اللي بالصورة وقدّام القطعة يغطيها: قناع الأغراض بشفافية الخلفية، وعمقها بصورة ثانية */
 export const OC={oOn:{value:0},oTh:{value:.5},oRes:{value:new THREE.Vector2(1,1)},oBg:{value:null},oZ:{value:null}};

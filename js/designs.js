@@ -16,7 +16,7 @@ export async function delD(id){clearTimeout(T.get(id));T.delete(id);await jobs.g
 /* يرجّع نسخة الحساب إذا أحدث من نسخة الجهاز */
 export async function getD(id){let d=await read(id);if(d&&!mine(d))d=null;if(!await signed())return d;if(!far)await pull().catch(e=>console.warn(e));const r=far?.get(id);if(!r||d&&d.t>=r.t)return d;try{const n=await S.live.design.get(id);if(!n)return d;await write({...n,sy:{u:S.acct.phone,t:n.t,ph:mark(n.st.photo),mk:mark(n.st.mask)}});return n}catch(e){console.warn(e);return d}}
 const pull=async()=>{far=new Map((await S.live.design.list()).map(r=>[r.id,{id:r.id,t:+r.t||0,im:r.thumb,pl:r.pl}]))};
-export async function allD(){const l=((await op('readonly',s=>s.getAll()))??[...mem.values()]).filter(d=>d?.st&&mine(d)).map(d=>({id:d.id,t:d.t,im:d.im,pl:d.st.pl})),m=new Map(far||[]);for(const d of l)if(!(m.get(d.id)?.t>d.t))m.set(d.id,d);return[...m.values()].sort((a,b)=>b.t-a.t)}
+export async function allD(){const l=((await op('readonly',s=>s.getAll()))??[...mem.values()]).filter(d=>d?.st&&mine(d)).map(d=>({id:d.id,t:d.t,im:d.im,pl:d.st.pl,tot:d.st.tot})),m=new Map(far||[]);for(const d of l)if(!(m.get(d.id)?.t>d.t))m.set(d.id,d);return[...m.values()].sort((a,b)=>b.t-a.t)}
 /* يطابق الجهاز ويا الحساب: الجديد ينرفع، واللي انحذف من جهاز ثاني ينحذف هنا */
 export async function syncD(){if(!await signed())return false;await pull();for(const d of(await op('readonly',s=>s.getAll()))||[]){if(!d?.st||!mine(d))continue;if(d.sy&&!far.has(d.id)&&d.sy.t>=d.t){await erase(d.id);await erase('r_'+d.id)}else if(!(d.sy?.t>=d.t)&&!(far.get(d.id)?.t>=d.t))send(d.id)}return true}
 /* قراءة الغرفة (عمق وأصناف) تبقى بالجهاز بس، ما تنرفع */
