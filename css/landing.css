@@ -7,3 +7,6 @@
 @media(max-width:1180px){.lnd .ptb{flex-wrap:wrap}.lnd .hero{height:calc(100dvh - 160px)}}
 @media(max-width:1000px){.lh{height:56px;padding-inline:16px 6px}.lh nav{display:none}}
 @media(max-aspect-ratio:1/1){.lnd .hero{height:min(74svh,150vw)}@media(min-width:700px){.lnd .hero{height:min(80svh,150vw)}.lnd h1{font-size:12.5vw!important}}.lnd h1{font-size:clamp(56px,17.5vw,150px)!important;top:calc(var(--gap) + 74px)!important}.lnd .ptb .row{width:100%;flex-wrap:nowrap}.lnd .ptb .btn{flex:1;padding:0 10px}}
+.lkl{overflow:clip}.lkl #lk{min-height:calc(min(100dvh - 84px,50vw) + 230px)}.lkl .hero{height:min(calc(100dvh - 84px),50vw)}.lkl .hero>.sbg>b{position:absolute;inset-inline-start:var(--px);top:3vw;font:400 clamp(44px,6vw,110px)/1.14 var(--fr)}.lka{display:flex;flex-wrap:wrap;gap:12px;flex:none}
+@media(max-width:1000px){.lka .btn{flex:1 1 170px}}@media(max-aspect-ratio:1/1){.lkl .hero{height:min(74svh,140vw)}.lkl .hero>.sbg>b{top:20px;font-size:13vw}.lkl #lk{min-height:calc(140vw + 260px)}}
+@media(max-width:700px){#pt{flex:1 1 100%}}

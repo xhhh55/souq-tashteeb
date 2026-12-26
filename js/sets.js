@@ -17,13 +17,16 @@ s_facade:['واجهة','out',[-4.4,4.4,8,4.2],[5.3,8.8],[.1,6.8,1.6,2,-2,46],[1.
 export const AR={w:1.5,t:.75},rimg=(k,v)=>`img/e/${k.slice(2)}_${v}.webp`;
 export function roomOf(k,v){const[,,[x0,x1,dep,H],,w,t]=RMS[k],[x,b,h,yaw,pit,fov]=v==='t'?t:w,a=pit*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return{fov,k:1,h,H,yaw,up:[0,c,-s],rt:[1,0,0],fw:[0,-s,-c],ext:{b,l:x-x0,r:x1-x,f:dep-b}}}
 export const SCAT=[['living','قعدة'],['bed','نوم'],['eat','سفرة ومطبخ'],['bath','حمام'],['office','مكتب'],['cafe','كافيه'],['rest','مطعم'],['store','محل'],['salon','صالون'],['out','خارجي']];
+/* غرفة كل طقم بالاستوديو */
+const RO={living:'s_living',bed:'s_bed',eat:'s_kitchen',bath:'s_bath',office:'s_office',cafe:'s_cafe',rest:'s_rest',store:'s_store',salon:'s_salon',out:'s_roof'},RX={br4:'s_facade',br2:'s_garden',br6:'s_garden',ma1:'s_rest'};
+export const setRoom=k=>RX[k]||RO[SETS[k][1]];
 /* طقم: اسم، قسم، صبغ، والقطع [مفتاح، المكان على طول الحايط (متر، يمين +)، بعد ظهرها عن الحايط أو ارتفاعها إذا معلّقة، لفّتها]. '@' تنحط فوق القطعة اللي قبلها. الأهم أول */
 export const SETS={
 qa1:['قعدة شذرية','living','shathri',[['rug5',0,.7],['sofa7',0,.08],['frame',0,1.32],['coffee4',.05,1.45],['lamp2',1.45,.12],['plant2',-1.6,.1],['arm7',-1.45,1.75,62]]],
 qa2:['ديوان الرمّان','living','rumman',[['rug3',0,.8],['sofa6',0,.08],['mirror3',0,1.18],['coffee5',0,1.6],['arm5',1.75,1.35,-52],['lamp',-1.65,.1],['side3',1.68,.1],['vase2',0,'@']]],
 qa3:['قعدة النخيل','living','nakhil',[['rug4',0,.7],['sofa',0,.08],['coffee3',0,1.5],['plant',-1.65,.1],['arm2',1.7,1.3,-55],['frame',0,1.32],['side3',1.5,.1],['lamp3',0,'@']]],
 qa4:['قعدة المشمش','living','mishmish',[['rug5',0,.7],['sofa9',0,.08],['coffee2',0,1.5],['arm6',-1.6,1.3,55],['lamp2',1.2,.12],['plant2',1.7,.15],['mirror',0,1.35]]],
-qa5:['ركن الباذنجان','living','badhinjan',[['rug5',0,.8],['corner1',.2,.08],['coffee4',-1.05,1.9],['frame',-1.1,1.4],['plant2',-1.75,.12]]],
+qa5:['ركن الباذنجان','living','badhinjan',[['rug5',.1,.8],['corner1',.2,.08],['frame',-.2,1.45],['plant2',-1.6,.12],['lamp2',1.75,.1]]],
 nw1:['نوم الباذنجان','bed','badhinjan',[['rug5',0,.8],['bed',0,.06],['side3',-1.18,.08],['lamp3',0,'@'],['side3',1.18,.08],['lamp3',0,'@'],['bench2',-2.2,.12],['mirror2',-1.18,1.25]]],
 nw2:['نوم نيلي','bed','nili',[['rug4',0,1],['bed3',0,.06],['side2',1.18,.06],['lamp4',0,'@'],['plant2',-1.25,.1],['frame',1.18,1.45]]],
 nw3:['نوم المشمش','bed','mishmish',[['rug5',0,.8],['bed2',0,.06],['side3',-1.18,.08],['lamp3',0,'@'],['side3',1.18,.08],['vase4',0,'@'],['pouf',-2.05,.15]]],
@@ -45,6 +48,20 @@ mh2:['بوتيك المشمش','store','mishmish',[['rack',-1.3,.3],['rack2',.2,
 mh3:['محل شذري','store','shathri',[['shelf3',-1.3,.05],['display',.5,.05],['display',1.65,.05],['cashier',1.05,1.6,-8],['pend3',-.7,1.4],['plant',-2.1,1.2]]],
 sl1:['صالون الباذنجان','salon','badhinjan',[['station',-.95,.05],['station',.85,.05],['barber2',-.95,1.1,200],['barber2',.85,1.1,165],['plant2',1.95,.1]]],
 sl2:['صالون نيلي','salon','nili',[['station',-.6,.05],['barber2',-.6,1.05,195],['arm4',1.15,.5,-25],['side3',1.8,.25],['vase4',0,'@'],['frame',1.15,1.45],['plant2',-1.75,.12]]],
+qa6:['قعدة كلاسيك','living','nili',[['rug',0,.75],['sofa2',0,.08],['mirror2',0,1.35],['ctable',0,1.55],['candle',0,'@'],['lounge',-1.5,1.5,55],['cfan',.1,1.5]]],
+qa7:['قعدة التلفزيون','living','tabuq',[['rug2',.1,1],['tv2',.2,.05],['horse',.55,'@'],['unit',-1.4,.04],['shelf',.2,1.55],['rocking',1.65,1.25,-50],['otto',.1,1.85],['fan',.1,1.6]]],
+qa8:['ركن أخضر','living','mishmish',[['rug4',0,.8],['corner2',.25,.08],['coffee',-1.05,1.75],['tv',-1.45,.05],['plant3',0,'@'],['pendant',0,1.4],['frame',.3,1.4]]],
+qa9:['چستر أسود','living','rumman',[['rug3',0,.8],['sofa3',.15,.08],['coffee',-.1,1.6],['horse',0,'@'],['arm',-1.65,1.3,55],['lantern2',0,1.3],['mirror3',.15,1.2]]],
+qa10:['قعدة جلد','living','nakhil',[['rug',0,.75],['sofa4',.1,.08],['coffee2',.1,1.6],['cabinet2',-1.6,.04],['arm4',1.75,1.35,-52],['frame',.1,1.35],['pendant',.1,1.5]]],
+qa11:['مدخل البيت','living','badhinjan',[['door',-1.15,0],['console',.3,.05],['vase6',0,'@'],['mirror3',.3,1.2],['plant2',1.35,.1],['lantern2',-.2,1.2],['rug2',.1,.9]]],
+nw4:['نوم وكنتور','bed','tabuq',[['rug2',-.5,.9],['bed3',-.55,.06],['wardrobe',1.25,.04],['pendant',-.55,1.3]]],
+ma4:['سفرة الجيران','eat','tabuq',[['dtable',.1,.95],['candle',0,'@'],['chair5',-.6,1,90],['chair5',.8,1,-90],['chair5',.1,1.75,180],['cabinet2',-1.4,.04],['pendant',.1,.95],['mirror2',.15,1.3]]],
+mk4:['مكتب المدير','office','tabuq',[['desk2',0,1.1],['ochair',0,.25],['mclock',.5,'@'],['cabinet2',-1.4,.04],['ac',.35,2.35],['arm',1.55,1.7,-140],['plant2',1.7,.1]]],
+kf4:['بار الكرادة','cafe','nakhil',[['coffeebar',-.7,.95],['espresso',-.45,'@'],['shelf2',-1,.04],['stool2',-1.25,1.85,180],['stool4',-.35,1.85,180],['lantern2',-1.1,1.1],['lantern2',-.3,1.1],['sign',1.35,2],['sofa5',1.45,.1],['stool5',1.45,1.35]]],
+sl3:['حلاقة أيام زمان','salon','rumman',[['station',-.75,.05],['barber',-.75,1.1,200],['sofa3',1.15,.08],['sign',1.15,1.9],['coffee',1.15,1.4],['cctv',2.1,2.4]]],
+mh4:['محل العدد','store','nili',[['shelf3',-1.5,.05],['display',.1,.05],['toolch',.95,.35],['cashier',1.45,1.8,-10],['cctv',2.1,2.5],['track',-.6,1.2],['track',.6,1.2]]],
+br5:['سطح الجمعة','out','rumman',[['pergola',-.1,.25],['picnic',-.1,.75],['planter2',-1.95,.2],['lounger',1.8,1.5,-25],['slamp',1.75,1.75]]],
+br6:['قعدة الحديقة','out','nakhil',[['awning',.3,2.25],['gset',.7,.7],['pchair',-.75,.9,25],['palm',-1.8,.3],['planter2',2,.2],['gardenlight',1.7,1.7]]],
 br1:['قعدة العصر','out','shathri',[['outset',0,.35],['rug4',0,.9],['planter',-1.55,.15],['plant2',1.6,.15],['slamp',-1.5,1.75]]],
 br2:['مرجوحة وشاي','out','nili',[['swing',-.35,.3],['gset',1.35,1.5],['planter4',-1.65,.3],['planter',1.75,.15]]],
 br3:['مشوى الجمعة','out','mishmish',[['outset2',-.35,.3],['grill',1.45,.6],['planter',-1.75,.15],['planter3',1.95,.2],['gardenlight',-1.6,1.9]]],

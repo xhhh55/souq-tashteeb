@@ -1,7 +1,7 @@
 // الغرفة: صورة مصوّرة، حايطها ينصبغ والعنوان مكتوب عليه، وكل غرض بيها ينشرى
 import {$,$$,esc,fmt,ic,items,reduce} from './core.js';
 import {PAINTS,paint,pick,choose} from './paint.js';
-import {RM} from './rooms.js';
+import {RM} from './rooms.js';import {LK} from './looks.js';import {SETS} from './sets.js';
 export const low=im=>items().filter(x=>x.im===im&&x.st!==0).sort((a,b)=>a.p-b.p)[0];
 /* كل مكان وغرفته وصبغه. الغرف الفارغة fadi للأقسام والمحلات والمنتج */
 export const SCN={living:['beit','shathri'],kitchen:['matbakh','mishmish'],bath:['hammam','nili'],bed:['nawm','badhinjan'],kids:['atfal','tabuq'],hall:['madkhal','rumman'],roof:['hosh','shathri'],garden:['hadiqa','nili'],facade:['wajha','mishmish'],structure:['asas','juss'],cafe:['cafe','rumman'],rest:['mata','nakhil'],store:['mahal','tabuq'],office:['maktab','nakhil'],salon:['halaq','badhinjan'],gym:['nadi','nili']};
@@ -14,14 +14,32 @@ const tallQ=matchMedia('(max-aspect-ratio:1/1)');
 const set=(n,v)=>v==='t'?`img/r/${n}_t6.webp 640w, img/r/${n}_t.webp 960w`:`img/r/${n}_w9.webp 960w, img/r/${n}_w.webp 1920w`;
 export function room(n,o={}){const p=paint(o.fix?o.p:pick(o.p)),d=o.v||'',L=o.sizes||'100vw',v=d||'w',el=o.el||'div',tag=o.tag||'h1';
  return `<${el} class="jd k-${n} ${o.cls||''}" data-n="${n}" data-v="${d}" ${o.m?`data-m="${o.m}"`:''} ${o.fix?'data-fix':''} data-p="${p.k}" style="--rc:${p.c};--ro:${p.on};--rl:${p.l}"><picture>${d?'':`<source media="(max-aspect-ratio:1/1)" srcset="${set(n,'t')}" sizes="${L}">`}<img src="img/r/${n}_${v==='t'?'t6':'w9'}.webp" srcset="${set(n,v)}" sizes="${L}" alt="${esc(o.alt||'')}" width="${v==='t'?960:1920}" height="${v==='t'?1440:1080}" ${o.now?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture><div class="sbg">${o.t?`<${tag}>${o.t}</${tag}>`:''}</div><i class="shm" aria-hidden="true"></i>${o.x||''}</${el}>`}
+/* الأشكال: نفس المكان بأطقم الاستوديو، مصوّرة وحايطها ينصبغ. أول شكل هو غرفة المكان نفسها */
+const CAT={living:'living',kitchen:'eat',bath:'bath',bed:'bed',cafe:'cafe',rest:'rest',store:'store',office:'office',salon:'salon'},OWN={hall:['qa11'],roof:['br5','br1'],garden:['br6','br2','br3'],facade:['br4']};
+export const RMK={living:'s_living',kitchen:'s_kitchen',bath:'s_bath',bed:'s_bed',kids:'s_bed',hall:'s_living',roof:'s_roof',garden:'s_garden',facade:'s_facade',cafe:'s_cafe',rest:'s_rest',store:'s_store',office:'s_office',salon:'s_salon',gym:'s_store'};
+export const LOOKS=k=>[SCN[k][0],...(OWN[k]||Object.keys(SETS).filter(q=>SETS[q][1]===CAT[k]&&q!=='qa11')).filter(q=>LK[q])];
+/* رابط القناع كامل، لأن المتغيّر ينقرا من ملف الستايل */
+const far=f=>new URL('img/l/'+f,document.baseURI).href,lset=(n,v)=>v==='t'?`img/l/${n}_ts.webp 600w, img/l/${n}_t.webp 960w`:`img/l/${n}_ws.webp 840w, img/l/${n}_w.webp 1440w`;
+export function look(n,o={}){const p=paint(o.p||SETS[n]?.[2]),d=o.v||'',L=o.sizes||'100vw',v=d||'w',el=o.el||'div',tag=o.tag||'h1';
+ return `<${el} class="jd lk ${o.cls||''}" data-n="${n}" data-v="${d}" ${o.fix?'data-fix':''} data-p="${p.k}" style="--rc:${p.c};--ro:${p.on};--rl:0;--mw:url(${far(`${n}_${v}k.webp`)});--mt:url(${far(`${n}_${d||'t'}k.webp`)})"><picture>${d?'':`<source media="(max-aspect-ratio:1/1)" srcset="${lset(n,'t')}" sizes="${L}">`}<img src="img/l/${n}_${v}s.webp" srcset="${lset(n,v)}" sizes="${L}" alt="${esc(o.alt||'')}" width="${v==='t'?960:1440}" height="${v==='t'?1280:960}" ${o.now?'fetchpriority="high"':'loading="lazy"'} decoding="async"></picture><div class="sbg">${o.t?`<${tag}>${o.t}</${tag}>`:''}</div>${o.x||''}</${el}>`}
+/* شكل ثاني ينزل فوق الأول بشرايط الرولة */
+const strip=t=>`polygon(${Array.from({length:8},(_,i)=>{const y=Math.max(0,Math.min(100,(t*1.7-i*.1)*100));return`${100-i*12.5}% ${y}%,${87.5-i*12.5}% ${y}%`}).join()},0% 0%,100% 0%)`;
+const got=u=>new Promise(r=>{const i=new Image;i.onload=i.onerror=r;i.src=u});
+export async function swap(box,html){const my=box._w=(box._w||0)+1,d=document.createElement('div');d.innerHTML=html;const n=d.firstElementChild,im=n.querySelector('img');im.loading='eager';n.style.clipPath=strip(0);box.append(n);const t=tallQ.matches&&!n.dataset.v,m=n.style.getPropertyValue(t?'--mt':'--mw').slice(4,-1);
+ await Promise.race([Promise.all([im.decode().catch(()=>{}),m&&got(m)]),new Promise(r=>setTimeout(r,4000))]);if(my!==box._w||!box.isConnected){n.remove();return null}
+ const end=()=>{n.style.clipPath='';box.replaceChildren(n)};if(reduce)end();else{n.animate({clipPath:Array.from({length:12},(_,i)=>strip(i/11))},{duration:760,easing:'cubic-bezier(.45,.05,.35,1)'}).onfinish=()=>{if(my===box._w)end()};n.style.clipPath='inset(0)'}return n}
 /* أغراض الغرفة: حدود كل غرض على الصورة، وسعره فوقه */
 const vOf=el=>el.dataset.v||(tallQ.matches?'t':'w');
 const parts=(n,v,tags)=>{const seen=new Set;return(RM[n]?.[v]||[]).map(([k,d,x,y],i)=>{const im=base(k),it=low(im);if(!it)return null;const first=!seen.has(im);seen.add(im);return{im,d,x,y,it,i,first,op:first&&tags.includes(im)}}).filter(Boolean)};
-export const inRoom=n=>{const s=new Set;return[...(RM[n]?.w||[]),...(RM[n]?.t||[])].map(r=>base(r[0])).filter(k=>!s.has(k)&&s.add(k)).map(im=>({im,it:low(im)})).filter(r=>r.it)};
+/* قطع الطقم ويا عددها: كرسيين يعني سعرين */
+const inSet=n=>{const m=new Map;for(const[k]of SETS[n][3])m.set(k,(m.get(k)||0)+1);return[...m].map(([im,n])=>({im,it:low(im),n})).filter(r=>r.it)};
+export const inRoom=n=>{if(SETS[n])return inSet(n);const s=new Set;return[...(RM[n]?.w||[]),...(RM[n]?.t||[])].map(r=>base(r[0])).filter(k=>!s.has(k)&&s.add(k)).map(im=>({im,it:low(im)})).filter(r=>r.it)};
+/* بالأشكال: يبين سعر أهم قطعة، وأبعد وحدة عنها */
+const main2=(l=[],one)=>{const q=l.filter(r=>!/^rug/.test(r[0])&&r[2]>90&&r[2]<910),a=q[0];if(!a)return[];if(one)return[a[0]];const b=q.slice(1).sort((x,y)=>Math.hypot(y[2]-a[2],y[3]-a[3])-Math.hypot(x[2]-a[2],x[3]-a[3]))[0];return b?[a[0],b[0]]:[a[0]]};
 const ro=new ResizeObserver(l=>l.forEach(({target:e})=>e.isConnected?e._lay?.():ro.unobserve(e)));
-export function dress(el,{tags=[],pg='',off=null}={}){
- const n=el.dataset.n;el.querySelector('.ovl')?.remove();el.querySelector('.tgs')?.remove();
- const v=vOf(el),H=v==='t'?1500:562.5,l=parts(n,v,tags);if(!l.length)return;
+export async function dress(el,{tags=[],pg='',off=null}={}){
+ const n=el.dataset.n,lk=el.classList.contains('lk');if(lk&&!RM[n]){try{RM[n]=await(await fetch(`img/l/${n}.json`)).json()}catch{return}if(!el.isConnected)return}el.querySelector('.ovl')?.remove();el.querySelector('.tgs')?.remove();
+ const v=vOf(el),H=lk?(v==='t'?1333.3:666.7):v==='t'?1500:562.5;if(lk&&!tags.length)tags=main2(RM[n][v],el.clientWidth<700);const l=parts(n,v,tags);if(!l.length)return;
  el.insertAdjacentHTML('beforeend',`<svg class="ovl" viewBox="0 0 1000 ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${l.map(r=>`<path d="${r.d}" data-im="${r.im}" ${off?.has(r.im)?'data-off':''}/>`).join('')}</svg><div class="tgs">${l.filter(r=>r.first).map(r=>`<a class="spt" href="${pg}#item-${esc(r.it.id)}" data-im="${r.im}" data-x="${r.x}" data-y="${r.y}" ${r.op?'data-op':''} ${off?.has(r.im)?'hidden':''}><span><b>${esc(r.it.n)}</b>${fmt(r.it.p)} <small>د.ع${r.it.u==='قطعة'?'':` / ${esc(r.it.u)}`}</small></span></a>`).join('')}</div>`);
  const svg=el.querySelector('.ovl'),box=el.querySelector('.tgs'),tg=im=>box.querySelector(`[data-im="${im}"]`),hov=matchMedia('(hover:hover)');
  const ttl=el.querySelector('.sbg>:is(h1,h2,b)'),lay=()=>{const W=el.clientWidth,h=el.clientHeight,tl=ttl?.offsetLeft,tr=ttl?tl+ttl.offsetWidth:0,tb=ttl?ttl.offsetTop+ttl.offsetHeight:0,s=Math.max(W/1000,h/H),ox=(W-1000*s)/2,oy=h-H*s;$$('.spt',box).forEach(a=>{const x=ox+a.dataset.x*s,y=oy+a.dataset.y*s,b=a.firstElementChild.offsetWidth/2+12;a.toggleAttribute('data-out',x<20||x>W-20||y<24||y>h-10);a.style.left=x+'px';a.style.top=y+'px';a.style.setProperty('--dx',Math.max(b-x,Math.min(0,W-b-x))+'px');a.toggleAttribute('data-dn',y<190||ttl&&y-126<tb&&x+b>tl&&x-b<tr)})};
@@ -34,8 +52,9 @@ export function dress(el,{tags=[],pg='',off=null}={}){
  lay();/* المهم برّه الشاشة؟ يبين سعر أول غرض ظاهر */if(tags.length&&!box.querySelector('.spt[data-op]:not([data-out],[hidden])'))box.querySelector('.spt:not([data-out],[hidden])')?.setAttribute('data-op','');el._lay=lay;ro.observe(el)}
 /* العلب: كل علبة لون، والحايط ينصبغ بالرولة */
 export const pots=k=>{const p=paint(pick(k));return `<div class="pots"><div role="radiogroup" aria-label="لون الحايط">${PAINTS.map((q,i)=>`<button type="button" role="radio" data-pot="${q.k}" style="--c:${q.c}" aria-checked="${q.k===p.k}" tabindex="${q.k===p.k||(!p.n&&!i)?0:-1}" aria-label="${q.n}"></button>`).join('')}</div><output>${p.n||'لون المحل'}</output></div>`};
+export const potOn=p=>$$('.pots').forEach(g=>{$$('button',g).forEach((x,i)=>{const on=x.dataset.pot===p.k;x.setAttribute('aria-checked',on);x.tabIndex=on||!p.n&&!i?0:-1});g.querySelector('output').textContent=p.n||'لون المحل'});
 export function roll(el,p){const s=el.querySelector('.sbg');if(!s||el.dataset.p===p.k)return;el.dataset.p=p.k;const strips=()=>s.querySelectorAll('i'),done=()=>{el.style.setProperty('--rc',p.c);strips().forEach(i=>i.remove())};strips().forEach(i=>i.remove());el.style.setProperty('--ro',p.on);el.style.setProperty('--rl',p.l);if(reduce||!s.offsetWidth){done();return}el.style.setProperty('--nc',p.c);s.insertAdjacentHTML('beforeend',Array.from({length:8},(_,i)=>`<i style="--i:${i}"></i>`).join(''));s.lastElementChild.addEventListener('animationend',done,{once:true})}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pot]');if(!b)return;const p=choose(b.dataset.pot);$$('.pots').forEach(g=>{$$('button',g).forEach(x=>{const on=x.dataset.pot===p.k;x.setAttribute('aria-checked',on);x.tabIndex=on?0:-1});g.querySelector('output').textContent=p.n});$$('.jd:not([data-fix])').forEach(x=>roll(x,p))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pot]');if(!b)return;const p=choose(b.dataset.pot);potOn(p);$$('.jd:not([data-fix])').forEach(x=>roll(x,p))});
 document.addEventListener('keydown',e=>{const b=e.target.closest?.('[data-pot]'),d={ArrowLeft:1,ArrowDown:1,ArrowRight:-1,ArrowUp:-1}[e.key];if(!b||!d)return;e.preventDefault();const l=[...b.parentElement.children],n=l[(l.indexOf(b)+d+l.length)%l.length];n.focus();n.click()});
 /* صف الأماكن: غرف لازگة ببعض مثل شارع، وكل غرفة اسمها مكتوب على حايطها */
 export const walk=(l,pg='')=>`<nav class="walk" aria-label="الأماكن">${l.map(([k,n])=>`<a href="${pg}#space-${k}">${room(SCN[k][0],{p:SCN[k][1],fix:1,v:'t',t:n,tag:'b',sizes:'(max-width:700px) 64vw, 26vw'})}</a>`).join('')}</nav>`;

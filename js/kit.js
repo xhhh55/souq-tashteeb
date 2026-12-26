@@ -33,7 +33,9 @@ const hook=(m,f,key)=>{m.onBeforeCompile=s=>{Object.assign(s.uniforms,OC);s.frag
 /* ألوان الكاميرا أهدأ من ألوان الشاشة */
 const film=m=>hook(m,s=>{s.fragmentShader=s.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb=mix(vec3(dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722))),gl_FragColor.rgb,.88);\n#include <tonemapping_fragment>')},'film');
 const cache={};
-const real=k=>gl.loadAsync(`img/m/${k}.glb`).then(g=>{g.scene.traverse(o=>{if(!o.isMesh)return;film(o.material);o.castShadow=!o.material.transparent;o.receiveShadow=true;if(o.material.map)o.material.map.anisotropy=8});return g.scene});
+/* مجسّم وجهه مو للأمام: يندار مرة وحدة هنا */
+const TURN={corner1:Math.PI/2};
+const real=k=>gl.loadAsync(`img/m/${k}.glb`).then(g=>{g.scene.traverse(o=>{if(!o.isMesh)return;film(o.material);o.castShadow=!o.material.transparent;o.receiveShadow=true;if(o.material.map)o.material.map.anisotropy=8});if(!TURN[k])return g.scene;const t=new THREE.Group;g.scene.rotation.y=TURN[k];t.add(g.scene);return t});
 /* صورة المنتج واگفة بمقاسها الحقيقي، وظلها من شكلها */
 export const lit=new THREE.Color('#fff');const tl=new THREE.TextureLoader;
 const card=async k=>{const t=await tl.loadAsync(`img/q/${k}.webp`),p=PC[k]||{},d=p.cd||.3,h=size({im:k}).h/100,w=h*ratio(k);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const g=new THREE.Group,q=new THREE.PlaneGeometry(w,h).translate(0,h/2,0),m=hook(new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.03,side:THREE.DoubleSide,toneMapped:false}),null,'card');m.color=lit;const c=new THREE.Mesh(q,m);c.name='card';if(p.wall!=null)c.position.z=d/2;g.add(c);

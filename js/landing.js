@@ -14,6 +14,10 @@ bt.onclick=()=>bare(bt.getAttribute('aria-pressed')!=='true');
 const put=()=>dress(hero,{tags:TAGS.beit,pg:'product.html'});put();document.addEventListener('tall',put);
 $('#wk').innerHTML=walk(['living','cafe','roof','bath','salon','kitchen','store','bed','rest','garden','office','hall','kids','gym','facade','structure'].map(k=>[k,SPACES[k].n]),'departments.html');drag($('.walk'));
 $('#stu').outerHTML=before('studio.html');afterBefore();
+/* أشكال الصالة: تنجاب بس لما الزبون يوصل يمها. تبدي بشكل غير اللي شافه فوق */
+{const l=$('#lk'),go=async()=>{const{lookBox,afterSet,setIn,LO0}=await import('./pages.js');LO0('living',3);l.innerHTML=lookBox('living');afterSet(l);setIn('living',l)};const o=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){o.disconnect();go().catch(()=>l.closest('section').remove())}},{rootMargin:'700px 0px'});o.observe(l)}
+/* روابط الصفحات المشتركة مكتوبة #…، فتروح لملفها */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const f=fileOf(a.getAttribute('href').slice(1));if(!f)return;e.preventDefault();if(a.dataset.dress)sessionStorage.setItem('tsh_dress',a.dataset.dress);location.href=f});
 /* إذا الزبون مسجّل، الزر ياخذه لحسابه */
 const known=()=>{const n=acct()?.name;if(n)$('.l-in').textContent=n.split(' ')[0]};
 known();boot(w=>{if(w==='acct')known();if(w==='shops'||w==='hide')put()}).catch(e=>console.warn(e));
