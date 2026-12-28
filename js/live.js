@@ -35,7 +35,7 @@ export async function connect(cfg,panel){const c=createClient(cfg.url,cfg.key,{a
   /* الصور تنرفع ملفات، والمنتج يحمل مسارها. القديمة تنحذف بعد ما ينحفظ */
   saveShop:async s=>{const dir='shops/'+s.id,items=[],n=v=>Math.round(+v||0);for(const x of s.items){if(x.ph?.startsWith('data:'))x.ph=media+await put(dir+'/'+crypto.randomUUID(),await toBlob(x.ph));items.push(x)}
    const path=x=>x.ph?.startsWith(media)?x.ph.slice(media.length):null;
-   await rpc('save_shop',{s:bare({id:s.id,name:s.name,area:s.area,phone:s.phone,hours:s.hours,color:s.color,fee:n(s.fee),min:n(s.min),items:items.map(x=>({id:x.id,n:x.n,d:x.d,p:n(x.p),u:x.u,im:path(x)?null:x.im,ph:path(x),h:x.h||null,st:x.st??null,st0:x.st0??null}))})});
+   await rpc('save_shop',{s:bare({id:s.id,name:s.name,area:s.area,phone:s.phone,hours:s.hours,color:s.color,fee:n(s.fee),min:n(s.min),items:items.map(x=>({id:x.id,n:x.n,d:x.d,p:n(x.p),u:x.u,im:path(x)?null:x.im,ph:path(x),h:x.h||null,st:x.st??null,st0:x.st0??null,ab:x.ab||''}))})});
    const keep=new Set(items.map(x=>x.ph?.split('/').pop())),{data:old}=await B.list(dir,{limit:1000}),rm=(old||[]).filter(f=>!keep.has(f.name)).map(f=>dir+'/'+f.name);if(rm.length)await B.remove(rm);return{...s,items}},
   dropShop:id=>acc({do:'drop',shop:id}),style:(sid,t)=>rpc('set_style',{sid,t:t&&bare(t)}),
   upload:async f=>{const id=crypto.randomUUID();await put('ads/'+id,f);return{id}},
