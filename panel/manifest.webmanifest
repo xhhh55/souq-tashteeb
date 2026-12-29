@@ -1,0 +1,21 @@
+{
+  "name": "لوحة ZIRU MALL",
+  "short_name": "لوحة زيرو",
+  "description": "لوحة الإدارة والمحلات والسواق",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "الطلبات", "url": "./orders/" },
+    { "name": "المنتجات", "url": "./products/" }
+  ]
+}

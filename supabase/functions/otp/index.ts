@@ -10,7 +10,7 @@ const ipOf = (req: Request) => req.headers.get('cf-connecting-ip') ?? (req.heade
 const rate = async (what: string, who: string, lim: number, mins: number) => { if (!must(await db.rpc('srv_rate', { what, who, lim, mins }))) throw new E('many'); };
 const body = async (req: Request) => { const t = await req.text(); if (t.length > 4000) throw new E('bad'); try { const b = JSON.parse(t); if (b && typeof b === 'object' && !Array.isArray(b)) return b as Record<string, unknown>; } catch { /* تحت */ } throw new E('bad'); };
 class E extends Error {}
-const must = <T>(r: { data: T; error: unknown }) => { if (r.error) throw r.error; return r.data; };
+function must<T>(r: { data: T; error: null } | { data: unknown; error: object }): T { if (r.error) throw r.error; return r.data as T; }
 const phone = (v: unknown) => { const p = String(v ?? ''); if (!/^07\d{9}$/.test(p)) throw new E('phone'); return p; };
 // البصمة مربوطة بالرقم وبمفتاح الخادم، فما تنفك من القاعدة وحدها
 async function hash(p: string, code: string) {

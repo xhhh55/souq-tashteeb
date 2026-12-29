@@ -1,4 +1,4 @@
-// حسابات السوق: صاحب السوق يفتح حسابه برمز لمرة وحدة، ويسوي حسابات المحلات
+// حسابات اللوحة: صاحب السوق يفتح حسابه برمز لمرة وحدة، ويسوي حسابات المحلات والفريق والسواق
 import { createClient } from 'npm:@supabase/supabase-js@2.121.0';
 const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}');
 const db = createClient(Deno.env.get('SUPABASE_URL')!, keys.default ?? Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -9,7 +9,7 @@ const ipOf = (req: Request) => req.headers.get('cf-connecting-ip') ?? (req.heade
 const rate = async (what: string, who: string, lim: number, mins: number) => { if (!must(await db.rpc('srv_rate', { what, who, lim, mins }))) throw new E('many'); };
 const body = async (req: Request) => { const t = await req.text(); if (t.length > 4000) throw new E('bad'); try { const b = JSON.parse(t); if (b && typeof b === 'object' && !Array.isArray(b)) return b as Record<string, unknown>; } catch { /* تحت */ } throw new E('bad'); };
 class E extends Error {}
-const must = <T>(r: { data: T; error: unknown }) => { if (r.error) throw r.error; return r.data; };
+function must<T>(r: { data: T; error: null } | { data: unknown; error: object }): T { if (r.error) throw r.error; return r.data as T; }
 const mail = (v: unknown) => { const m = String(v ?? '').trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) || m.length > 80) throw new E('email'); return m; };
 const newPass = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789', b = crypto.getRandomValues(new Uint8Array(12)); return [...b].map((x, i) => (i && i % 4 === 0 ? '-' : '') + a[x % a.length]).join(''); };
 
@@ -23,11 +23,82 @@ async function claim(b: Record<string, unknown>) {
   if (u.error || !u.data) { await db.auth.admin.deleteUser(id); throw new E('code'); }
   return { ok: true };
 }
-async function caller(req: Request) {
+type Me = { id: string; role: string; perms: string[] };
+async function caller(req: Request): Promise<Me> {
   const t = (req.headers.get('authorization') ?? '').replace(/^Bearer /i, ''), { data } = await db.auth.getUser(t);
   if (!data?.user) throw new E('denied');
-  const m = must(await db.from('members').select('role').eq('user_id', data.user.id).maybeSingle());
-  if ((m as { role?: string } | null)?.role !== 'owner') throw new E('denied');
+  const m = must(await db.from('members').select('role,perms,active').eq('user_id', data.user.id).maybeSingle()) as { role: string; perms: string[]; active: boolean } | null;
+  if (!m?.active || (m.role !== 'owner' && m.role !== 'staff')) throw new E('denied');
+  return { id: data.user.id, role: m.role, perms: m.perms };
+}
+const owner = (me: Me) => { if (me.role !== 'owner') throw new E('denied'); };
+const log = async (me: Me, act: string, ref: string, info = '') => {
+  const m = must(await db.from('members').select('name,email').eq('user_id', me.id).maybeSingle()) as { name: string; email: string } | null;
+  must(await db.from('audit').insert({ actor: me.id, who: m?.name || m?.email || '', act, ref, info: info.slice(0, 200) }));
+};
+const PERMS = ['orders', 'catalog', 'site', 'support', 'reports'];
+const clean = (v: unknown, n: number) => String(v ?? '').replace(/[\u0000-\u001f\u007f<>\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/ {2,}/g, ' ').trim().slice(0, n);
+const phoneOf = (v: unknown) => { const p = String(v ?? '').replace(/\D/g, ''); if (p && !/^07\d{9}$/.test(p)) throw new E('phone'); return p; };
+const permsOf = (v: unknown) => { const l = Array.isArray(v) ? [...new Set(v.map(String))] : []; if (l.some((x) => !PERMS.includes(x))) throw new E('bad'); return l; };
+type Row = { user_id: string; role: string; email: string; shop_id: string | null };
+// عضو بالفريق أو سائق. صاحب السوق ما ينلمس من هنا، ومحد يغيّر حسابه هو
+async function person(id: unknown, me: Me): Promise<Row> {
+  if (!/^[0-9a-f-]{36}$/.test(String(id))) throw new E('bad');
+  const m = must(await db.from('members').select('user_id,role,email,shop_id').eq('user_id', String(id)).maybeSingle()) as Row | null;
+  if (!m || m.role === 'owner' || m.user_id === me.id) throw new E('denied');
+  return m;
+}
+async function list() {
+  const l = must(await db.from('members').select('user_id,role,shop_id,email,name,phone,perms,active,created_at').order('created_at')) as Record<string, unknown>[];
+  const seen = new Map<string, string | null>();
+  for (let page = 1; page < 20; page++) {
+    const { users } = must(await db.auth.admin.listUsers({ page, perPage: 500 }));
+    for (const u of users) seen.set(u.id, u.last_sign_in_at ?? null);
+    if (users.length < 500) break;
+  }
+  return { team: l.map((m) => ({ ...m, seen: seen.get(m.user_id as string) ?? null })) };
+}
+async function add(b: Record<string, unknown>, me: Me) {
+  const role = b.role === 'driver' ? 'driver' : b.role === 'staff' ? 'staff' : '', email = mail(b.email), name = clean(b.name, 40), phone = phoneOf(b.phone), perms = role === 'staff' ? permsOf(b.perms) : [];
+  if (!role) throw new E('bad');
+  if (name.length < 2) throw new E('name');
+  if (role === 'driver' && !phone) throw new E('phone');
+  if (role === 'staff' && !perms.length) throw new E('perms');
+  if (must(await db.rpc('srv_user', { mail: email }))) throw new E('used');
+  const password = newPass(), r = await db.auth.admin.createUser({ email, password, email_confirm: true });
+  if (r.error) throw new E(r.error.code === 'email_exists' ? 'used' : 'server');
+  const id = r.data.user!.id, m = await db.from('members').insert({ user_id: id, role, email, name, phone, perms });
+  if (m.error) { await db.auth.admin.deleteUser(id); throw m.error; }
+  await log(me, 'team.add', id, `${name} (${role})`);
+  return { ok: true, id, password };
+}
+async function edit(b: Record<string, unknown>, me: Me) {
+  const m = await person(b.id, me), v: Record<string, unknown> = {};
+  if ('name' in b) { v.name = clean(b.name, 40); if ((v.name as string).length < 2) throw new E('name'); }
+  if ('phone' in b) { v.phone = phoneOf(b.phone); if (m.role === 'driver' && !v.phone) throw new E('phone'); }
+  if ('perms' in b && m.role === 'staff') { v.perms = permsOf(b.perms); if (!(v.perms as string[]).length) throw new E('perms'); }
+  if ('active' in b) v.active = b.active === true;
+  if (Object.keys(v).length) must(await db.from('members').update(v).eq('user_id', m.user_id));
+  // الموقوف تنسد جلساته، وصلاحيته تنرفض بالقاعدة بنفس اللحظة
+  if ('active' in b) must(await db.auth.admin.updateUserById(m.user_id, { ban_duration: b.active === true ? 'none' : '876000h' }));
+  await log(me, 'team.edit', m.user_id, `${m.email} ${Object.keys(v).join(',')}`);
+  return { ok: true };
+}
+async function reset(b: Record<string, unknown>, me: Me) {
+  const m = await person(b.id, me), password = newPass();
+  must(await db.auth.admin.updateUserById(m.user_id, { password }));
+  await log(me, 'team.reset', m.user_id, m.email);
+  return { ok: true, password };
+}
+async function remove(b: Record<string, unknown>, me: Me) {
+  const m = await person(b.id, me);
+  if (m.role === 'driver') {
+    const n = must(await db.from('orders').select('id').eq('driver', m.user_id).or('status.in.(new,ok,prep,ship),and(cash.gt.0,settled_at.is.null)').limit(1)) as unknown[];
+    if (n.length) throw new E('busy');
+  }
+  must(await db.auth.admin.deleteUser(m.user_id));
+  await log(me, 'team.remove', m.user_id, m.email);
+  return { ok: true };
 }
 // يربط إيميل بمحل ويرجّع كلمة السر مرة وحدة. إيميل فارغ يفصل المحل
 async function link(b: Record<string, unknown>) {
@@ -57,7 +128,9 @@ async function drop(b: Record<string, unknown>) {
   if (r.error) throw r.error.message === 'open' ? new E('open') : r.error;
   if (r.data) must(await db.auth.admin.deleteUser(r.data as string));
   const box = db.storage.from('media'), l = must(await box.list('shops/' + shop, { limit: 1000 })) ?? [];
-  if (l.length) must(await box.remove(l.map((f) => `shops/${shop}/${f.name}`)));
+  // مادة مربوطة بمحل ثاني تستعمل نفس الصورة: هذي الصورة تبقى
+  const free = l.length ? (must(await db.rpc('srv_free_media', { paths: l.map((f) => `shops/${shop}/${f.name}`) })) as string[]) : [];
+  if (free.length) must(await box.remove(free));
   return { ok: true };
 }
 Deno.serve(async (req) => {
@@ -71,9 +144,20 @@ Deno.serve(async (req) => {
     if (b.do === 'claim') await rate('claim', ipOf(req), 8, 60);
     if (b.do === 'claim') return out(await claim(b));
     await rate('acc', ipOf(req), 60, 60);
-    await caller(req);
-    if (b.do === 'link') return out(await link(b));
-    if (b.do === 'drop') return out(await drop(b));
+    const me = await caller(req);
+    if (b.do === 'link') {
+      if (me.role !== 'owner' && !me.perms.includes('catalog')) throw new E('denied');
+      const r = await link(b);
+      await log(me, b.email ? 'shop.account' : 'shop.unlink', String(b.shop), String(b.email ?? ''));
+      return out(r);
+    }
+    owner(me);
+    if (b.do === 'drop') { const r = await drop(b); await log(me, 'shop.drop', String(b.shop)); return out(r); }
+    if (b.do === 'team') return out(await list());
+    if (b.do === 'add') return out(await add(b, me));
+    if (b.do === 'edit') return out(await edit(b, me));
+    if (b.do === 'reset') return out(await reset(b, me));
+    if (b.do === 'remove') return out(await remove(b, me));
     throw new E('bad');
   } catch (e) {
     if (!(e instanceof E)) console.error(e);

@@ -72,16 +72,7 @@ ${foot}
 </body>
 </html>
 `);
-/* لوحة الإدارة: تطبيق منفصل، بلا أي رابط من الموقع وما ينفهرس */
-fs.writeFileSync('panel.html',head('panel','لوحة السوق','لوحة الإدارة.',['ui','room','rooms','shop','panel'],'<meta name="robots" content="noindex,nofollow,noarchive">\n').replace(/<link rel="canonical"[^>]*>\n<meta property="og:type".*\n/,'')+`
-<body data-app="panel" data-p="login">
-<aside class="side" id="side" hidden></aside>
-<main id="app"><p class="load">لحظة…</p></main>
-<div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="js/panel.js"></script>
-</body>
-</html>
-`);
+/* لوحة الإدارة تطبيق Next.js لوحده بمجلد panel/، ومصدرها بمستودع ziru-mall (admin/). panel.html يحوّل لها بس */
 fs.writeFileSync('404.html',head('404','ما لكينا الصفحة، سوق التشطيب','الصفحة مو موجودة.',['ui','room']).replace('<meta charset="utf-8">','<meta charset="utf-8">\n<base href="/souq-tashteeb/">').replace("base-uri 'none'","base-uri 'self'")+`
 <body class="nf"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/r/hikal_t.webp"><img src="img/r/hikal_w.webp" alt="" fetchpriority="high"></picture><a class="logo" href="store.html">${logo}</a><main id="app"><h1>هالصفحة بعدها هيكل</h1><p>الرابط غلط، أو الصفحة انشالت.</p><a class="btn big" href="store.html">روح للمتجر</a></main></body></html>
 `);
