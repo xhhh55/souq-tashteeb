@@ -17,10 +17,22 @@ async function claim(b: Record<string, unknown>) {
   const code = String(b.code ?? ''), password = String(b.password ?? ''), email = mail(b.email);
   if (password.length < 8 || password.length > 72) throw new E('password');
   if (!must(await db.rpc('srv_setup_ok', { code }))) throw new E('code');
+  if (code.startsWith('reset-')) return await renew(code, email, password);
   const r = await db.auth.admin.createUser({ email, password, email_confirm: true });
   if (r.error) throw new E(r.error.code === 'email_exists' ? 'exists' : 'password');
   const id = r.data.user!.id, u = await db.rpc('srv_setup_use', { code, uid: id, mail: email });
   if (u.error || !u.data) { await db.auth.admin.deleteUser(id); throw new E('code'); }
+  return { ok: true };
+}
+// صاحب السوق نسى كلمة السر: رمز reset- يبدّلها لحساب صاحب سوق موجود بس، وما يفتح حساب جديد أبداً
+async function renew(code: string, email: string, password: string) {
+  const id = must(await db.rpc('srv_user', { mail: email })) as string | null;
+  const m = id ? must(await db.from('members').select('user_id').eq('user_id', id).eq('role', 'owner').eq('active', true).maybeSingle()) : null;
+  if (!id || !m) throw new E('who');
+  const r = await db.auth.admin.updateUserById(id, { password });
+  if (r.error) throw new E('password');
+  if (!must(await db.rpc('srv_setup_use', { code, uid: id, mail: email }))) throw new E('code');
+  await log({ id, role: 'owner', perms: [] }, 'me.reset', id);
   return { ok: true };
 }
 type Me = { id: string; role: string; perms: string[] };
