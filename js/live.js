@@ -40,6 +40,9 @@ export async function connect(cfg,panel){const c=createClient(cfg.url,cfg.key,{a
   dropShop:id=>acc({do:'drop',shop:id}),style:(sid,t)=>rpc('set_style',{sid,t:t&&bare(t)}),
   upload:async f=>{const id=crypto.randomUUID();await put('ads/'+id,f);return{id}},
   dropAd:id=>B.remove(['ads/'+id]),
+  /* طلبات الانضمام: صاحب السوق بس، والقاعدة هي اللي تمنع غيره */
+  joins:async()=>must(await c.from('join_requests').select('id,name,area,phone,sells,status,shop_id,created_at').order('id',{ascending:false}).limit(300)),
+  joinSet:async(id,v)=>{must(await c.from('join_requests').update(v).eq('id',id).select('id').single())},dropJoin:async id=>{must(await c.from('join_requests').delete().eq('id',id))},
   report:days=>rpc('report',{days}),backup:()=>rpc('export_all'),
   /* التقييمات: من اشترى ووصله الطلب بس */
   reviews:async(col,v)=>{let q=c.from('reviews').select(RV).order('created_at',{ascending:false}).limit(col?30:200);if(col)q=q.eq(col,v).eq('hidden',false);return must(await q)},

@@ -25,7 +25,7 @@ export function sheet(html,cls=''){const d=document.createElement('dialog');d.cl
 const mk=(s,x,i)=>Array.isArray(x)?{id:s.id+'p'+i,n:x[0],d:x[1],p:x[2],u:x[3],im:x[4]}:x;
 const SAMPLE=SHOPS.map(s=>({...s,sample:true,items:s.items.map((x,i)=>mk(s,x,i))}));
 export const IMS=new Set(SAMPLE.flatMap(s=>s.items.map(x=>x.im)));
-export const S={db:null,user:null,assets:null,dl:null,me:'local',owner:false,mode:'wait',shops:{},orders:{},ads:null,styles:store.get('tsh_styles',{}),cust:store.get('tsh_cust',{name:'',phone:'',addr:''}),my:store.get('tsh_myorders',[]),fav:new Set(store.get('tsh_fav',[]).filter(k=>typeof k==='string').slice(0,300)),notes:[],rep:null};
+export const S={db:null,user:null,assets:null,dl:null,me:'local',owner:false,mode:'wait',shops:{},orders:{},ads:null,styles:store.get('tsh_styles',{}),cust:store.get('tsh_cust',{name:'',phone:'',addr:''}),my:store.get('tsh_myorders',[]),fav:new Set(store.get('tsh_fav',[]).filter(k=>typeof k==='string').slice(0,300)),notes:[],joins:[],rep:null};
 const JPG=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const okPh=p=>typeof p==='string'&&(JPG.test(p)&&p.length<90000||!!S.media&&p.startsWith(S.media)&&/^shops\/[\w-]+\/[\w-]+$/.test(p.slice(S.media.length)));
 export const cleanShop=s=>({id:String(s.id),name:String(s.name||'محل').slice(0,50),area:String(s.area||'').slice(0,40),phone:String(s.phone||'').slice(0,24),color:okColor(s.color),hours:String(s.hours||'').slice(0,30),fee:Math.max(0,+s.fee||0),min:Math.max(0,+s.min||0),created:+s.created||0,pub:okJwk(s.pub),style:s.style&&typeof s.style==='object'?s.style:null,
@@ -166,10 +166,12 @@ async function live(change){/* آخر نسخة من الكتالوج تنعرض 
  S.reload=f.catalog(old?.v||0,r=>{const first=S.mode!=='on';S.mode='on';if(r){if(!store.set('tsh_cat',r))localStorage.removeItem('tsh_cat');cat(r)}else if(first)change('shops')},e=>{console.warn(e);if(S.mode==='wait'){S.mode='on';change();toast('ما اتصل بالسوق. تأكد من الإنترنت وحدّث الصفحة')}});
  let on=false,first=true;S.watch=()=>{if(on||!f.hasKey())return;on=true;f.mine(l=>{first=false;if(!l.length)return;const was=JSON.stringify(l.map(o=>S.orders[o.id]?.status));put(l);const ids=l.map(o=>o.id).filter(i=>!S.my.includes(i));if(ids.length){S.my=[...S.my,...ids];store.set('tsh_myorders',S.my)}if(ids.length||was!==JSON.stringify(l.map(o=>o.status)))change('orders')},()=>first||S.my.some(i=>S.orders[i]&&!S.orders[i].local&&!['done','cancel'].includes(S.orders[i].status)))};S.watch();
  /* الإشعارات: للزبون الداخل بحسابه، وللمحل، ولصاحب السوق */
- let told=0;const notes=()=>f.notes(l=>{const n=told?l.filter(x=>x.id>told&&!x.read):[];told=Math.max(told,l[0]?.id||0,1);S.notes=l;change('notes',n)});
+ /* null: بعدها ما انقرت أول مرة. أول إشعار بالسوق رقمه 1 وينبّه مثل غيره */let told=null;const notes=()=>f.notes(l=>{const n=told===null?[]:l.filter(x=>x.id>told&&!x.read);told=Math.max(told||0,l[0]?.id||0);S.notes=l;if(S.owner&&n.some(x=>x.kind==='join'))S.pullJoins();change('notes',n)});
  /* من يدخل الزبون: سلته ومحفوظاته وإشعاراته توصل لهذا الجهاز */
  let joined=false;S.join=()=>{if(!S.acct)return;if(syncCart(f.me.get().cart))change('cart');syncFav().then(()=>change('fav')).catch(e=>console.warn(e));if(joined)return;joined=true;notes();
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pushT)flushCart()}else if(S.acct&&!pushT)f.me.pull().then(c=>{if(syncCart(c.cart))change('cart')}).catch(e=>console.warn(e))})};S.join();
+ /* طلبات الانضمام تنقرا أول الفتح، ومن يوصل إشعار بطلب جديد */
+ S.pullJoins=()=>f.joins().then(l=>{S.joins=l;change('joins')}).catch(e=>console.warn(e));if(S.owner)S.pullJoins();
  if(S.owner||S.shopId){notes();let known=null,rt=0;const rep=()=>{clearTimeout(rt);rt=setTimeout(()=>f.report(14).then(r=>{S.rep=r;S.repAt=Date.now();change('rep')}).catch(e=>console.warn(e)),known?600:0)};S.recount=rep;f.orders(l=>{const n=known?l.filter(o=>!known.has(o.id)&&!S.my.includes(o.id)).length:0;rep();known=new Set(l.map(o=>o.id));put(l);change('orders',n)})}change('orders')}
 export const unread=()=>S.notes.filter(n=>!n.read).length;
 export async function seeNotes(){const l=S.notes.filter(n=>!n.read);if(!l.length)return;l.forEach(n=>n.read=true);await S.live.seen(S.notes[0].id).catch(e=>console.warn(e))}
