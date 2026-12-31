@@ -4,6 +4,7 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 const page = (d) => {
   const id = encodeURIComponent(String(d.ref || ''));
   if (['order', 'status', 'cancel', 'drive'].includes(d.kind)) return `orders/?id=${id}`;
+  if (d.kind === 'drill') return d.ref === 'drill' ? 'orders/?id=drill' : '';
   if (d.kind === 'quote') return `quotes/?id=${id}`;
   if (d.kind === 'ticket') return `support/?id=${id}`;
   if (d.kind === 'join') return 'shops/';
@@ -27,7 +28,7 @@ self.addEventListener('push', (e) => {
       dir: 'rtl',
       tag: `${d.kind || 'x'}-${d.ref || ''}`,
       data: page(d),
-      requireInteraction: d.kind === 'order' || d.kind === 'quote',
+      requireInteraction: ['order', 'quote', 'drill'].includes(d.kind),
     }),
   );
 });

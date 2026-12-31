@@ -1,4 +1,4 @@
-:HL["/souq-tashteeb/panel/_next/static/chunks/20sad9ehle595.css","style"]
+:HL["/souq-tashteeb/panel/_next/static/chunks/116rpykepkune.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"iq4NMR1kytjxZQNgFm82g","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Zj1d5BJDlwTrICmWOnxyA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
