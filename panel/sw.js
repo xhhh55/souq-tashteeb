@@ -7,6 +7,8 @@ const page = (d) => {
   if (d.kind === 'drill') return d.ref === 'drill' ? 'orders/?id=drill' : '';
   if (d.kind === 'quote') return `quotes/?id=${id}`;
   if (d.kind === 'ticket') return `support/?id=${id}`;
+  if (d.kind === 'return') return `returns/?id=${id}`;
+  if (d.kind === 'money') return 'money/';
   if (d.kind === 'join') return 'shops/';
   if (d.kind === 'stock') return `products/?id=${id}`;
   if (d.kind === 'review' || d.kind === 'reply') return 'reviews/';
