@@ -87,6 +87,17 @@ interface Note {
 async function note(id: number, key: string): Promise<{ ok: number; gone: number }> {
   const n = must(await db.rpc('srv_push', { nid: id, key })) as Note | null;
   if (!n) throw new Error('denied');
+  return send(n, id, 'high');
+}
+/** إشعار عروض: دفعة أجهزة كل مرة، والقاعدة تنادي على الدفعة الجاية */
+async function news(id: number, key: string): Promise<{ ok: number; gone: number }> {
+  const n = must(await db.rpc('srv_news', { cid: id, key })) as Note | null;
+  if (!n) throw new Error('denied');
+  const r = await send(n, id, 'normal');
+  must(await db.rpc('srv_news_done', { cid: id, key, good: r.ok, dead: r.gone }));
+  return r;
+}
+async function send(n: Note, id: number, urgency: 'high' | 'normal'): Promise<{ ok: number; gone: number }> {
   const text = JSON.stringify({ id, kind: n.kind, ref: n.ref, title: n.title, body: n.body });
   const dead: number[] = [];
   let ok = 0;
@@ -95,7 +106,7 @@ async function note(id: number, key: string): Promise<{ ok: number; gone: number
       try {
         const r = await fetch(s.endpoint, {
           method: 'POST',
-          headers: { authorization: await token(s.endpoint), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: '86400', urgency: 'high' },
+          headers: { authorization: await token(s.endpoint), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: '86400', urgency },
           body: await seal(text, s.p256dh, s.auth),
           redirect: 'error',
           signal: AbortSignal.timeout(8000),
@@ -123,6 +134,7 @@ Deno.serve(async (req) => {
     const b = t.length < 1000 ? (JSON.parse(t) as Record<string, unknown>) : {};
     if (b.do === 'key') return out({ key: (await site()).pub });
     if (b.do === 'note' && Number.isSafeInteger(b.id)) return out(await note(b.id as number, req.headers.get('x-push-key') ?? ''));
+    if (b.do === 'news' && Number.isSafeInteger(b.id)) return out(await news(b.id as number, req.headers.get('x-push-key') ?? ''));
     return out({ error: 'bad' }, 400);
   } catch (e) {
     if (e instanceof Error && e.message === 'denied') return out({ error: 'denied' }, 403);

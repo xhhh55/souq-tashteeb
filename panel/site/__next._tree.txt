@@ -1,6 +1,6 @@
-:HL["/souq-tashteeb/panel/_next/static/chunks/2kinq87x_oe-_.css","style"]
+:HL["/souq-tashteeb/panel/_next/static/chunks/21-2z7129s5mj.css","style"]
 :HL["/souq-tashteeb/panel/_next/static/media/fus_ar.p.0-7ka8j_6lxjo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/souq-tashteeb/panel/_next/static/media/fus_la-s.p.1vsglry7qe239.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"site","h":96,"c":"$Q2"}]]
-0:{"b":"_DZarhm0OUjlgAtXdVZHW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"JG2e9R9PDVp5nN9vNPGlv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
