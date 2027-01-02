@@ -11,6 +11,7 @@ const page = (d) => {
   if (d.kind === 'money') return 'money/';
   if (d.kind === 'join') return 'shops/';
   if (d.kind === 'stock') return `products/?id=${id}`;
+  if (d.kind === 'guard') return d.ref === 'me' ? 'me/' : 'watch/';
   if (d.kind === 'review' || d.kind === 'reply') return 'reviews/';
   return '';
 };

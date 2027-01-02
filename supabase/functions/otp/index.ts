@@ -10,6 +10,8 @@ const ipOf = (req: Request) => req.headers.get('cf-connecting-ip') ?? (req.heade
 const rate = async (what: string, who: string, lim: number, mins: number) => { if (!must(await db.rpc('srv_rate', { what, who, lim, mins }))) throw new E('many'); };
 const body = async (req: Request) => { const t = await req.text(); if (t.length > 4000) throw new E('bad'); try { const b = JSON.parse(t); if (b && typeof b === 'object' && !Array.isArray(b)) return b as Record<string, unknown>; } catch { /* تحت */ } throw new E('bad'); };
 class E extends Error {}
+// الخطأ اللي ما حسبناه يطلع بصفحة المراقبة، مو بس بسجل الخادم
+const oops = async (e: unknown) => { console.error(e); const x = e as { message?: string; stack?: string }; await db.rpc('srv_oops', { what: 'otp', msg: String(x?.message ?? e), stack: String(x?.stack ?? '') }).then(() => 0, () => 0); };
 function must<T>(r: { data: T; error: null } | { data: unknown; error: object }): T { if (r.error) throw r.error; return r.data as T; }
 const phone = (v: unknown) => { const p = String(v ?? ''); if (!/^07\d{9}$/.test(p)) throw new E('phone'); return p; };
 // البصمة مربوطة بالرقم وبمفتاح الخادم، فما تنفك من القاعدة وحدها
@@ -27,7 +29,7 @@ async function send(b: Record<string, unknown>, ip: string) {
     method: 'POST', headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json' }, signal: AbortSignal.timeout(15000),
     body: JSON.stringify({ phoneNumber: '964' + p.slice(1), smsType: 'verification', provider: Deno.env.get('OTPIQ_PROVIDER') ?? 'whatsapp-sms', verificationCode: code }),
   }).catch((e) => { console.error('otpiq', e.name); return null; });
-  if (!f?.ok) { console.error('otpiq status', f?.status, (await f?.text())?.replaceAll(code, '******').slice(0, 300)); await db.rpc('srv_otp_drop', { ph: p }); throw new E('send'); }
+  if (!f?.ok) { console.error('otpiq status', f?.status, (await f?.text())?.replaceAll(code, '******').slice(0, 300)); await db.rpc('srv_otp_drop', { ph: p }); await oops(new Error(`كود الدخول ما انرسل للزبون. شركة الرسائل ردت: ${f?.status ?? 'ما ردت'}`)); throw new E('send'); }
   await f.body?.cancel();
   return { ok: true };
 }
@@ -74,7 +76,7 @@ Deno.serve(async (req) => {
     if (b.do === 'drop') return out(await drop(req));
     throw new E('bad');
   } catch (e) {
-    if (!(e instanceof E)) console.error(e);
+    if (!(e instanceof E)) await oops(e);
     return out({ error: e instanceof E ? e.message : 'server' });
   }
 });

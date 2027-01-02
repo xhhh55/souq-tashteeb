@@ -21,6 +21,16 @@ const must = <T>(r: { data: T; error: unknown }): T => {
   return r.data;
 };
 
+// الخطأ اللي ما حسبناه يطلع بصفحة المراقبة، مو بس بسجل الخادم
+const oops = async (e: unknown): Promise<void> => {
+  console.error(e);
+  const x = e as { message?: string; stack?: string };
+  await db.rpc('srv_oops', { what: 'push', msg: String(x?.message ?? e), stack: String(x?.stack ?? '') }).then(
+    () => 0,
+    () => 0,
+  );
+};
+
 const enc = new TextEncoder();
 const b64 = (b: Uint8Array): string => btoa(String.fromCharCode(...b)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 const raw = (s: string): Uint8Array<ArrayBuffer> => Uint8Array.from(atob(s.replaceAll('-', '+').replaceAll('_', '/')), (c) => c.charCodeAt(0));
@@ -138,7 +148,7 @@ Deno.serve(async (req) => {
     return out({ error: 'bad' }, 400);
   } catch (e) {
     if (e instanceof Error && e.message === 'denied') return out({ error: 'denied' }, 403);
-    console.error(e);
+    await oops(e);
     return out({ error: 'server' }, 500);
   }
 });

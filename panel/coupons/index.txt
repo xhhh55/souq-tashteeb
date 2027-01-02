@@ -1,29 +1,33 @@
 1:"$Sreact.fragment"
 2:"$Sreact.suspense"
-3:"/souq-tashteeb/panel/_next/static/chunks/3u65wl7oh5nfv.js"
-4:"/souq-tashteeb/panel/_next/static/chunks/3puhcykv01_78.js"
-5:"/souq-tashteeb/panel/_next/static/chunks/3q65rmtsyxl6-.js"
-6:I[46434,["$3","$4","$5"],"Shell"]
-7:I[39756,["$3","$4","$5"],"default"]
-8:I[37457,["$3","$4","$5"],"default"]
-9:I[22016,["$3","$4","$5"],""]
-d:"/souq-tashteeb/panel/_next/static/chunks/1en_4cwm4o1-f.js"
-e:I[17801,["$3","$4","$5","$d"],"Coupons"]
-f:I[97367,["$3","$4","$5"],"OutletBoundary"]
-11:"ViewportBoundary"
-12:I[97367,["$3","$4","$5"],"$11"]
-14:"MetadataBoundary"
-15:I[97367,["$3","$4","$5"],"$14"]
-17:I[68027,["$3","$4","$5"],"default",1]
-:HL["/souq-tashteeb/panel/_next/static/chunks/21-2z7129s5mj.css","style"]
+3:"/souq-tashteeb/panel/_next/static/chunks/1t5oha7ijgw5m.js"
+4:"/souq-tashteeb/panel/_next/static/chunks/40fznwumkp247.js"
+5:"/souq-tashteeb/panel/_next/static/chunks/3yvc13cdnl17l.js"
+6:"/souq-tashteeb/panel/_next/static/chunks/1lhk5ivwt01qd.js"
+7:I[46434,["$3","$4","$5","$6"],"Shell"]
+8:I[39756,["$3","$4","$5","$6"],"default"]
+9:"/souq-tashteeb/panel/_next/static/chunks/0ovkl3o9v740o.js"
+a:I[20516,["$3","$4","$5","$6","$9"],"default"]
+b:I[37457,["$3","$4","$5","$6"],"default"]
+c:I[22016,["$3","$4","$5","$6"],""]
+10:"/souq-tashteeb/panel/_next/static/chunks/00e-8oz3fz2hs.js"
+11:I[17801,["$3","$4","$5","$6","$10"],"Coupons"]
+12:I[97367,["$3","$4","$5","$6"],"OutletBoundary"]
+14:"ViewportBoundary"
+15:I[97367,["$3","$4","$5","$6"],"$14"]
+17:"MetadataBoundary"
+18:I[97367,["$3","$4","$5","$6"],"$17"]
+1a:"/souq-tashteeb/panel/_next/static/chunks/1fnu-ogosk5gb.js"
+1b:I[94748,["$3","$4","$5","$6","$1a"],"default"]
+:HL["/souq-tashteeb/panel/_next/static/chunks/0h3hu07plwb5w.css","style"]
 :HL["/souq-tashteeb/panel/_next/static/media/fus_ar.p.0-7ka8j_6lxjo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/souq-tashteeb/panel/_next/static/media/fus_la-s.p.1vsglry7qe239.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-b:X
-c:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Le",null,{}],[["$","script","script-0",{"src":"/souq-tashteeb/panel/_next/static/chunks/1en_4cwm4o1-f.js","async":true,"nonce":"$undefined"}]],["$","$Lf",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
-a:[["children",{"s":"coupons","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$b"},"c":"$Qc"}]]
-0:{"P":null,"c":["","coupons",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/souq-tashteeb/panel/_next/static/chunks/21-2z7129s5mj.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/souq-tashteeb/panel/_next/static/chunks/3u65wl7oh5nfv.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/souq-tashteeb/panel/_next/static/chunks/3puhcykv01_78.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/souq-tashteeb/panel/_next/static/chunks/3q65rmtsyxl6-.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ar","dir":"rtl","className":"_9oreyW_variable JnEoKG_variable","children":["$","body",null,{"children":["$","$2",null,{"children":["$","$L6",null,{"children":["$","$L7",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L8",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","b",null,{"children":"هاي الصفحة ما موجودة"}],["$","$L9",null,{"className":"btn","href":"/","children":"ارجع لليوم"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]}]]}],"p":false,"v":null},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[["$","link","0",{"rel":"stylesheet","href":"/souq-tashteeb/panel/_next/static/chunks/21-2z7129s5mj.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"JG2e9R9PDVp5nN9vNPGlv"}
-b:C
-13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]
-18:I[27201,["$3","$4","$5"],"IconMark"]
-10:null
-16:[["$","title","0",{"children":"الكوبونات، لوحة ZIRU MALL"}],["$","meta","1",{"name":"description","content":"لوحة الإدارة والمحلات والسواق."}],["$","link","2",{"rel":"manifest","href":"/souq-tashteeb/panel/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"referrer","content":"no-referrer"}],["$","meta","4",{"name":"robots","content":"noindex, nofollow, noarchive"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"لوحة زيرو"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","8",{"rel":"icon","href":"/souq-tashteeb/panel/icon.svg"}],["$","link","9",{"rel":"apple-touch-icon","href":"/souq-tashteeb/panel/icon.png"}],["$","$L18","10",{}]]
+e:X
+f:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L11",null,{}],[["$","script","script-0",{"src":"/souq-tashteeb/panel/_next/static/chunks/00e-8oz3fz2hs.js","async":true,"nonce":"$undefined"}]],["$","$L12",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":"coupons","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$e"},"c":"$Qf"}]]
+0:{"P":null,"c":["","coupons",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/souq-tashteeb/panel/_next/static/chunks/0h3hu07plwb5w.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/souq-tashteeb/panel/_next/static/chunks/1t5oha7ijgw5m.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/souq-tashteeb/panel/_next/static/chunks/40fznwumkp247.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/souq-tashteeb/panel/_next/static/chunks/3yvc13cdnl17l.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/souq-tashteeb/panel/_next/static/chunks/1lhk5ivwt01qd.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"ar","dir":"rtl","className":"_9oreyW_variable JnEoKG_variable","children":["$","body",null,{"children":["$","$2",null,{"children":["$","$L7",null,{"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$a","errorStyles":[],"errorScripts":[["$","script","script-0",{"src":"/souq-tashteeb/panel/_next/static/chunks/0ovkl3o9v740o.js","async":true,"nonce":"$undefined"}]],"template":["$","$Lb",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"empty","children":[["$","b",null,{"children":"هاي الصفحة ما موجودة"}],["$","$Lc",null,{"className":"btn","href":"/","children":"ارجع لليوم"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]}]}]]}],"p":false,"v":null},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2",null,{"name":"Next.Metadata","children":"$L19"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1b",[["$","link","0",{"rel":"stylesheet","href":"/souq-tashteeb/panel/_next/static/chunks/0h3hu07plwb5w.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"C9FAvKfq4FYXKJvVSWwwe"}
+e:C
+16:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]
+1c:I[27201,["$3","$4","$5","$6"],"IconMark"]
+13:null
+19:[["$","title","0",{"children":"الكوبونات، لوحة ZIRU MALL"}],["$","meta","1",{"name":"description","content":"لوحة الإدارة والمحلات والسواق."}],["$","link","2",{"rel":"manifest","href":"/souq-tashteeb/panel/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","3",{"name":"referrer","content":"no-referrer"}],["$","meta","4",{"name":"robots","content":"noindex, nofollow, noarchive"}],["$","meta","5",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","6",{"name":"apple-mobile-web-app-title","content":"لوحة زيرو"}],["$","meta","7",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","link","8",{"rel":"icon","href":"/souq-tashteeb/panel/icon.svg"}],["$","link","9",{"rel":"apple-touch-icon","href":"/souq-tashteeb/panel/icon.png"}],["$","$L1c","10",{}]]
